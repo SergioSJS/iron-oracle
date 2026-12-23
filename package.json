@@ -1,20 +1,26 @@
 {
   "name": "iron-oracle",
   "private": true,
-  "version": "0.0.0",
+  "version": "3.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "test": "vitest run",
     "preview": "vite preview",
     "deploy": "npm run build && gh-pages -d dist"
   },
   "dependencies": {
+    "@3d-dice/dice-box": "1.1.4",
     "@datasworn/core": "^0.0.10",
     "@datasworn/ironsworn-classic": "^0.0.10",
     "@datasworn/ironsworn-classic-delve": "^0.0.10",
     "@datasworn/starforged": "^0.0.10",
+    "@fontsource-variable/alegreya": "^5.3.1",
+    "@fontsource-variable/exo-2": "^5.3.1",
+    "@fontsource-variable/orbitron": "^5.3.1",
+    "@fontsource/metamorphous": "^5.3.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-icons": "^5.5.0"
@@ -32,6 +38,7 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
     "vite": "^7.2.4",
-    "vite-plugin-pwa": "^1.2.0"
+    "vite-plugin-pwa": "^1.2.0",
+    "vitest": "^3.2.4"
   }
 }

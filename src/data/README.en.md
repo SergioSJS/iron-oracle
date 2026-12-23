@@ -38,7 +38,7 @@ src/data/
 
 3. **Translations**: 
    - **Inline translations (recommended)**: Add `name_pt`, `text_pt` and `text_pt` in each feature/danger directly in the JSON
-   - **External translations (fallback)**: If you don't provide inline translations, the system will try to use translations in `delveFeatures.ts` or `ironsworn.ts`
+   - **External translations (fallback)**: If you don't provide inline translations, the system will try to use translations in `delveFeatures.ts` or `delve.ts`
    - **Priority**: Inline translation > Translation system > Original English text
 
 4. **Restart the development server** - Files will be loaded automatically!
@@ -63,7 +63,7 @@ src/data/
 
 3. **Translations**: 
    - **Inline translations (recommended)**: Add `name_pt`, `text_pt` and `text_pt` in each feature/danger directly in the JSON
-   - **External translations (fallback)**: If you don't provide inline translations, the system will try to use translations in `delveFeatures.ts` or `ironsworn.ts`
+   - **External translations (fallback)**: If you don't provide inline translations, the system will try to use translations in `delveFeatures.ts` or `delve.ts`
    - **Priority**: Inline translation > Translation system > Original English text
 
 4. **Restart the development server**
@@ -85,18 +85,18 @@ src/data/
 3. **IDs must follow snake_case** (e.g., `my_custom_theme`, not `my-custom-theme`)
 4. **Translations**: 
    - **Recommended**: Use `name_pt`, `text_pt` and `text_pt` fields in features/dangers directly in the JSON
-   - **Fallback**: If you don't provide inline translations, the system will try to use `delveFeatures.ts` or `ironsworn.ts`
+   - **Fallback**: If you don't provide inline translations, the system will try to use `delveFeatures.ts` or `delve.ts`
    - **Priority**: Inline translation > Translation system > Original text
 5. **Optional fields**: All `_pt` fields are optional - if not provided, the system will use the English text or try external translation
 
 ## 🔍 How It Works
 
-The `useCustomDelveData` hook in `src/hooks/useCustomDelveData.ts`:
+The module `src/engine/data.ts`:
 1. Automatically loads all JSON files from `customThemes/` and `customDomains/`
 2. Merges with original Delve data (from `@datasworn/ironsworn-classic-delve` package)
 3. Returns merged data ready to use
 
-The `DelveExploration` and `SiteSetup` components use this hook to get the complete list of available themes and domains.
+The `SiteView` component uses these lists.
 
 ## 📝 Examples
 
@@ -107,7 +107,7 @@ See example files:
 ## 🐛 Troubleshooting
 
 - **Theme/Domain doesn't appear**: Check if the JSON file is in `customThemes/` or `customDomains/` and has the `.json` extension
-- **Translations don't work**: Check if you added translations in `ironsworn.ts` and `delveFeatures.ts`
+- **Translations don't work**: Check if you added translations in `delve.ts` and `delveFeatures.ts`
 - **Validation errors**: Check if ranges are correct (1-20 for theme features, 21-100 for domain features, etc.)
 
 ## 📌 File Formats

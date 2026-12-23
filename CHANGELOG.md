@@ -2,6 +2,49 @@
 
 Todas as mudanças notáveis neste projeto serão documentadas aqui.
 
+## [3.0.0] - 2026-12-22
+
+### Tradução oficial
+
+- Todas as tabelas de Ironsworn e Starforged usam agora o texto da edição brasileira da TriEditora, no lugar da tradução automática. Em português, cada número dá o resultado impresso na edição de dezembro de 2026. Três tabelas com probabilidades erradas no livro usam as originais.
+- A segunda coluna de algumas tabelas, como a função de cada nave, passou a aparecer.
+- Delve não tem edição brasileira: a tradução é própria e foi alinhada aos termos oficiais.
+
+### Rolagens
+
+- Todos os links entre tabelas funcionam. Antes, os que levavam a um grupo de tabelas, a movimentos ou a regiões não faziam nada.
+- Clicar em um link rola dentro do resultado que o citou.
+- Movimentos e regiões abrem um cartão de leitura.
+- "Role duas vezes" rola de fato as duas vezes.
+- A região escolhida vale para todas as rolagens encadeadas.
+- Os conjuntos combinam: a classe do planeta, o ambiente da criatura, o tipo de facção, a localização da ruína e o tema de localização definem as tabelas seguintes.
+- O histórico fica salvo, acompanha a troca de idioma e pode ser desfeito depois de limpo.
+
+### Dados, perguntas e diário
+
+- Dados 3D com física: o número que cai na mesa é o que vale. Dá para desligar em Ajustes.
+- Consultar o Oráculo aceita a pergunta, que fica guardada com a resposta.
+- Duplicata nas tabelas de sim e não avisa que é resultado extremo ou reviravolta e oferece Ação e Tema.
+- Faísca de cena: personagem, lugar, ação, tema e complicação em uma jogada.
+- Anotação em cada resultado e exportação do diário em Markdown.
+
+### Interface
+
+- Visual novo inspirado nos livros, com faixa ilustrada e botões em relevo.
+- Interface refeita para celular, tablet e desktop, sem janela por cima a cada rolagem.
+- No celular, o resultado sobe do rodapé com o número, cada item do conjunto, os links e o botão de rolar de novo.
+- Busca por nome ou por resultado, em português ou inglês, sem depender de acento.
+- As linhas de cada tabela podem ser consultadas antes de rolar.
+- Teclado: 1 a 5 consulta o oráculo, / busca, R rola de novo.
+
+### Delve
+
+- Sucesso total agora marca progresso e encontra uma oportunidade, como no livro. Antes pedia para escolher um dos dois.
+- "Localizar seu Objetivo" foi incluído.
+- A exploração em andamento é mantida ao atualizar. O histórico de rolagens da versão 2 não é importado.
+
+---
+
 ## [2.1.0] - 2026-01-27
 
 ### ✨ Novos Recursos

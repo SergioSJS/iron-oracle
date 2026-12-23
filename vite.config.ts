@@ -8,15 +8,15 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'manifest.json'],
+      includeAssets: ['favicon.svg', 'CHANGELOG.md'],
       manifest: {
         name: 'Iron Oracle - Ironsworn & Starforged',
         short_name: 'Iron Oracle',
-        description: 'Oracle tables for Ironsworn and Starforged RPG games',
-        theme_color: '#c9a961',
-        background_color: '#0a0806',
+        lang: 'pt-BR',
+        description: 'Oráculos de Ironsworn, Delve e Starforged em português e inglês',
+        theme_color: '#131a1c',
+        background_color: '#131a1c',
         display: 'standalone',
-        orientation: 'portrait-primary',
         scope: '/iron-oracle/',
         start_url: '/iron-oracle/',
         icons: [
@@ -42,35 +42,15 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,woff,ttf}'],
+        // O motor dos dados 3D (uns 4 MB) baixa depois da página e
+        // fica guardado. Sem ele, offline, a rolagem sai sem animação.
+        globIgnores: ['dice/**', '**/dice-box.es-*.js', '**/world.*-*.js', '**/Dice-*.js'],
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+            urlPattern: /\/iron-oracle\/(?:dice\/.+|assets\/(?:dice-box\.es|world\.\w+|Dice)-[\w-]+\.js)(?:\?.*)?$/,
             handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-cache',
-              expiration: {
-                maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 365 // 1 year
-              },
-              cacheableResponse: {
-                statuses: [0, 200]
-              }
-            }
+            options: { cacheName: 'dice-3d', expiration: { maxEntries: 40 }, cacheableResponse: { statuses: [0, 200] } },
           },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-static-cache',
-              expiration: {
-                maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 365 // 1 year
-              },
-              cacheableResponse: {
-                statuses: [0, 200]
-              }
-            }
-          }
         ]
       },
       devOptions: {
@@ -184,7 +164,7 @@ export default defineConfig({
           'datasworn-ironsworn': ['@datasworn/ironsworn-classic/json/classic.json'],
           'datasworn-delve': ['@datasworn/ironsworn-classic-delve/json/delve.json'],
           // Separate react-icons into its own chunk
-          'react-icons': ['react-icons/fa', 'react-icons/gi', 'react-icons/md'],
+          'react-icons': ['react-icons/fa', 'react-icons/gi'],
           // Separate React and ReactDOM
           'react-vendor': ['react', 'react-dom'],
         },

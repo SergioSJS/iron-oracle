@@ -2,6 +2,49 @@
 
 Todas as mudanças notáveis neste projeto serão documentadas aqui.
 
+## [3.0.0] - 2026-12-22
+
+### Tradução oficial
+
+- Todas as tabelas de Ironsworn e Starforged usam agora o texto da edição brasileira da TriEditora, no lugar da tradução automática. Em português, cada número dá o resultado impresso na edição de dezembro de 2026. Três tabelas com probabilidades erradas no livro usam as originais.
+- A segunda coluna de algumas tabelas, como a função de cada nave, passou a aparecer.
+- Delve não tem edição brasileira: a tradução é própria e foi alinhada aos termos oficiais.
+
+### Rolagens
+
+- Todos os links entre tabelas funcionam. Antes, os que levavam a um grupo de tabelas, a movimentos ou a regiões não faziam nada.
+- Clicar em um link rola dentro do resultado que o citou.
+- Movimentos e regiões abrem um cartão de leitura.
+- "Role duas vezes" rola de fato as duas vezes.
+- A região escolhida vale para todas as rolagens encadeadas.
+- Os conjuntos combinam: a classe do planeta, o ambiente da criatura, o tipo de facção, a localização da ruína e o tema de localização definem as tabelas seguintes.
+- O histórico fica salvo, acompanha a troca de idioma e pode ser desfeito depois de limpo.
+
+### Dados, perguntas e diário
+
+- Dados 3D com física: o número que cai na mesa é o que vale. Dá para desligar em Ajustes.
+- Consultar o Oráculo aceita a pergunta, que fica guardada com a resposta.
+- Duplicata nas tabelas de sim e não avisa que é resultado extremo ou reviravolta e oferece Ação e Tema.
+- Faísca de cena: personagem, lugar, ação, tema e complicação em uma jogada.
+- Anotação em cada resultado e exportação do diário em Markdown.
+
+### Interface
+
+- Visual novo inspirado nos livros, com faixa ilustrada e botões em relevo.
+- Interface refeita para celular, tablet e desktop, sem janela por cima a cada rolagem.
+- No celular, o resultado sobe do rodapé com o número, cada item do conjunto, os links e o botão de rolar de novo.
+- Busca por nome ou por resultado, em português ou inglês, sem depender de acento.
+- As linhas de cada tabela podem ser consultadas antes de rolar.
+- Teclado: 1 a 5 consulta o oráculo, / busca, R rola de novo.
+
+### Delve
+
+- Sucesso total agora marca progresso e encontra uma oportunidade, como no livro. Antes pedia para escolher um dos dois.
+- "Localizar seu Objetivo" foi incluído.
+- A exploração em andamento é mantida ao atualizar. O histórico de rolagens da versão 2 não é importado.
+
+---
+
 ## [2.1.0] - 2026-01-27
 
 ### ✨ Novos Recursos
@@ -11,30 +54,20 @@ Todas as mudanças notáveis neste projeto serão documentadas aqui.
 - **Arquivos JSON externos**: Crie novos temas/domínios adicionando arquivos JSON em `src/data/customThemes/` e `src/data/customDomains/`
 - **Carregamento automático**: Novos arquivos são carregados automaticamente sem necessidade de modificar o código
 - **Templates práticos**: Templates JSON simples e diretos para facilitar a criação
-- **Suporte a listas**: Suporte para arquivos com arrays de temas/domínios, além de arquivos individuais
-- **Traduções inline**: Suporte para traduções em português diretamente nos arquivos JSON (`name_pt`, `text_pt`)
 - **Documentação completa**: READMEs em Português e Inglês com instruções detalhadas
-- **Exemplos incluídos**: Arquivos de exemplo para referência
+- **Exemplos incluídos**: Arquivos de exemplo (`example-mystical.json`, `example-floating-island.json`) para referência
 
 ### 🎨 Melhorias de Interface
 
 #### Sistema Delve
 - **Persistência de histórico**: Histórico de rolagens do Delve agora é salvo no localStorage
 - **Estado persistente**: Expedição ativa (tema, domínio, rank, progresso) é mantida entre sessões
-- **Labels identificadores**: Labels "TEMA" e "DOMÍNIO" adicionados para identificação clara
-- **Ícones compactos**: Ícones de tema/domínio reduzidos e integrados ao layout
-- **Botões melhorados**: Contraste aprimorado em todos os botões para temas claro e escuro
-- **Radio buttons estilizados**: Seleção de atributos (Gume, Sombra, Centelha) com estilo de botão
-- **Controles de atributo**: Botões de incremento/decremento para valor de atributo, similar à trilha de progresso
-- **Caixas de progresso**: Tamanho das caixas de progresso reduzido para melhor proporção visual
-- **Campo de atributo**: Substituição do input numérico por botões de + e - com valor centralizado
 
 ### 🛠️ Mudanças Técnicas
 
 - Novo hook: `useCustomDelveData` para carregar e mesclar dados customizados
 - Nova estrutura: Diretórios `src/data/customThemes/` e `src/data/customDomains/`
-- Templates: `theme-template.json`, `domain-template.json`, `themes-list-template.json`, `domains-list-template.json`
-- Nova utilidade: `customDelveTranslations.ts` para gerenciar traduções inline
+- Templates: `theme-template.json` e `domain-template.json` para facilitar criação
 - Documentação: READMEs atualizados com guias completos em PT/EN
 
 ---
