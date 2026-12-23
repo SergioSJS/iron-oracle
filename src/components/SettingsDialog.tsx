@@ -59,6 +59,7 @@ export function SettingsDialog({ appearance, delve, dice, onDice, onLanguage, on
       <p className="credits">{t('settings.credits')}</p>
       <p className="credits-links">
         <button type="button" className="link" onClick={onChangelog}>{t('settings.changelog')}</button>
+        <a className="link" href="https://meioorc.com" target="_blank" rel="noopener">Meio-Orc</a>
         <a className="link" href="https://github.com/sergiosjs/iron-oracle">GitHub</a>
         <a className="link" href="https://www.ironswornrpg.com/">ironswornrpg.com</a>
       </p>

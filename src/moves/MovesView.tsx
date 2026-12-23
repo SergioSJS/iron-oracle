@@ -1,4 +1,5 @@
 import { FaArrowLeft, FaRegStar } from 'react-icons/fa';
+import { MadeBy } from '../components/MadeBy';
 import { StarButton } from '../components/StarButton';
 import type { GameMode, Language } from '../engine/types';
 import { useI18n } from '../i18n/context';
@@ -92,6 +93,7 @@ export default function MovesView({ game, delve, id, query, onOpen }: Props) {
                 <MoveList favorites={favorites} moves={movesOf(game, lang).filter((m) => m.categoryId === c.id)} game={game} categories={categories} current={move?.id} onOpen={onOpen} />
               </section>
             ))}
+            {!heading && !move && <MadeBy />}
           </>
         )}
       </section>

@@ -17,6 +17,7 @@ Todas as mudanças notáveis neste projeto serão documentadas aqui.
 - Cada categoria com a cor do livro e um ícone. No desktop, o movimento abre em um painel ao lado da lista.
 - Movimentos favoritos: estrela na lista e no movimento. Os que já estavam no Pocket Moves, no mesmo navegador, vêm junto.
 - Favoritos dos oráculos sempre à vista no início e na lateral.
+- Link para o Meio-Orc no rodapé e nos ajustes.
 - Links que dá para compartilhar: cada movimento e cada tabela tem endereço próprio e abre no jogo certo.
 - Os textos e o visual vêm do Pocket Moves. Rolar o movimento ainda não faz parte desta versão.
 

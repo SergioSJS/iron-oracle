@@ -8,6 +8,7 @@ import { hrefFor } from '../state/useRoute';
 import { AskBar } from './AskBar';
 import { Favorites } from './Favorites';
 import { OracleIcon } from './icons';
+import { MadeBy } from './MadeBy';
 import type { OracleActions } from './OraclePage';
 
 export function CollectionLinks({ game, delve, current }: { game: GameMode; delve: boolean; current?: string }) {
@@ -83,6 +84,7 @@ export function Home({ game, delve, actions, question, onQuestion }: Props) {
       <nav className="home-tables" aria-label={t('home.tables')}>
         <CollectionLinks game={game} delve={delve} />
       </nav>
+      <MadeBy />
     </div>
   );
 }
