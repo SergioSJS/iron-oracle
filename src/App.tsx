@@ -5,13 +5,18 @@ import { D10Icon } from './components/D10Icon';
 import { ChangelogDialog } from './components/ChangelogDialog';
 import { FavoritesPage } from './components/Favorites';
 import { CollectionLinks, Home } from './components/Home';
+import { ImpactLayer } from './components/ImpactLayer';
 import { OraclePage } from './components/OraclePage';
 import type { OracleActions } from './components/OraclePage';
 import { ReferenceDialog } from './components/ReferenceDialog';
+import { MoveDice } from './components/RolledDie';
 import { ResultSheet } from './components/ResultSheet';
 import { ResultsPanel } from './components/ResultsPanel';
 import { SearchResults } from './components/SearchResults';
 import { SettingsDialog } from './components/SettingsDialog';
+import { TileLinks } from './components/TileLinks';
+import { FAVORITES_COLOR, HOME_COLOR, ORACLE_COLOR } from './components/tint';
+import type { ActionRequest } from './engine/action';
 import type { Appearance } from './components/SettingsDialog';
 import { SiteView } from './components/SiteView';
 import { REGIONS, nodes } from './engine/data';
@@ -21,14 +26,20 @@ import { I18nContext } from './i18n/context';
 import { translate } from './i18n/strings';
 import { parseIds } from './state/parse';
 import { bool, oneOf, usePersisted } from './state/persisted';
+import { useCharacter } from './state/useCharacter';
+import { colorFor, firstDiceColor, parseDiceColor } from './state/diceColor';
+import type { DiceColor } from './state/diceColor';
 import { useDice } from './state/useDice';
+import { playSound } from './state/sound';
 import { useDelve } from './state/useDelve';
+import { useImpact } from './state/useImpact';
 import { useResults } from './state/useResults';
 import { go, hrefFor, useRoute } from './state/useRoute';
 
 // Movimentos é um módulo à parte: só carrega quando alguém o abre.
 const MovesView = lazy(() => import('./moves/MovesView'));
 const MovesNav = lazy(() => import('./moves/MovesNav'));
+const RollDialog = lazy(() => import('./moves/RollDialog'));
 
 type Module = 'moves' | 'oracles';
 const GAMES: Array<{ id: GameMode; label: string }> = [{ id: 'ironsworn', label: 'Ironsworn' }, { id: 'starforged', label: 'Starforged' }];
@@ -45,10 +56,15 @@ export default function App() {
   const [delveOn, setDelveOn] = usePersisted<boolean>('showDelve', bool, true);
   const [favorites, setFavorites] = usePersisted<string[]>('oracle-favorites', parseIds, []);
   const [dice, setDice] = usePersisted<boolean>('dice3d', bool, false);
+  const [diceOnSets, setDiceOnSets] = usePersisted<boolean>('dice3dSets', bool, false);
+  const [diceColor, setDiceColor] = usePersisted<DiceColor>('diceColor', parseDiceColor, firstDiceColor());
+  const [effects, setEffects] = usePersisted<boolean>('effects', bool, true);
+  const [sound, setSound] = usePersisted<boolean>('sound', bool, false);
   const [question, setQuestion] = useState('');
   const [query, setQuery] = useState('');
   const [dialog, setDialog] = useState<'settings' | 'changelog' | { reference: string } | null>(null);
   const [docked, setDocked] = useState(false);
+  const [freeRoll, setFreeRoll] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
 
   const route = useRoute();
@@ -57,9 +73,11 @@ export default function App() {
   const linked = route.view === 'moves' ? route.game : route.view === 'site' ? 'ironsworn' : oracle?.game;
   const changing = linked && linked !== game;
   if (changing) setGame(linked);
-  const { cast, rolling } = useDice(dice, game);
-  const results = useResults(game, region, lang, cast);
-  const delve = useDelve(lang, cast);
+  const { cast, rolling } = useDice(dice, diceOnSets, colorFor(diceColor, game), sound);
+  const { impact, strike } = useImpact(effects, sound);
+  const results = useResults(game, region, lang, cast, strike);
+  const character = useCharacter(game);
+  const delve = useDelve(lang, cast, strike);
   const i18n = useMemo(() => ({ lang, t: (...args: Parameters<typeof translate> extends [Language, ...infer R] ? R : never) => translate(lang, ...args) }), [lang]);
   const { t } = i18n;
 
@@ -75,6 +93,8 @@ export default function App() {
   const inMoves = module === 'moves';
   const movesId = route.view === 'moves' ? route.id : undefined;
   const latest = results.entries[0];
+  const rollMove = (request: ActionRequest) => results.rollMove(request, () => setDocked(true));
+  const rollLatestAgain = () => ('roll' in latest ? rollMove({ ...latest.roll, momentum: character.momentum }) : roll(latest.root.id));
   const hits = useMemo(() => (query.trim() && !inMoves ? search(query, game, delveOn, lang) : null), [query, inMoves, game, delveOn, lang]);
 
   const roll = (id: string) => {
@@ -136,7 +156,7 @@ export default function App() {
       const ask = ASK[game][Number(e.key) - 1];
       if (ask) roll(ask.id);
       else if (e.key === '/') searchRef.current?.focus();
-      else if (e.key.toLowerCase() === 'r' && latest) roll(latest.root.id);
+      else if (e.key.toLowerCase() === 'r' && latest) rollLatestAgain();
       else if (e.key === 'Escape' && docked) setDocked(false);
       else return;
       e.preventDefault();
@@ -156,7 +176,7 @@ export default function App() {
 
   const actions: OracleActions = {
     region,
-    latest: latest?.root,
+    latest: latest && 'root' in latest ? latest.root : undefined,
     favorites,
     onFavorite: (id) => setFavorites((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])),
     onRoll: roll,
@@ -191,6 +211,7 @@ export default function App() {
           ))}
         </fieldset>
         <nav className="modules" aria-label={t('nav.sections')}>{moduleTabs}</nav>
+        <button type="button" className="free-roll" aria-label={t('roll.free')} title={t('roll.free')} onClick={() => setFreeRoll(true)}><MoveDice /></button>
         <div className="search">
           <FaSearch aria-hidden />
           <input
@@ -224,9 +245,13 @@ export default function App() {
             <Suspense fallback={null}><MovesNav game={game} delve={delveOn} id={movesId} /></Suspense>
           ) : (
             <>
-              <a className="side-home" href="#/" aria-current={view === 'home' ? 'page' : undefined}><D10Icon /> {t('nav.home')}</a>
-              <a className="side-home" href="#/favorites" aria-current={view === 'favorites' ? 'page' : undefined}><FaStar aria-hidden /> {t('home.favorites')}</a>
-              {showSite && <a className="side-home" href="#/site" aria-current={view === 'site' ? 'page' : undefined}><FaDungeon aria-hidden /> {t('delve.title')}</a>}
+              <TileLinks
+                tiles={[
+                  { href: '#/', name: t('nav.home'), icon: <D10Icon />, color: HOME_COLOR, current: view === 'home' },
+                  { href: '#/favorites', name: t('home.favorites'), icon: <FaStar className="category-icon" aria-hidden />, color: FAVORITES_COLOR, current: view === 'favorites' },
+                  ...(showSite ? [{ href: '#/site', name: t('delve.title'), icon: <FaDungeon className="category-icon" aria-hidden />, color: ORACLE_COLOR[game], current: view === 'site' }] : []),
+                ]}
+              />
               <CollectionLinks game={game} delve={delveOn} current={oracleHere?.id} />
             </>
           )}
@@ -234,7 +259,7 @@ export default function App() {
         <main id="main" tabIndex={-1}>
           {view === 'moves' ? (
             <Suspense fallback={null}>
-              <MovesView game={game} delve={delveOn} id={movesId} query={query} onOpen={clearSearch} />
+              <MovesView game={game} delve={delveOn} id={movesId} query={query} onOpen={clearSearch} roller={{ character, latest: docked && !rolling ? latest : undefined, onRoll: rollMove, onOracle: roll }} />
             </Suspense>
           ) : hits ? (
             <SearchResults query={query} hits={hits} onRoll={roll} onOpen={clearSearch} />
@@ -248,16 +273,17 @@ export default function App() {
             <Home game={game} delve={delveOn} question={question} onQuestion={setQuestion} actions={actions} />
           )}
         </main>
-        <div className="aside"><ResultsPanel results={results} onReference={actions.onReference} /></div>
+        <div className="aside"><ResultsPanel results={results} character={character} onReference={actions.onReference} /></div>
       </div>
 
+      {effects && impact && <ImpactLayer key={impact.key} impact={impact} />}
       <div id="dice" aria-hidden />
       <p className="rolling" role="status">{rolling && t('results.rolling')}</p>
 
       <div className="bottom">
         <div aria-live="polite">
-          {docked && latest && !rolling && view !== 'results' && view !== 'site' && (
-            <ResultSheet key={latest.key} entry={latest} results={results} onReference={actions.onReference} onClose={() => setDocked(false)} />
+          {docked && latest && !rolling && view !== 'results' && (view !== 'site' || 'roll' in latest) && (
+            <ResultSheet key={latest.key} entry={latest} results={results} character={character} onReference={actions.onReference} onClose={() => setDocked(false)} />
           )}
         </div>
         <nav className="tabs" aria-label={t('nav.sections')}>
@@ -266,12 +292,22 @@ export default function App() {
         </nav>
       </div>
 
+      {freeRoll && <Suspense fallback={null}><RollDialog ask={{}} game={game} character={character} onRoll={rollMove} onClose={() => setFreeRoll(false)} /></Suspense>}
       {dialog === 'settings' && (
         <SettingsDialog
           appearance={appearance}
           delve={delveOn}
           dice={dice}
           onDice={setDice}
+          diceOnSets={diceOnSets}
+          onDiceOnSets={setDiceOnSets}
+          diceColor={diceColor}
+          game={game}
+          onDiceColor={setDiceColor}
+          effects={effects}
+          onEffects={setEffects}
+          sound={sound}
+          onSound={(on) => { setSound(on); if (on) playSound('strong_hit', false); }}
           onLanguage={setLang}
           onAppearance={setAppearance}
           onDelve={setDelveOn}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FaPlus, FaRedo, FaTimes } from 'react-icons/fa';
+import { answerOf } from '../engine/answer';
 import { nodes, references, resolveId } from '../engine/data';
 import { linksIn, rowFor } from '../engine/roll';
 import type { Path } from '../engine/roll';
@@ -8,6 +9,7 @@ import type { RollNode } from '../engine/types';
 import { useI18n } from '../i18n/context';
 import { FateRail } from './FateRail';
 import { RichText } from './RichText';
+import { ChallengeDie, PercentDice } from './RolledDie';
 
 export interface NodeActions {
   onFollow: (path: Path, target: string, from?: string) => void;
@@ -50,13 +52,16 @@ export function ResultNode({ node, path = [], lead = false, within, siblings = [
   const { onFollow, onReference, onReroll, onRemove } = actions;
   const table = nodes.get(node.id);
   const row = table?.kind === 'table' ? rowFor(table, node.row) : undefined;
+  // Tabela curta, de até dez faixas: um d10 basta.
+  const small = table?.kind === 'table' && table.rows.every((r) => (r.max ?? r.min ?? 0) <= 10);
   const text = resultText(node, lang);
   const detail = row ? rowDetail(node.id, row, lang) : '';
   const name = labelOf(node.id, lang, within);
   const more = table?.kind === 'table' && (table.recommended?.max ?? 1) > 1 && onReroll;
 
   // Só nas tabelas de sim e não a duplicata (11, 22… 00) muda a leitura.
-  const isMatch = node.id.includes('/ask_the_oracle/') && node.roll !== undefined && (node.roll % 11 === 0 || node.roll === 100);
+  const answer = answerOf(node);
+  const isMatch = !!answer && answer.digits[0] === answer.digits[1];
   const twist = `recipe:${node.id.startsWith('classic') ? 'is' : 'sf'}-action-theme`;
 
   const renderLink = (label: string, target: string, key: number) => {
@@ -73,11 +78,11 @@ export function ResultNode({ node, path = [], lead = false, within, siblings = [
   return (
     <div className={`node${lead ? ' node-lead' : ''}${node.roll === undefined ? ' node-group' : ''}`}>
       <div className="node-row">
-        {lead && node.roll !== undefined && <span className="die" aria-hidden>{node.roll}</span>}
+        {lead && node.roll !== undefined && (small ? <ChallengeDie value={node.roll} beaten tilt={-8} /> : <PercentDice value={node.roll} />)}
         <div className="node-main">
           <p className="node-name">
             {name}
-            {node.roll !== undefined && <span className={lead ? 'node-roll sr-only' : 'node-roll'}>{node.roll}</span>}
+            {node.roll !== undefined && <span className="node-roll">{node.roll}</span>}
           </p>
           {text && (
             <p className="node-text" lang={lang === 'pt' ? 'pt-BR' : 'en'}>

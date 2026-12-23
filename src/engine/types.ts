@@ -1,3 +1,5 @@
+import type { ActionRoll } from './action';
+
 export type Language = 'pt' | 'en';
 export type GameMode = 'ironsworn' | 'starforged';
 export type Region = 'terminus' | 'outlands' | 'expanse';
@@ -65,7 +67,7 @@ export interface RollNode {
   children: RollNode[];
 }
 
-export interface LogEntry {
+export interface OracleEntry {
   key: string;
   at: number;
   game: GameMode;
@@ -76,6 +78,17 @@ export interface LogEntry {
   /** Anotação de quem joga. */
   note?: string;
 }
+
+export interface MoveEntry {
+  key: string;
+  at: number;
+  game: GameMode;
+  roll: ActionRoll;
+  note?: string;
+}
+
+/** O diário mistura oráculos e movimentos; `'roll' in entry` separa um do outro. */
+export type LogEntry = OracleEntry | MoveEntry;
 
 export type Die = (sides: number) => number | undefined;
 

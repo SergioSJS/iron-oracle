@@ -4,11 +4,12 @@ import { delveDangerTranslations, delveFeatureTranslations } from '../i18n/oracl
 import { referenceTranslations } from '../i18n/oracleTranslations/references';
 import { strings } from '../i18n/strings';
 import { REGIONS, nodes, references, resolveId, siteDomains, siteThemes } from './data';
-import { STATS, delveTheDepths, outcomeOf, rollDanger, rollFeature } from './delve';
+import { outcomeOf } from './action';
+import { STATS, delveTheDepths, rollDanger, rollFeature } from './delve';
 import type { Site } from './delve';
 import { numbered, rangeOf } from './numbering';
 import { recipes, runRecipe } from './recipes';
-import { appendAt, diceNeeded, linksIn, rollAny, rollTable, rowFor, updateAt } from './roll';
+import { appendAt, diceNeeded, linksIn, rollAny, rollTable, rowFor, updateAt, isSet } from './roll';
 import { search } from './search';
 import { cardName, cardText, plain, resultText, rowDetail, rowText, toJournal, toPlainText } from './text';
 import type { RollNode, TableNode } from './types';
@@ -360,5 +361,14 @@ describe('Brazilian book numbering', () => {
   it('chains the right table when the order changed', () => {
     const node = runRecipe('sf-location-theme', { region: 'terminus', lang: 'pt', die: () => 30 })!;
     expect(node.children[1].id).toBe('starforged/oracles/location_themes/ruined/feature');
+  });
+});
+
+describe('isSet', () => {
+  it('counts recipes and whole groups, not single tables', () => {
+    expect(isSet('recipe:is-spark')).toBe(true);
+    expect(isSet('starforged/collections/oracles/characters')).toBe(true);
+    expect(isSet('starforged/oracles/characters/first_look')).toBe(false);
+    expect(isSet('classic/oracles/moves/ask_the_oracle/likely')).toBe(false);
   });
 });

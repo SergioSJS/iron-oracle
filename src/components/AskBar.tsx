@@ -16,7 +16,7 @@ export function AskBar({ game, question, onQuestion, onRoll }: { game: GameMode;
         {ASK[game].map(({ id, yes }) => (
           <button type="button" key={id} className="ask-button" onClick={() => onRoll(id)}>
             <span className="ask-name">{nameOf(id, lang)}</span>
-            <span className="ask-odds">{t('ask.odds', { n: yes })}</span>
+            <span className="ask-odds">{yes}% <span className="ask-yes">{t('ask.yes')}</span></span>
             <span className="ask-meter" aria-hidden><span style={{ width: `${yes}%` }} /></span>
           </button>
         ))}

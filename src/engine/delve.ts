@@ -1,10 +1,11 @@
+import { SCORE_MAX, outcomeOf } from './action';
+import type { ActionOutcome } from './action';
 import { getTable, siteDomains, siteThemes } from './data';
 import { rollTable, rowFor } from './roll';
 import type { RollContext, RollNode } from './types';
 
 export type SiteRank = 'troublesome' | 'dangerous' | 'formidable' | 'extreme' | 'epic';
 export type DelveStat = 'edge' | 'shadow' | 'wits';
-export type Outcome = 'strong_hit' | 'weak_hit' | 'miss';
 
 export const RANKS: SiteRank[] = ['troublesome', 'dangerous', 'formidable', 'extreme', 'epic'];
 export const STATS: DelveStat[] = ['edge', 'shadow', 'wits'];
@@ -23,12 +24,14 @@ export interface Site {
 export interface DelveEntry {
   key: string;
   at: number;
-  kind: 'delve' | 'feature' | 'danger' | 'opportunity' | 'objective';
+  kind: 'delve' | 'feature' | 'danger' | 'opportunity' | 'objective' | 'oracle';
   stat?: DelveStat;
   bonus?: number;
   action?: number;
   challenge?: [number, number];
-  outcome?: Outcome;
+  /** Dado de ação mais atributo, ou caixas cheias no objetivo. No máximo 10. */
+  score?: number;
+  outcome?: ActionOutcome;
   /** Riscos somados à trilha por esta jogada. */
   ticks: number;
   /** Falta escolher entre progresso e oportunidade. */
@@ -37,11 +40,6 @@ export interface DelveEntry {
 }
 
 const die = (sides: number, ctx: RollContext) => ctx.die?.(sides) ?? 1 + Math.floor((ctx.random ?? Math.random)() * sides);
-
-export function outcomeOf(score: number, challenge: [number, number]): Outcome {
-  const beaten = challenge.filter((c) => score > c).length;
-  return beaten === 2 ? 'strong_hit' : beaten === 1 ? 'weak_hit' : 'miss';
-}
 
 /** 1–20 na carta de tema, 21–100 na de domínio. */
 export function rollFeature(site: Site, ctx: RollContext): RollNode[] {
@@ -73,8 +71,9 @@ type Draft = Omit<DelveEntry, 'key' | 'at'>;
 export function delveTheDepths(site: Site, stat: DelveStat, bonus: number, ctx: RollContext): Draft {
   const action = die(6, ctx);
   const challenge: [number, number] = [die(10, ctx), die(10, ctx)];
-  const outcome = outcomeOf(action + bonus, challenge);
-  const base = { kind: 'delve' as const, stat, bonus, action, challenge, outcome };
+  const score = Math.min(SCORE_MAX, action + bonus);
+  const outcome = outcomeOf(score, challenge);
+  const base = { kind: 'delve' as const, stat, bonus, action, score, challenge, outcome };
   const step = TICKS[site.rank];
 
   if (outcome === 'miss') return { ...base, ticks: 0, results: rollDanger(site, ctx) };
@@ -93,7 +92,8 @@ export function delveTheDepths(site: Site, stat: DelveStat, bonus: number, ctx: 
 /** Localizar seu Objetivo: caixas cheias contra os dados de desafio. */
 export function locateObjective(site: Site, ctx: RollContext): Draft {
   const challenge: [number, number] = [die(10, ctx), die(10, ctx)];
-  return { kind: 'objective', challenge, outcome: outcomeOf(Math.floor(site.progress / 4), challenge), ticks: 0, results: [] };
+  const score = Math.floor(site.progress / 4);
+  return { kind: 'objective', score, challenge, outcome: outcomeOf(score, challenge), ticks: 0, results: [] };
 }
 
 export const isValidSite = (s: Site | null): s is Site => !!s && siteThemes.has(s.theme) && siteDomains.has(s.domain) && s.rank in TICKS;

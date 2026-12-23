@@ -1,8 +1,7 @@
 import { FaChevronRight, FaDungeon } from 'react-icons/fa';
 import { roots, nodes } from '../engine/data';
-import { recipes } from '../engine/recipes';
 import { nameOf } from '../engine/text';
-import type { GameMode } from '../engine/types';
+import type { GameMode, Language } from '../engine/types';
 import { useI18n } from '../i18n/context';
 import { hrefFor } from '../state/useRoute';
 import { AskBar } from './AskBar';
@@ -10,36 +9,36 @@ import { Favorites } from './Favorites';
 import { OracleIcon } from './icons';
 import { MadeBy } from './MadeBy';
 import type { OracleActions } from './OraclePage';
+import { SetList } from './SetList';
+import { TileLinks } from './TileLinks';
+import type { Tile } from './TileLinks';
+import { ORACLE_COLOR } from './tint';
+
+const tilesOf = (game: GameMode, delve: boolean, lang: Language, current?: string): Tile[] =>
+  roots[game].filter((id) => nodes.get(id)!.delve === delve).map((id) => ({
+    href: hrefFor({ view: 'oracle', id }), name: nameOf(id, lang), icon: <OracleIcon id={id} />, color: ORACLE_COLOR[game], current: current === id || current?.startsWith(`${id}/`),
+  }));
+
+export function CollectionList({ game, delve, current }: { game: GameMode; delve: boolean; current?: string }) {
+  const { lang } = useI18n();
+  return <TileLinks tiles={tilesOf(game, delve, lang, current)} />;
+}
 
 export function CollectionLinks({ game, delve, current }: { game: GameMode; delve: boolean; current?: string }) {
-  const { lang, t } = useI18n();
-  const list = (isDelve: boolean) => (
-    <ul className="collection-links">
-      {roots[game].filter((id) => nodes.get(id)!.delve === isDelve).map((id) => (
-        <li key={id}>
-          <a href={hrefFor({ view: 'oracle', id })} aria-current={current?.startsWith(id) ? 'page' : undefined}>
-            <OracleIcon id={id} /> {nameOf(id, lang)}
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
+  const { t } = useI18n();
   return (
     <>
       <h2>{t('home.tables')}</h2>
-      {list(false)}
+      <CollectionList game={game} delve={false} current={current} />
       {game === 'ironsworn' && delve && (
         <>
           <h2>{t('home.delve')}</h2>
-          {list(true)}
+          <CollectionList game={game} delve current={current} />
         </>
       )}
     </>
   );
 }
-
-/** O que mais se rola vem maior, no topo. */
-const LEAD: Record<GameMode, string[]> = { ironsworn: ['half', 'half'], starforged: ['full', 'half', 'half'] };
 
 interface Props {
   game: GameMode;
@@ -50,18 +49,7 @@ interface Props {
 }
 
 export function Home({ game, delve, actions, question, onQuestion }: Props) {
-  const { lang, t } = useI18n();
-  const setList = (isDelve: boolean) => (
-    <ul className="sets">
-      {recipes.filter((r) => r.game === game && !!r.delve === isDelve).map((r, i) => (
-        <li key={r.id} className={(isDelve ? ['full'] : LEAD[game])[i]}>
-          <button type="button" onClick={() => actions.onRoll(`recipe:${r.id}`)}>
-            <span className="badge"><OracleIcon id={`recipe:${r.id}`} /></span> <span>{nameOf(`recipe:${r.id}`, lang)}</span>
-          </button>
-        </li>
-      ))}
-    </ul>
-  );
+  const { t } = useI18n();
   return (
     <div className="home">
       <h1 className="sr-only">{t('nav.oracles')}</h1>
@@ -72,16 +60,16 @@ export function Home({ game, delve, actions, question, onQuestion }: Props) {
       </section>
       <section>
         <h2>{t('home.sets')}</h2>
-        {setList(false)}
+        <SetList game={game} onRoll={actions.onRoll} />
       </section>
       {delve && game === 'ironsworn' && (
         <section>
           <h2>{t('home.delve')}</h2>
-          {setList(true)}
-          <a className="site-link table-group" href="#/site"><span><FaDungeon aria-hidden /> {t('delve.title')}</span> <FaChevronRight aria-hidden /></a>
+          <SetList game={game} delve onRoll={actions.onRoll} />
+          <a className="site-link table-group" href="#/site"><span className="badge"><FaDungeon aria-hidden /></span><span><strong>{t('delve.title')}</strong></span><FaChevronRight aria-hidden className="go" /></a>
         </section>
       )}
-      <nav className="home-tables" aria-label={t('home.tables')}>
+      <nav className="home-tables category-grid" aria-label={t('home.tables')}>
         <CollectionLinks game={game} delve={delve} />
       </nav>
       <MadeBy />

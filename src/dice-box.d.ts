@@ -25,6 +25,16 @@ declare module '@3d-dice/dice-box' {
     theme?: string
     themeColor?: string
     scale?: number
+    gravity?: number
+    linearDamping?: number
+    angularDamping?: number
+    friction?: number
+    restitution?: number
+    throwForce?: number
+    spinForce?: number
+    startingHeight?: number
+    /** Milissegundos até congelar um dado que ainda treme. */
+    settleTimeout?: number
     offscreen?: boolean
     enableShadows?: boolean
     onRollComplete?: (results: DiceBoxRollGroup[]) => void
@@ -38,8 +48,7 @@ declare module '@3d-dice/dice-box' {
       notation: string | string[],
       options?: { theme?: string; themeColor?: string; newStartPoint?: boolean },
     ): Promise<DiceBoxDieResult[]>
+    getRollResults(): DiceBoxRollGroup[]
     clear(): DiceBox
-    hide(): DiceBox
-    show(): DiceBox
   }
 }

@@ -3,16 +3,19 @@ import { FaDownload, FaPen, FaTrash } from 'react-icons/fa';
 import { entryText, toJournal } from '../engine/text';
 import type { LogEntry } from '../engine/types';
 import { useI18n } from '../i18n/context';
+import type { Character } from '../state/useCharacter';
 import type { Results } from '../state/useResults';
+import { ActionResult } from './ActionResult';
 import { CopyButton } from './CopyButton';
 import { ResultNode } from './ResultNode';
 
 interface Props {
   results: Results;
+  character: Character;
   onReference: (id: string) => void;
 }
 
-export function ResultsPanel({ results, onReference }: Props) {
+export function ResultsPanel({ results, character, onReference }: Props) {
   const { lang, t } = useI18n();
   const { entries } = results;
 
@@ -27,15 +30,19 @@ export function ResultsPanel({ results, onReference }: Props) {
 
   const render = (entry: LogEntry, lead: boolean) => (
     <article className={lead ? 'result result-latest' : 'result'} key={entry.key} aria-label={lead ? t('results.latest') : undefined}>
-      {entry.question && <p className="question">{entry.question}</p>}
-      <ResultNode
-        node={entry.root}
-        lead={lead}
-        onReference={onReference}
-        onFollow={(path, target, from) => results.follow(entry, path, target, from)}
-        onReroll={(path) => results.reroll(entry, path)}
-        onRemove={(path) => results.remove(entry, path)}
-      />
+      {'roll' in entry ? <ActionResult entry={entry} results={results} character={character} latest={lead} onRemove={() => results.remove(entry)} /> : (
+        <>
+          {entry.question && <p className="question">{entry.question}</p>}
+          <ResultNode
+            node={entry.root}
+            lead={lead}
+            onReference={onReference}
+            onFollow={(path, target, from) => results.follow(entry, path, target, from)}
+            onReroll={(path) => results.reroll(entry, path)}
+            onRemove={(path) => results.remove(entry, path)}
+          />
+        </>
+      )}
       {editing === entry.key ? (
         <textarea
           className="note-input"

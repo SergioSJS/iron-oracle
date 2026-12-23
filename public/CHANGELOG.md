@@ -10,6 +10,13 @@ Todas as mudanças notáveis neste projeto serão documentadas aqui.
 - A segunda coluna de algumas tabelas, como a função de cada nave, passou a aparecer.
 - Delve não tem edição brasileira: a tradução é própria e foi alinhada aos termos oficiais.
 
+### Explorar um sítio
+
+- Tela redesenhada: entrada ilustrada do sítio, painéis de progresso e de avanço, e o resultado de cada jogada com os dados do ícone.
+- Todos os oráculos de Delve ao alcance ali mesmo. Os conjuntos rolam direto no diário da exploração.
+- "Localizar seu Objetivo" mostra a pontuação de progresso contra os dados de desafio.
+- Encerrar um sítio limpa o diário, e "Desfazer" traz tudo de volta.
+
 ### Movimentos
 
 - Movimentos e Oráculos no mesmo app, cada um do seu lado. Um toque troca de lado e volta à última tela aberta.
@@ -17,14 +24,23 @@ Todas as mudanças notáveis neste projeto serão documentadas aqui.
 - Cada categoria com a cor do livro e um ícone. No desktop, o movimento abre em um painel ao lado da lista.
 - Movimentos favoritos: estrela na lista e no movimento. Os que já estavam no Pocket Moves, no mesmo navegador, vêm junto.
 - Favoritos dos oráculos sempre à vista no início e na lateral.
-- Ícone novo, com os 2d10 do oráculo.
+- Ícone novo, com os 2d10 do oráculo. Os mesmos dados mostram o resultado das rolagens.
 - App instalado: ícone próprio no iPhone, cabeçalho fora do relógio e atualização sozinha ao abrir.
 - Link para o Meio-Orc no rodapé e nos ajustes.
 - Links que dá para compartilhar: cada movimento e cada tabela tem endereço próprio e abre no jogo certo.
-- Os textos e o visual vêm do Pocket Moves. Rolar o movimento ainda não faz parte desta versão.
+- Rolar a partir do movimento: toque no atributo, confira valor, adicionais e ímpeto, e a tela vai até o resultado que saiu. Movimentos de progresso e tabelas d100 também rolam ali.
+- Queimar ímpeto quando ele melhora o resultado, e ímpeto negativo que anula o dado de ação.
+- Rolagens de movimento entram no diário, com anotação, cópia e exportação. Valores salvos no Pocket Moves, no mesmo navegador, vêm junto.
+- Rolagem livre, sem movimento, por um botão sempre à vista no topo do app.
+- Os textos e o visual vêm do Pocket Moves. As faixas de Faça uma Descoberta e de Pagar o Preço foram corrigidas pelo livro.
 
 ### Rolagens
 
+- Explorar as Profundezas limita a pontuação a 10, como manda o livro: um 10 no dado de desafio não é mais vencido.
+- No celular, Consultar o Oráculo cabe em uma linha, com a chance de cada botão em destaque.
+- Efeito de tela para falha, sucesso parcial e sucesso total nos movimentos, e para o sim e o não do oráculo. O fogo da forja toma a tela, acende e não firma, ou se apaga em cinza. Na duplicata, os dois dados se chocam no meio da tela. Dá para desligar em Ajustes.
+- Som dos dados batendo na mesa e de cada resultado, da bigorna ao ferro quente na água. Vem desligado; ligue em Ajustes.
+- Conjuntos com botões menores e todos do mesmo tamanho.
 - Todos os links entre tabelas funcionam. Antes, os que levavam a um grupo de tabelas, a movimentos ou a regiões não faziam nada.
 - Clicar em um link rola dentro do resultado que o citou.
 - Movimentos e regiões abrem um cartão de leitura.
@@ -35,7 +51,7 @@ Todas as mudanças notáveis neste projeto serão documentadas aqui.
 
 ### Dados, perguntas e diário
 
-- Dados 3D com física: o número que cai na mesa é o que vale. Vêm desligados; ligue em Ajustes.
+- Dados 3D com física: o número que cai na mesa é o que vale. Vêm desligados; ligue em Ajustes, onde também dá para escolher a cor e se eles aparecem ao rolar um conjunto. A cor escolhida no Pocket Moves, no mesmo navegador, vem junto.
 - Consultar o Oráculo aceita a pergunta, que fica guardada com a resposta.
 - Duplicata nas tabelas de sim e não avisa que é resultado extremo ou reviravolta e oferece Ação e Tema.
 - Faísca de cena: personagem, lugar, ação, tema e complicação em uma jogada.
@@ -43,6 +59,9 @@ Todas as mudanças notáveis neste projeto serão documentadas aqui.
 
 ### Interface
 
+- Corrigido: com dados 3D, mudar o tamanho da janela ou girar o celular fazia toda rolagem dar o valor máximo até recarregar a página.
+- Menu de Oráculos em peças, no estilo de Movimentos.
+- Página de tabela mais compacta: voltar e compartilhar ficam na faixa ilustrada. Grupos pequenos, como os nomes de personagem, abrem ali mesmo; os outros mostram o que têm dentro.
 - Visual novo inspirado nos livros, com faixa ilustrada e botões em relevo.
 - Interface refeita para celular, tablet e desktop, sem janela por cima a cada rolagem.
 - No celular, o resultado sobe do rodapé com o número, cada item do conjunto, os links e o botão de rolar de novo.

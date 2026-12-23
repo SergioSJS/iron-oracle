@@ -3,6 +3,8 @@ import { oracleTranslations } from '../i18n/oracleTranslations';
 import { referenceTranslations } from '../i18n/oracleTranslations/references';
 import { translate } from '../i18n/strings';
 import type { StringKey } from '../i18n/strings';
+import { isCancelled, resultOf, rolledScore, scoreOf } from './action';
+import type { ActionRoll } from './action';
 import { nodes, references, resolveId, siteDomains, siteThemes } from './data';
 import type { SiteCard } from './data';
 import { rowFor } from './roll';
@@ -138,8 +140,27 @@ export function toPlainText(node: RollNode, lang: Language, depth = 0, within?: 
   return [line, ...node.children.map((c) => toPlainText(c, lang, depth + 1, node.id))].join('\n');
 }
 
+export const actionTitle = (r: ActionRoll, lang: Language) => r.move?.title[lang] ?? translate(lang, `roll.${r.kind}`);
+
+const plus = (n: number) => (n < 0 ? ` − ${-n}` : ` + ${n}`);
+
+/** A conta por extenso: "4 + 2 + 1 = 7 contra 3 e 9". */
+export function actionMath(r: ActionRoll, lang: Language): string {
+  const [a, b] = r.challenge;
+  const sum = r.kind === 'progress' ? '' : `${isCancelled(r) ? 0 : r.action}${r.stat ? plus(r.value) : ''}${r.adds ? plus(r.adds) : ''} = `;
+  const burned = r.burned === undefined ? '' : ` ${translate(lang, 'roll.burned', { n: r.burned })}`;
+  const match = a === b ? ` (${translate(lang, 'delve.match')})` : '';
+  return `${sum}${translate(lang, 'delve.objective.dice', { score: r.burned === undefined ? scoreOf(r) : rolledScore(r), a, b })}${match}${burned}`;
+}
+
+function actionText(r: ActionRoll, lang: Language): string {
+  const stat = r.stat ? ` (+${translate(lang, `stat.${r.stat}`)})` : '';
+  return `${actionTitle(r, lang)}${stat}: ${translate(lang, `delve.${resultOf(r)}`)}\n${actionMath(r, lang)}`;
+}
+
 /** Jogada inteira em texto: pergunta, resultado e anotação. */
-export const entryText = (e: LogEntry, lang: Language) => [e.question, toPlainText(e.root, lang), e.note].filter(Boolean).join('\n');
+export const entryText = (e: LogEntry, lang: Language) =>
+  ('roll' in e ? [actionText(e.roll, lang), e.note] : [e.question, toPlainText(e.root, lang), e.note]).filter(Boolean).join('\n');
 
 /** Diário em Markdown, do mais antigo ao mais novo, separado por dia. */
 export function toJournal(entries: LogEntry[], title: string, lang: Language): string {
@@ -150,9 +171,9 @@ export function toJournal(entries: LogEntry[], title: string, lang: Language): s
     const at = new Date(e.at);
     const today = at.toLocaleDateString(locale, { dateStyle: 'long' });
     if (today !== day) out.push(`## ${(day = today)}`);
-    out.push(`### ${at.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })} ${fullNameOf(e.root.id, lang)}`);
-    if (e.question) out.push(`> ${e.question}`);
-    out.push(toPlainText(e.root, lang).replace(/^( *)(?=\S)/gm, '$1- '));
+    out.push(`### ${at.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })} ${'roll' in e ? actionTitle(e.roll, lang) : fullNameOf(e.root.id, lang)}`);
+    if ('question' in e && e.question) out.push(`> ${e.question}`);
+    out.push(('roll' in e ? actionText(e.roll, lang) : toPlainText(e.root, lang)).replace(/^( *)(?=\S)/gm, '$1- '));
     if (e.note) out.push(e.note);
   }
   return `${out.join('\n\n')}\n`;

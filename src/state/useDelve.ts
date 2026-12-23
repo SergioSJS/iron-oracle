@@ -7,10 +7,10 @@ import type { Path } from '../engine/roll';
 import { parseDelveLog, parseSite } from './parse';
 import { usePersisted } from './persisted';
 import type { Cast } from './useDice';
+import type { Strike } from './useImpact';
 import { newKey } from './useResults';
 
-
-export function useDelve(lang: Language, cast: Cast) {
+export function useDelve(lang: Language, cast: Cast, strike: Strike) {
   // Tabelas de Ironsworn não variam por região.
   const CTX = { region: 'terminus' as const, lang };
   const [site, setSite] = usePersisted<Site | null>('delveState', parseSite, null);
@@ -22,6 +22,7 @@ export function useDelve(lang: Language, cast: Cast) {
   const add = (draft: Omit<DelveEntry, 'key' | 'at'>) => {
     setLog((prev) => [{ ...draft, key: newKey(), at: Date.now() }, ...prev].slice(0, 100));
     if (draft.ticks) advance(draft.ticks);
+    if (draft.outcome && draft.challenge) strike(draft.outcome, draft.challenge);
   };
 
   const edit = (key: string, fn: (e: DelveEntry) => DelveEntry) => setLog((prev) => prev.map((e) => (e.key === key ? fn(e) : e)));
@@ -34,16 +35,16 @@ export function useDelve(lang: Language, cast: Cast) {
     begin: (next: Site) => {
       setUndo(null);
       setSite(next);
-      if (!site) setLog([]);
     },
     leave: () => {
       setUndo({ site, log });
       setSite(null);
+      setLog([]);
     },
     restore: () => {
       if (undo) {
         setSite(undo.site);
-        setLog(undo.log);
+        setLog((prev) => [...prev, ...undo.log].slice(0, 100));
       }
       setUndo(null);
     },
@@ -52,6 +53,8 @@ export function useDelve(lang: Language, cast: Cast) {
     feature: () => site && cast((die) => rollFeature(site, { ...CTX, die }), (results) => add({ kind: 'feature', ticks: 0, results })),
     danger: () => site && cast((die) => rollDanger(site, { ...CTX, die }), (results) => add({ kind: 'danger', ticks: 0, results })),
     opportunity: () => cast((die) => rollOpportunity({ ...CTX, die }), (results) => add({ kind: 'opportunity', ticks: 0, results })),
+    /** Oráculo de Delve rolado daqui: fica no diário da exploração. */
+    oracle: (id: string) => cast((die) => rollAny(id, { ...CTX, die }), (node) => node && add({ kind: 'oracle', ticks: 0, results: [node] }), id),
     /** Sucesso parcial com escolha: progresso (e a nova área) ou oportunidade. */
     choose: (entry: DelveEntry, option: 'progress' | 'opportunity') => {
       if (!site) return;

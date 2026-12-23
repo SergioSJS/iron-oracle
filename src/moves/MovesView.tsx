@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { FaArrowLeft, FaRegStar } from 'react-icons/fa';
 import { MadeBy } from '../components/MadeBy';
 import { StarButton } from '../components/StarButton';
@@ -10,13 +11,16 @@ import { FAVORITES, categoriesOf, moveOf, movesOf, plainText } from './content';
 import type { Category, Move } from './content';
 import { MovePanel } from './MovePanel';
 import { searchMoves } from './searchMoves';
-import { tint } from './tint';
+import { tint } from '../components/tint';
 import { useListFilter } from './useListFilter';
 import { useMoveFavorites } from './useMoveFavorites';
 import type { MoveFavorites } from './useMoveFavorites';
+import { RollDialog } from './RollDialog';
+import type { RollAsk } from './RollDialog';
+import type { Roller } from './roller';
 import './moves.css';
 
-// Módulo à parte: conhece jogo, idioma e rota, e nada das tabelas de oráculo.
+// Módulo à parte: conhece jogo, idioma e rota. Para rolar, pede ao app pelo `roller`.
 
 interface Props {
   game: GameMode;
@@ -25,6 +29,7 @@ interface Props {
   id?: string;
   query: string;
   onOpen: () => void;
+  roller: Roller;
 }
 
 function firstSentence(move: Move, game: GameMode, lang: Language) {
@@ -50,9 +55,10 @@ function MoveList({ favorites, moves, game, categories, current, onOpen }: { fav
   );
 }
 
-export default function MovesView({ game, delve, id, query, onOpen }: Props) {
+export default function MovesView({ game, delve, id, query, onOpen, roller }: Props) {
   const { lang, t } = useI18n();
   const categories = categoriesOf(game, delve, lang);
+  const [ask, setAsk] = useState<RollAsk | null>(null);
   const favorites = useMoveFavorites(game);
   const hits = query.trim() ? searchMoves(query, game, delve, lang) : null;
   const move = id && !hits ? moveOf(game, id, lang) : undefined;
@@ -97,7 +103,8 @@ export default function MovesView({ game, delve, id, query, onOpen }: Props) {
           </>
         )}
       </section>
-      {move && <MovePanel favorites={favorites} key={move.id} move={move} game={game} category={categoriesOf(game, true, lang).find((c) => c.id === move.categoryId)!} back={back} />}
+      {move && <MovePanel roller={roller} onAsk={(stat) => setAsk({ id: move.id, stat })} favorites={favorites} key={move.id} move={move} game={game} category={categoriesOf(game, true, lang).find((c) => c.id === move.categoryId)!} back={back} />}
+      {ask && <RollDialog ask={ask} game={game} character={roller.character} onRoll={roller.onRoll} onClose={() => setAsk(null)} />}
     </div>
   );
 }

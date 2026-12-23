@@ -107,6 +107,13 @@ export function rollAny(rawId: string, ctx: RollContext, from?: string): RollNod
   };
 }
 
+/** Várias tabelas em um toque: um conjunto pronto, ou o "Rolar tudo" de um grupo. */
+export function isSet(rawId: string, from?: string) {
+  if (rawId.startsWith('recipe:')) return true;
+  const id = resolveId(rawId, from);
+  return !!id && nodes.get(id)?.kind === 'collection';
+}
+
 export type Path = number[];
 
 /** Copia a árvore trocando só o nó no caminho indicado. */
@@ -140,4 +147,19 @@ export function diceNeeded(run: (die: Die) => unknown): Map<number, number> {
   });
   const least = [...runs[0].keys()].map((sides): [number, number] => [sides, Math.min(MAX_THROWN, ...runs.map((r) => r.get(sides) ?? 0))]);
   return new Map(least.filter(([, n]) => n > 0));
+}
+
+/**
+ * Entrega os valores lidos dos dados 3D. No par percentual, "00" e "0" somam 0, que é 100. Em outro dado,
+ * 0 é leitura falha: melhor sortear tudo do que inventar um número. O que não veio sai do gerador comum.
+ */
+export function readDice(dice: { sides: string | number; value: number }[]): Die {
+  const pool = new Map<number, number[]>();
+  for (const { sides: raw, value: read } of dice) {
+    const sides = Number(String(raw).replace(/^d/i, ''));
+    const value = sides === 100 && read === 0 ? 100 : read;
+    if (value === 0) throw new Error('unread die');
+    if (value >= 1 && value <= sides) pool.set(sides, [...(pool.get(sides) ?? []), value]);
+  }
+  return (sides) => pool.get(sides)?.shift();
 }
