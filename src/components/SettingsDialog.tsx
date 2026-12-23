@@ -1,6 +1,7 @@
 import type { Language } from '../engine/types';
 import { useI18n } from '../i18n/context';
 import { Dialog } from './Dialog';
+import { Brand } from './MadeBy';
 
 export type Appearance = 'dark' | 'light';
 
@@ -36,6 +37,7 @@ export function SettingsDialog({ appearance, delve, dice, onDice, onLanguage, on
   const { lang, t } = useI18n();
   return (
     <Dialog title={t('settings.title')} onClose={onClose}>
+      <Brand />
       <Choice legend={t('settings.language')} name="language" value={lang} onChange={onLanguage} options={[{ value: 'pt', label: 'Português' }, { value: 'en', label: 'English' }]} />
       <Choice
         legend={t('settings.theme')}
@@ -59,7 +61,6 @@ export function SettingsDialog({ appearance, delve, dice, onDice, onLanguage, on
       <p className="credits">{t('settings.credits')}</p>
       <p className="credits-links">
         <button type="button" className="link" onClick={onChangelog}>{t('settings.changelog')}</button>
-        <a className="link" href="https://meioorc.com" target="_blank" rel="noopener">Meio-Orc</a>
         <a className="link" href="https://github.com/sergiosjs/iron-oracle">GitHub</a>
         <a className="link" href="https://www.ironswornrpg.com/">ironswornrpg.com</a>
       </p>

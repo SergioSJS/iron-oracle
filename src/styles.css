@@ -332,9 +332,14 @@ main, .aside { min-width: 0; }
 .prose { display: grid; gap: 0.7rem; }
 .prose ul { list-style: disc; padding-left: 1.3rem; display: grid; gap: 0.3rem; }
 .credits { color: var(--muted); font-size: 0.92em; }
-.made-by { margin-top: 1rem; text-align: center; }
-.made-by a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; color: var(--muted); font-size: 0.92rem; text-underline-offset: 0.25em; }
-.made-by a:hover { color: var(--accent); }
+.made-by { display: grid; justify-items: center; margin-top: 1rem; }
+.made-by a, .brand a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 0.92rem; text-underline-offset: 0.25em; }
+.made-by a { padding: 0 1rem; }
+:is(.made-by, .brand) a:hover { color: var(--accent); }
+.brand { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; background: var(--ground); border: 1px solid var(--line); border-radius: calc(var(--radius) + 3px); }
+.brand img { flex: none; }
+.brand p { display: grid; }
+.brand strong { font-family: var(--font-title); font-size: 1.35rem; line-height: 1.2; }
 .credits-links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; }
 .choice legend { margin-bottom: 0.4rem; font-weight: 600; }
 .choice-options { display: flex; flex-wrap: wrap; gap: 0.8rem 0.5rem; padding-bottom: 5px; }
