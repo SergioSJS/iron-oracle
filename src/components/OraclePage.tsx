@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaArrowLeft, FaChevronDown, FaChevronRight, FaDiceD20, FaRegStar, FaStar } from 'react-icons/fa';
+import { FaArrowLeft, FaChevronDown, FaChevronRight, FaDiceD20 } from 'react-icons/fa';
 import { forRegion, getTable, nodes, references, resolveId } from '../engine/data';
 import { numbered } from '../engine/numbering';
 import { recipeForCollection } from '../engine/recipes';
@@ -9,6 +9,8 @@ import { useI18n } from '../i18n/context';
 import { hrefFor } from '../state/useRoute';
 import { RichText } from './RichText';
 import { Scene } from './Scene';
+import { ShareButton } from './ShareButton';
+import { StarButton } from './StarButton';
 
 export interface OracleActions {
   region: Region;
@@ -77,9 +79,7 @@ export function TableItem({ id, title, open: initial = false, actions }: { id: s
             {recommended && recommended.max > 1 && <small>{t('table.recommended', recommended)}</small>}
           </span>
         </button>
-        <button type="button" className="icon-button star" aria-pressed={starred} aria-label={t('table.favorite', { name })} title={t('table.favorite', { name })} onClick={() => actions.onFavorite(id)}>
-          {starred ? <FaStar aria-hidden /> : <FaRegStar aria-hidden />}
-        </button>
+        <StarButton name={name} on={starred} onToggle={() => actions.onFavorite(id)} />
         <button type="button" className="icon-button" aria-expanded={open} aria-label={`${t(open ? 'table.hide' : 'table.show')}: ${name}`} title={t(open ? 'table.hide' : 'table.show')} onClick={() => setOpen(!open)}>
           <FaChevronDown aria-hidden className="chevron" />
         </button>
@@ -106,9 +106,12 @@ export function OraclePage({ id, actions }: { id: string; actions: OracleActions
 
   return (
     <section className="page" aria-labelledby="page-title">
-      <a className="back" href={hrefFor(parent ? { view: 'oracle', id: parent } : { view: 'home' })}>
-        <FaArrowLeft aria-hidden /> {parent ? nameOf(parent, lang) : t('nav.oracles')}
-      </a>
+      <div className="page-top">
+        <a className="back" href={hrefFor(parent ? { view: 'oracle', id: parent } : { view: 'home' })}>
+          <FaArrowLeft aria-hidden /> {parent ? nameOf(parent, lang) : t('nav.oracles')}
+        </a>
+        <ShareButton title={nameOf(id, lang)} />
+      </div>
       <Scene game={node.game} className="scene-page">
         <h1 id="page-title" tabIndex={-1}>{nameOf(id, lang)}</h1>
         {canRollAll && (

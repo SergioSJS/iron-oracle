@@ -32,6 +32,7 @@ Todo push na `main` publica no GitHub Pages (`.github/workflows/deploy.yml`).
 | Pasta | Conteúdo |
 | --- | --- |
 | `src/engine/` | Regras sem interface: índice das tabelas, rolagem, conjuntos, busca, Delve |
+| `src/moves/` | Movimentos: módulo à parte, carregado só ao abrir |
 | `src/i18n/` | Textos da interface e traduções dos oráculos |
 | `src/state/` | Estado salvo no navegador e navegação |
 | `src/components/` | Interface |

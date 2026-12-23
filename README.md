@@ -32,6 +32,7 @@ Every push to `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`).
 | Folder | Contents |
 | --- | --- |
 | `src/engine/` | Rules without interface: table index, rolling, sets, search, Delve |
+| `src/moves/` | Moves: a separate module, loaded only when opened |
 | `src/i18n/` | Interface strings and oracle translations |
 | `src/state/` | State saved in the browser, and navigation |
 | `src/components/` | Interface |

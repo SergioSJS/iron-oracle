@@ -1,0 +1,1418 @@
+{
+  "game": "ironsworn",
+  "categories": [
+    {
+      "id": "adventure-moves",
+      "game": "ironsworn",
+      "name": "Aventura",
+      "color": "#30393D"
+    },
+    {
+      "id": "journey-moves",
+      "game": "ironsworn",
+      "name": "Jornada",
+      "color": "#30393D"
+    },
+    {
+      "id": "scene-challenge-moves",
+      "game": "ironsworn",
+      "name": "Desafio de Cena",
+      "color": "#30393D"
+    },
+    {
+      "id": "quest-moves",
+      "game": "ironsworn",
+      "name": "Missão",
+      "color": "#30393D"
+    },
+    {
+      "id": "fate-moves",
+      "game": "ironsworn",
+      "name": "Destino",
+      "color": "#30393D"
+    },
+    {
+      "id": "relationship-moves",
+      "game": "ironsworn",
+      "name": "Relacionamento",
+      "color": "#30393D"
+    },
+    {
+      "id": "combat-moves",
+      "game": "ironsworn",
+      "name": "Combate",
+      "color": "#30393D"
+    },
+    {
+      "id": "suffer-moves",
+      "game": "ironsworn",
+      "name": "Sofrimento",
+      "color": "#30393D"
+    },
+    {
+      "id": "delve-moves",
+      "game": "ironsworn",
+      "name": "Exploração",
+      "color": "#30393D"
+    },
+    {
+      "id": "failure-moves",
+      "game": "ironsworn",
+      "name": "Fracasso",
+      "color": "#30393D"
+    },
+    {
+      "id": "threat-moves",
+      "game": "ironsworn",
+      "name": "Ameaça",
+      "color": "#30393D"
+    },
+    {
+      "id": "rarity-moves",
+      "game": "ironsworn",
+      "name": "Raridade",
+      "color": "#30393D"
+    }
+  ],
+  "moves": [
+    {
+      "id": "face-danger",
+      "game": "ironsworn",
+      "categoryId": "adventure-moves",
+      "title": "Encarar o Perigo",
+      "trigger": "**Quando você tentar algo arriscado ou reagir a uma ameaça iminente**, visualize sua ação e role. Se você agir…",
+      "rollOptions": [
+        "Com rapidez, agilidade ou precisão: **role +acuidade**.",
+        "Com charme, lealdade ou coragem: **role +coração**.",
+        "Com uma ação agressiva, defesa vigorosa, força ou resistência: **role +ferro**.",
+        "Com dissimulação, furtividade ou artimanhas: **role +sombra**.",
+        "Com especialidade, saberes ou observação: **role +astúcia**."
+      ],
+      "outcomes": {
+        "strongHit": "você é bem-sucedido. Receba +1 de ímpeto.",
+        "weakHit": "você é bem-sucedido, mas precisa pagar um preço complicado. Escolha um.\n- Você é atrasado, perde vantagem ou precisa encarar um novo perigo: sofra -1 de ímpeto.\n- Você fica cansado ou é ferido: você deve {move:endure-harm} (1 de ferimento).\n- Você fica sem ânimo ou com medo: você deve {move:endure-stress} (1 de estresse).\n- Você sacrifica recursos: sofra -1 de suprimentos.",
+        "miss": "você fracassa ou seu progresso é prejudicado por uma reviravolta dramática e prejudicial. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "endure-harm",
+        "endure-stress",
+        "pay-the-price"
+      ],
+      "sourcePage": 8
+    },
+    {
+      "id": "secure-an-advantage",
+      "game": "ironsworn",
+      "categoryId": "adventure-moves",
+      "title": "Garantir uma Vantagem",
+      "trigger": "**Quando você avaliar uma situação, fizer preparativos ou tentar ganhar vantagem**, visualize sua ação e role. Se você agir…",
+      "rollOptions": [
+        "Com rapidez, agilidade ou precisão: **role +acuidade**.",
+        "Com charme, lealdade ou coragem: **role +coração**.",
+        "Com uma ação agressiva, defesa vigorosa, força ou resistência: **role +ferro**.",
+        "Com dissimulação, furtividade ou artimanhas: **role +sombra**.",
+        "Com especialidade, saberes ou observação: **role +astúcia**."
+      ],
+      "outcomes": {
+        "strongHit": "você obtém a vantagem. Escolha um.\n- Assuma o controle: faça outro movimento agora (mas não um movimento de progresso); ao fazê-lo, adicione +1.\n- Prepare-se para agir: receba +2 de ímpeto.",
+        "weakHit": "sua vantagem não dura muito. Receba +1 de ímpeto.",
+        "miss": "você fracassa ou as suas suposições não se mostram verdadeiras. Você deve {move:pay-the-price}."
+      },
+      "sidebars": [
+        {
+          "body": "*Se preferir a versão mais robusta de Garantir uma Vantagem de Starforged, use este resultado com um sucesso.*\n**Com um sucesso total**, receba os dois. **Com um sucesso parcial**, escolha uma opção.\n- Receba +2 de ímpeto\n- Adicione +1 no seu próximo movimento (que não seja um movimento de progresso)"
+        }
+      ],
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 8
+    },
+    {
+      "id": "gather-information",
+      "game": "ironsworn",
+      "categoryId": "adventure-moves",
+      "title": "Reunir Informações",
+      "trigger": "**Quando você vasculhar uma área, fizer perguntas, conduzir uma investigação ou seguir um rastro**, role +astúcia. Se agir dentro de uma comunidade ou fizer perguntas a uma pessoa com quem compartilha um vínculo, adicione +1.",
+      "outcomes": {
+        "strongHit": "você descobre algo útil e específico. Fica claro qual caminho você deve seguir ou qual ação deve tomar para progredir. Visualize o que você aprendeu (você pode {move:ask-the-oracle}, se estiver em dúvida), e receba +2 de ímpeto.",
+        "weakHit": "a informação complica sua missão ou introduz um novo perigo. Visualize o que você descobriu (você pode {move:ask-the-oracle}, se estiver em dúvida) e receba +1 de ímpeto.",
+        "miss": "sua investigação tropeça em uma ameaça grave ou revela uma verdade indesejável que prejudica a sua missão. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "ask-the-oracle",
+        "pay-the-price"
+      ],
+      "sourcePage": 9
+    },
+    {
+      "id": "make-camp",
+      "game": "ironsworn",
+      "categoryId": "adventure-moves",
+      "title": "Montar Acampamento",
+      "trigger": "**Quando você descansar e se recuperar por várias horas na natureza**, role +suprimentos.",
+      "outcomes": {
+        "strongHit": "você e seus aliados podem, cada um, escolher duas opções.\n- Recuperar: receba +1 de vida para você e os seus companheiros.\n- Partilhar: sofra -1 de suprimentos e receba +1 de vida para você e os seus companheiros.\n- Relaxar: receba +1 de espírito.\n- Focar: receba +1 de ímpeto.\n- Preparar: quando você desmontar o acampamento, adicione +1 se você {move:undertake-a-journey}.",
+        "weakHit": "escolha uma opção.\n- Recuperar: receba +1 de vida para você e os seus companheiros.\n- Partilhar: sofra -1 de suprimentos e receba +1 de vida para você e os seus companheiros.\n- Relaxar: receba +1 de espírito.\n- Focar: receba +1 de ímpeto.\n- Preparar: quando você desmontar o acampamento, adicione +1 se você {move:undertake-a-journey}.",
+        "miss": "você não consegue descansar bem. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "undertake-a-journey",
+        "pay-the-price"
+      ],
+      "sourcePage": 9
+    },
+    {
+      "id": "heal",
+      "game": "ironsworn",
+      "categoryId": "adventure-moves",
+      "title": "Curar",
+      "trigger": "**Quando você tratar um ferimento ou doença**, role +astúcia. Se estiver cuidando dos seus próprios ferimentos, role +astúcia ou +ferro, o que for menor.",
+      "outcomes": {
+        "strongHit": "o cuidado é útil. Se você (ou o aliado que está sob seus cuidados) estiver com a condição machucado, você pode apagá-la. Então, receba ou dê até +2 de vida.",
+        "weakHit": "faça como acima, mas você deve primeiro sofrer -1 de suprimentos ou -1 de ímpeto (à sua escolha).",
+        "miss": "seu auxílio não foi efetivo. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 9
+    },
+    {
+      "id": "resupply",
+      "game": "ironsworn",
+      "categoryId": "adventure-moves",
+      "title": "Reabastecer",
+      "trigger": "**Quando você caçar, forragear ou procurar recursos**, role +astúcia.",
+      "outcomes": {
+        "strongHit": "você reforça os seus recursos. Receba +2 de suprimentos.",
+        "weakHit": "receba até +2 de suprimentos, mas sofra -1 de ímpeto para cada ponto.",
+        "miss": "você não encontra nada de útil. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 9
+    },
+    {
+      "id": "check-your-gear",
+      "game": "ironsworn",
+      "categoryId": "adventure-moves",
+      "title": "Verificar seu Equipamento",
+      "trigger": "**Quando você verificar se possui um determinado item útil e tiver pelo menos 1 de suprimentos**, role +suprimentos.",
+      "outcomes": {
+        "strongHit": "você tem o item. Receba +1 de ímpeto.",
+        "weakHit": "você tem o item, mas seus recursos estão reduzidos. Receba +1 de ímpeto e sofra -1 de suprimentos.",
+        "miss": "você não tem o item e a situação piora. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 9
+    },
+    {
+      "id": "undertake-a-journey",
+      "game": "ironsworn",
+      "categoryId": "journey-moves",
+      "title": "Embarcar numa Jornada",
+      "trigger": "**Quando você viajar por terras perigosas ou desconhecidas**, primeiro determine a classificação da sua jornada.\n\nEm seguida, para cada segmento da sua jornada, role +astúcia. Se estiver partindo de uma comunidade com a qual compartilha um vínculo, adicione +1 à rolagem inicial.",
+      "bullets": [
+        "Jornada complicada: 3 de progresso por parada.",
+        "Jornada perigosa: 2 de progresso por parada.",
+        "Jornada formidável: 1 de progresso por parada.",
+        "Jornada extrema: 2 riscos por parada.",
+        "Jornada épica: 1 risco por parada."
+      ],
+      "outcomes": {
+        "strongHit": "você alcança uma parada. Se a parada for desconhecida para você, visualize-a (você pode {move:ask-the-oracle}, se estiver em dúvida). Em seguida, escolha um.\n- Você faz bom uso dos seus recursos: marque progresso.\n- Você viaja rápido: marque progresso e receba +1 de ímpeto, mas sofra -1 de suprimentos.",
+        "weakHit": "você alcança a parada e marca progresso, mas sofre -1 de suprimentos.",
+        "miss": "você é surpreendido por um evento perigoso. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "ask-the-oracle",
+        "pay-the-price"
+      ],
+      "sourcePage": 10
+    },
+    {
+      "id": "reach-your-destination",
+      "game": "ironsworn",
+      "categoryId": "journey-moves",
+      "title": "Alcançar seu Destino",
+      "tag": "Movimento de Progresso",
+      "trigger": "**Quando a sua jornada chegar ao fim**, role os dados de desafio e compare com o seu progresso. O ímpeto é ignorado nessa rolagem.",
+      "outcomes": {
+        "strongHit": "a situação no seu destino é favorável. Escolha um.\n- Faça outro movimento agora (mas não um movimento de progresso) e adicione +1.\n- Receba +1 de ímpeto.",
+        "weakHit": "você chega ao destino, mas se depara com um perigo ou complicação imprevista. Visualize o que você encontrou (você pode {move:ask-the-oracle}, se estiver em dúvida).",
+        "miss": "você se desviou irremediavelmente do caminho, perdeu de vista o seu objetivo ou foi enganado quanto ao seu destino. Se a sua jornada continuar, apague todo o progresso preenchido da trilha, exceto uma caixa preenchida, e aumente a classificação da jornada em um passo (se ainda não for épica)."
+      },
+      "crossRefs": [
+        "ask-the-oracle"
+      ],
+      "sourcePage": 10
+    },
+    {
+      "id": "follow-a-path",
+      "game": "ironsworn",
+      "categoryId": "journey-moves",
+      "title": "Seguir um Caminho",
+      "trigger": "**Quando você viajar por uma rota conhecida e os dias se confundirem uns com os outros**, role +suprimentos.",
+      "outcomes": {
+        "strongHit": "você chega ao seu destino e a situação está ao seu favor. Receba +1 de ímpeto.",
+        "weakHit": "você completa a jornada, mas enfrenta um custo ou complicação. Escolha um ou mais.\n- Você demorou mais do que o esperado.\n- Você seguiu em frente apesar da dor, da doença ou do cansaço: você deve {move:endure-harm}.\n- Você sofreu com o fardo do mau tempo, das preocupações ou de lugares assustadores: você deve {move:endure-stress}.\n- Você desperdiçou recursos.\n- Você enfrenta uma complicação ou perigo no destino. Visualize o que você encontra (você pode {move:ask-the-oracle}, se estiver em dúvida).",
+        "miss": "você é surpreendido por uma ameaça grave e deve {move:pay-the-price}. Se superar esse obstáculo, poderá avançar com segurança para seu destino."
+      },
+      "sidebars": [
+        {
+          "title": "Seguir um Caminho",
+          "body": "é um movimento bônus deste guia. Ele foi adaptado do movimento *Definir um Rumo* de Starforged — que, por sua vez, foi adaptado do movimento {move:escape-the-depths} de Delve.\n\n{move:follow-a-path} resolve uma jornada por terras conhecidas em uma única rolagem. Faça este movimento para dar incerteza e risco às suas viagens, mas sem o foco total de uma jornada comum. Ele é especialmente útil para resolver o trecho de volta de uma viagem de ida e volta.\n\nAo viajar com aliados, cada membro do grupo deve sofrer um ou mais custos do sucesso parcial, conforme apropriado. Tais são as agruras da estrada."
+        }
+      ],
+      "crossRefs": [
+        "endure-harm",
+        "endure-stress",
+        "ask-the-oracle",
+        "pay-the-price",
+        "escape-the-depths"
+      ],
+      "sourcePage": 10
+    },
+    {
+      "id": "begin-the-scene",
+      "game": "ironsworn",
+      "categoryId": "scene-challenge-moves",
+      "title": "Começar a Cena",
+      "trigger": "**Quando você enfrentar um desafio extenso ou complexo**, nomeie seu objetivo e escolha uma classificação apropriada para a situação.\n\nEm seguida, ative uma trilha regressiva de quatro segmentos e você deve {move:face-danger} ou {move:secure-an-advantage} para realizar uma ação.",
+      "bullets": [
+        "Você tem uma vantagem clara: Complicada.",
+        "Você está pronto para agir: Perigosa.",
+        "Você está despreparado ou em desvantagem: Formidável."
+      ],
+      "outcomes": {},
+      "crossRefs": [
+        "face-danger",
+        "secure-an-advantage"
+      ],
+      "sourcePage": 11
+    },
+    {
+      "id": "face-danger-scene-challenge-mode",
+      "game": "ironsworn",
+      "categoryId": "scene-challenge-moves",
+      "title": "Encarar o Perigo",
+      "tag": "Modo Desafio de Cena",
+      "trigger": "**Quando você tentar algo arriscado ou reagir a uma ameaça iminente dentro de um desafio de cena**, visualize sua ação e role. Se você agir…",
+      "rollOptions": [
+        "Com rapidez, agilidade ou precisão: **role +acuidade**.",
+        "Com charme, lealdade ou coragem: **role +coração**.",
+        "Com uma ação agressiva, defesa vigorosa, força ou resistência: **role +ferro**.",
+        "Com dissimulação, furtividade ou artimanhas: **role +sombra**.",
+        "Com especialidade, saberes ou observação: **role +astúcia**."
+      ],
+      "outcomes": {
+        "strongHit": "você é bem-sucedido e marca progresso. Com um sucesso total com uma duplicata, marque progresso duas vezes.",
+        "weakHit": "você tem sucesso e marca progresso, mas também encontra uma complicação ou revés. Visualize o que ocorre e marque um segmento da trilha regressiva.",
+        "miss": "você fracassa, ou um sucesso momentâneo é prejudicado por uma reviravolta dramática. Marque um segmento da trilha regressiva e você deve {move:pay-the-price}. Com uma falha com uma duplicata, marque dois segmentos e você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 11
+    },
+    {
+      "id": "secure-an-advantage-scene-challenge-mode",
+      "game": "ironsworn",
+      "categoryId": "scene-challenge-moves",
+      "title": "Garantir uma Vantagem",
+      "tag": "Modo Desafio de Cena",
+      "trigger": "**Quando você avaliar uma situação, fizer preparativos ou tentar ganhar vantagem dentro de um desafio de cena**, visualize sua ação e role. Se você agir…",
+      "rollOptions": [
+        "Com rapidez, agilidade ou precisão: **role +acuidade**.",
+        "Com charme, lealdade ou coragem: **role +coração**.",
+        "Com uma ação agressiva, defesa vigorosa, força ou resistência: **role +ferro**.",
+        "Com dissimulação, furtividade ou artimanhas: **role +sombra**.",
+        "Com especialidade, saberes ou observação: **role +astúcia**."
+      ],
+      "outcomes": {
+        "strongHit": "receba os dois. Com um sucesso total com uma duplicata, receba os dois e marque progresso.\n- Receba +2 de ímpeto\n- Adicione +1 no seu próximo movimento (que não seja um movimento de progresso)",
+        "weakHit": "escolha uma opção.\n- Receba +2 de ímpeto\n- Adicione +1 no seu próximo movimento (que não seja um movimento de progresso)",
+        "miss": "você fracassa ou as suas suposições não se mostram verdadeiras. Marque um segmento da trilha regressiva e você deve {move:pay-the-price}. Com uma falha com uma duplicata, marque dois segmentos e você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 11
+    },
+    {
+      "id": "finish-the-scene",
+      "game": "ironsworn",
+      "categoryId": "scene-challenge-moves",
+      "title": "Concluir a Cena",
+      "tag": "Movimento de Progresso",
+      "trigger": "**Quando a trilha regressiva ou a trilha de progresso do desafio de cena estiver cheia, ou quando os eventos levarem à conclusão da cena**, role os dados de desafio e compare com seu progresso.",
+      "outcomes": {
+        "strongHit": "você atinge seu objetivo incondicionalmente.",
+        "weakHit": "você é bem-sucedido, mas não sem um custo. Você deve {move:pay-the-price}. Faça com que isso seja um custo menor em relação ao escopo da cena.",
+        "miss": "você fracassa ou é prejudicado por uma reviravolta terrível de eventos. Você deve {move:pay-the-price}."
+      },
+      "sidebars": [
+        {
+          "body": "Os movimentos de desafio de cena foram adaptados de Starforged."
+        }
+      ],
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 11
+    },
+    {
+      "id": "swear-an-iron-vow",
+      "game": "ironsworn",
+      "categoryId": "quest-moves",
+      "title": "Fazer um Juramento de Ferro",
+      "trigger": "**Quando você jurar sobre o ferro que cumprirá uma missão**, escreva seu juramento e atribua a ele uma classificação. Então, role +coração. Se fizer esse juramento a uma pessoa ou comunidade com quem você compartilha um vínculo, adicione +1.",
+      "outcomes": {
+        "strongHit": "você se sente encorajado e sabe exatamente o que precisa fazer a seguir (você pode {move:ask-the-oracle} se estiver em dúvida). Receba +2 de ímpeto.",
+        "weakHit": "você está determinado, mas inicia sua missão com mais perguntas do que respostas. Receba +1 de ímpeto e visualize o que você fará para encontrar um caminho a seguir.",
+        "miss": "você enfrentará um obstáculo significativo antes de poder iniciar a sua missão. Visualize o que está impedindo seu caminho (você pode {move:ask-the-oracle} se estiver em dúvida) e escolha uma opção.\n- Você segue em frente: sofra -2 de ímpeto e faça o que for necessário para superar o obstáculo.\n- Você desiste: você deve {move:forsake-your-vow}."
+      },
+      "crossRefs": [
+        "ask-the-oracle",
+        "forsake-your-vow"
+      ],
+      "sourcePage": 12
+    },
+    {
+      "id": "reach-a-milestone",
+      "game": "ironsworn",
+      "categoryId": "quest-moves",
+      "title": "Alcançar um Marco",
+      "trigger": "**Quando você fizer progressos significativos na sua missão por ter feito qualquer uma das opções a seguir**…\n\n…você pode marcar progresso de acordo com a classificação do juramento.",
+      "bullets": [
+        "superar um obstáculo crítico",
+        "completar uma jornada perigosa",
+        "resolver um mistério complexo",
+        "derrotar uma ameaça poderosa",
+        "obter apoio importante",
+        "adquirir um item crucial",
+        "Missão complicada: marque 3 de progresso.",
+        "Missão perigosa: marque 2 de progresso.",
+        "Missão formidável: marque 1 de progresso.",
+        "Missão extrema: marque 2 riscos.",
+        "Missão épica: marque 1 risco."
+      ],
+      "outcomes": {},
+      "sidebars": [
+        {
+          "body": "Para melhorar a legibilidade, o movimento {move:reach-a-milestone} foi formatado de forma semelhante à versão de Starforged."
+        }
+      ],
+      "crossRefs": [],
+      "sourcePage": 12
+    },
+    {
+      "id": "fulfill-your-vow",
+      "game": "ironsworn",
+      "categoryId": "quest-moves",
+      "title": "Cumprir seu Juramento",
+      "tag": "Movimento de Progresso",
+      "trigger": "**Quando você alcança aquilo que acredita ser a concretização do seu juramento**, role os dados de desafio e compare-os com o seu progresso. O ímpeto é ignorado nessa rolagem.",
+      "outcomes": {
+        "strongHit": "sua missão está completa. Marque experiência (complicada = 1; perigosa = 2; formidável = 3; extrema = 4; épica = 5).",
+        "weakHit": "há mais a ser feito ou você percebe a verdade sobre a sua missão. Visualize o que você descobre (você pode {move:ask-the-oracle} se estiver em dúvida). Então, marque experiência (complicada = 0; perigosa = 1; formidável = 2; extrema = 3; épica = 4). Você pode {move:swear-an-iron-vow} para corrigir as coisas. Se o fizer, adicione +1.",
+        "miss": "sua missão não está finalizada. Visualize o que acontece (você pode {move:ask-the-oracle} se estiver em dúvida) e escolha uma opção.\n- Você se compromete outra vez: apague todo o progresso preenchido, exceto um, e aumente a classificação da missão em um (se ainda não for épica).\n- Você desiste: você deve {move:forsake-your-vow}."
+      },
+      "crossRefs": [
+        "ask-the-oracle",
+        "swear-an-iron-vow",
+        "forsake-your-vow"
+      ],
+      "sourcePage": 12
+    },
+    {
+      "id": "forsake-your-vow",
+      "game": "ironsworn",
+      "categoryId": "quest-moves",
+      "title": "Abandonar seu Juramento",
+      "trigger": "**Quando você renunciar à sua missão, trair sua promessa ou perder seu objetivo**, apague o juramento e você deve {move:endure-stress}. Você sofre uma quantidade de -espírito igual à classificação da missão (complicada = 1; perigosa = 2; formidável = 3; extrema = 4; épica = 5).\n\nSe o juramento foi feito a uma pessoa ou comunidade com quem você compartilha um vínculo, você deve {move:test-your-bond} quando se encontrarem novamente.",
+      "outcomes": {},
+      "crossRefs": [
+        "endure-stress",
+        "test-your-bond"
+      ],
+      "sourcePage": 12
+    },
+    {
+      "id": "advance",
+      "game": "ironsworn",
+      "categoryId": "quest-moves",
+      "title": "Avançar",
+      "trigger": "**Quando você se concentrar em suas habilidades, receber treinamento, encontrar inspiração, ganhar uma recompensa ou adquirir um companheiro**, você pode gastar 3 de experiência para adicionar uma nova distinção ou 2 de experiência para aprimorar uma distinção.",
+      "outcomes": {},
+      "crossRefs": [],
+      "sourcePage": 12
+    },
+    {
+      "id": "pay-the-price",
+      "game": "ironsworn",
+      "categoryId": "fate-moves",
+      "title": "Pagar o Preço",
+      "trigger": "**Quando você sofrer a consequência de um movimento**, escolha uma opção.",
+      "bullets": [
+        "Faça a consequência negativa mais óbvia acontecer.",
+        "Visualize duas consequências negativas. Classifique uma opção como ‘provável’, e faça o movimento {move:ask-the-oracle} usando a tabela sim/não. Se a resposta for ‘sim’, faça com que essa consequência aconteça. Caso contrário, a outra ocorre.",
+        "Role na tabela a seguir. Se você tiver dificuldade em interpretar o resultado para ajustá-lo à situação atual, role novamente."
+      ],
+      "outcomes": {},
+      "tables": [
+        {
+          "headers": [
+            "Rolagem",
+            "Resultado"
+          ],
+          "rows": [
+            [
+              "1–2",
+              "Role novamente e aplique o resultado, mas piore a situação. Se este resultado ocorrer novamente, pense em algo terrível que mude o rumo da sua missão (você pode {move:ask-the-oracle} se estiver em dúvida) e faça com que ele aconteça."
+            ],
+            [
+              "3–5",
+              "Uma pessoa ou comunidade em quem você confiava perde a fé em sua pessoa ou age contra você."
+            ],
+            [
+              "6–9",
+              "Uma pessoa ou comunidade que você ama está exposta ao perigo."
+            ],
+            [
+              "10–16",
+              "Você é separado de algo ou alguém."
+            ],
+            [
+              "17–23",
+              "Sua ação teve um efeito não intencional."
+            ],
+            [
+              "24–32",
+              "Algo de valor é perdido ou destruído."
+            ],
+            [
+              "33–41",
+              "A situação atual piora."
+            ],
+            [
+              "42–50",
+              "Um novo perigo ou inimigo é revelado."
+            ],
+            [
+              "51–59",
+              "Isso causa atrasos ou coloca você em desvantagem."
+            ],
+            [
+              "60–68",
+              "Causa dano físico."
+            ],
+            [
+              "69–76",
+              "É estressante."
+            ],
+            [
+              "77–85",
+              "Um acontecimento surpreendente complica sua missão."
+            ],
+            [
+              "86–90",
+              "Recursos são desperdiçados."
+            ],
+            [
+              "91–94",
+              "Você é obrigado a agir contra suas melhores intenções."
+            ],
+            [
+              "95–98",
+              "Um amigo, companheiro ou aliado é colocado em perigo (ou você, se estiver sozinho)."
+            ],
+            [
+              "99–100",
+              "Role mais duas vezes nesta tabela. Ambos os resultados ocorrem. Se o mesmo resultado vier duas vezes, torne-o ainda pior."
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [
+        "ask-the-oracle"
+      ],
+      "sourcePage": 13
+    },
+    {
+      "id": "ask-the-oracle",
+      "game": "ironsworn",
+      "categoryId": "fate-moves",
+      "title": "Consultar o Oráculo",
+      "trigger": "**Quando você buscar resolver questões, descobrir detalhes do mundo, determinar como outros personagens respondem ou acionar encontros ou eventos**, você pode…\n\nCom uma duplicata, ocorreu um resultado extremo ou uma reviravolta inesperada.",
+      "bullets": [
+        "Tirar uma conclusão: decida a resposta com base no resultado mais interessante e óbvio.",
+        "Fazer uma pergunta de sim/não: decida as probabilidades de um “sim” e role na tabela a seguir para verificar a resposta.",
+        "Escolher entre duas: visualize duas opções. Classifique uma delas como “provável” e role na tabela a seguir para verificar se ela é verdadeira. Se não, é a outra.",
+        "Gerar uma ideia: pense em várias coisas diferentes ou use uma sugestão aleatória."
+      ],
+      "outcomes": {},
+      "tables": [
+        {
+          "headers": [
+            "Chances",
+            "A resposta é ‘sim’ se você rolar…"
+          ],
+          "rows": [
+            [
+              "Quase Certo",
+              "11 ou mais"
+            ],
+            [
+              "Provável",
+              "26 ou mais"
+            ],
+            [
+              "50/50",
+              "51 ou mais"
+            ],
+            [
+              "Improvável",
+              "76 ou mais"
+            ],
+            [
+              "Chance pequena",
+              "91 ou mais"
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [],
+      "sourcePage": 13
+    },
+    {
+      "id": "compel",
+      "game": "ironsworn",
+      "categoryId": "relationship-moves",
+      "title": "Compelir",
+      "trigger": "**Quando você tentar persuadir alguém a fazer algo**, visualize sua abordagem e role. Se você…",
+      "rollOptions": [
+        "Tentar encantar, pacificar, negociar ou convencer: **role +coração** (adicione +1 se compartilhar um vínculo).",
+        "Ameaçar ou incitar: **role +ferro**.",
+        "Mentir ou trapacear: **role +sombra**."
+      ],
+      "outcomes": {
+        "strongHit": "o alvo fará o que você quiser ou compartilhará o que sabe. Receba +1 de ímpeto. Se usar essa troca para {move:gather-information}, faça esse movimento agora e adicione +1.",
+        "weakHit": "faça como acima, mas o alvo pede algo em troca. Visualize o que ele pode querer (você pode {move:ask-the-oracle}, se estiver em dúvida).",
+        "miss": "o alvo recusa ou faz uma exigência que lhe custaria muito. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "gather-information",
+        "ask-the-oracle",
+        "pay-the-price"
+      ],
+      "sourcePage": 14
+    },
+    {
+      "id": "aid-your-ally",
+      "game": "ironsworn",
+      "categoryId": "relationship-moves",
+      "title": "Auxiliar Aliado",
+      "trigger": "**Quando você {move:secure-an-advantage} em apoio direto a um aliado e for bem-sucedido**, o aliado (em vez de você) recebe os benefícios do movimento. Se estiver em combate e obtiver um sucesso total, você e o seu aliado terão a iniciativa.",
+      "outcomes": {},
+      "crossRefs": [
+        "secure-an-advantage"
+      ],
+      "sourcePage": 14
+    },
+    {
+      "id": "sojourn",
+      "game": "ironsworn",
+      "categoryId": "relationship-moves",
+      "title": "Passar um Tempo",
+      "trigger": "**Quando você passar tempo em uma comunidade buscando assistência**, role +coração. Se compartilhar um vínculo, adicione +1.",
+      "outcomes": {
+        "strongHit": "você e seus aliados podem, cada um, escolher duas opções das categorias a seguir.\n\nCom um sucesso, você e seus aliados podem, cada um, focar em uma das ações de recuperação escolhidas e rolar +coração outra vez. Se compartilhar um vínculo, adicione +1. Com um sucesso total, receba +2 nessa ação. Com um sucesso parcial, receba outro +1 nessa ação. Com uma falha, as coisas não saem bem e você perde o benefício dessa ação.\n\n**Apagar uma Condição**\n- Medicar: apague uma debilidade de machucado e receba +1 de vida.\n- Reconfortar: apague uma debilidade de abalado e receba +1 de espírito.\n- Equipar: apague uma debilidade de despreparado e receba +1 de suprimentos.\n\n**Restaurar**\n- Recuperar: receba +2 de vida para você e os seus companheiros.\n- Confraternizar: receba +2 de espírito.\n- Provisionar: receba +2 de suprimentos.\n- Planejar: receba +2 de ímpeto.\n\n**Fornecer Auxílio**\n- Aceite uma missão: visualize o que a comunidade precisa ou os problemas que ela enfrenta (você pode {move:ask-the-oracle}, se estiver em dúvida). Se decidir ajudar, faça o movimento {move:swear-an-iron-vow} e adicione +1.",
+        "weakHit": "escolha uma opção. Se compartilhar um vínculo, escolha uma opção adicional.\n\nCom um sucesso, você e seus aliados podem, cada um, focar em uma das ações de recuperação escolhidas e rolar +coração outra vez. Se compartilhar um vínculo, adicione +1. Com um sucesso total, receba +2 nessa ação. Com um sucesso parcial, receba outro +1 nessa ação. Com uma falha, as coisas não saem bem e você perde o benefício dessa ação.\n\n**Apagar uma Condição**\n- Medicar: apague uma debilidade de machucado e receba +1 de vida.\n- Reconfortar: apague uma debilidade de abalado e receba +1 de espírito.\n- Equipar: apague uma debilidade de despreparado e receba +1 de suprimentos.\n\n**Restaurar**\n- Recuperar: receba +2 de vida para você e os seus companheiros.\n- Confraternizar: receba +2 de espírito.\n- Provisionar: receba +2 de suprimentos.\n- Planejar: receba +2 de ímpeto.\n\n**Fornecer Auxílio**\n- Aceite uma missão: visualize o que a comunidade precisa ou os problemas que ela enfrenta (você pode {move:ask-the-oracle}, se estiver em dúvida). Se decidir ajudar, faça o movimento {move:swear-an-iron-vow} e adicione +1.",
+        "miss": "você não encontra ajuda no lugar. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "ask-the-oracle",
+        "swear-an-iron-vow",
+        "pay-the-price"
+      ],
+      "sourcePage": 14
+    },
+    {
+      "id": "draw-the-circle",
+      "game": "ironsworn",
+      "categoryId": "relationship-moves",
+      "title": "Traçar o Círculo",
+      "trigger": "**Quando você desafiar alguém para um duelo formal, ou aceitar um desafio**, role +coração. Se você compartilhar um vínculo com essa comunidade, adicione +1.",
+      "outcomes": {
+        "strongHit": "receba +1 de ímpeto. Você também pode escolher até duas bravatas e receber +1 de ímpeto para cada uma.",
+        "weakHit": "você pode escolher uma bravata em troca de +1 de ímpeto.\n- Conceder o primeiro ataque: seu inimigo tem a iniciativa.\n- Lutar de pele nua: não se beneficie de armadura ou escudo; o ferimento do seu inimigo é +1.\n- Renunciar ao ferro: não se beneficie de armas; seu ferimento é 1.\n- Derramar o próprio sangue: você deve {move:endure-harm} (1 de ferimento).\n- Até a morte: de um jeito ou de outro, essa batalha precisa terminar com uma morte.",
+        "miss": "você começa o duelo com desvantagem. Seu inimigo tem a iniciativa. Você deve {move:pay-the-price}.\n\nDepois, faça movimentos para resolver a luta. Se você for o vencedor, poderá fazer uma exigência legítima. Seu oponente precisará acatar ou perderá honra e posição. Se você recusar o desafio, se render ou for derrotado, o adversário fará uma exigência a você."
+      },
+      "crossRefs": [
+        "endure-harm",
+        "pay-the-price"
+      ],
+      "sourcePage": 15
+    },
+    {
+      "id": "write-your-epilogue",
+      "game": "ironsworn",
+      "categoryId": "relationship-moves",
+      "title": "Escrever seu Epílogo",
+      "tag": "Movimento de Progresso",
+      "trigger": "**Quando você se aposentar da sua vida como Juramentado de Ferro**, visualize duas coisas: aquilo que você espera e aquilo que teme. Em seguida, role os dados de desafio e compare com os seus vínculos. O ímpeto é ignorado nessa rolagem.",
+      "outcomes": {
+        "strongHit": "as coisas acontecem como você esperava.",
+        "weakHit": "sua vida dá uma guinada inesperada, mas não necessariamente para pior. Você se vê passando seus dias com alguém ou em um lugar que não havia previsto. Visualize isso (você pode {move:ask-the-oracle} se estiver em dúvida).",
+        "miss": "seus medos se concretizam."
+      },
+      "crossRefs": [
+        "ask-the-oracle"
+      ],
+      "sourcePage": 15
+    },
+    {
+      "id": "forge-a-bond",
+      "game": "ironsworn",
+      "categoryId": "relationship-moves",
+      "title": "Forjar um Vínculo",
+      "trigger": "**Quando você dedicar muito tempo a uma pessoa ou comunidade, permanecer junto a ela para enfrentar adversidades ou fizer sacrifícios pela causa de outro**, você pode tentar criar um vínculo. Quando o fizer, role +coração. Se você fizer este movimento após ser bem-sucedido em {move:fulfill-your-vow} em benefício de outro, você pode rerrolar quaisquer dados.",
+      "outcomes": {
+        "strongHit": "anote o vínculo, faça um risco na trilha de progresso de vínculos e escolha uma opção.\n- Receber +1 de espírito.\n- Receber +2 de ímpeto.",
+        "weakHit": "vão pedir algo de você primeiro. Visualize o que é (você pode {move:ask-the-oracle}, se estiver em dúvida), faça o que foi pedido (ou você deve {move:swear-an-iron-vow}) e marque o vínculo. Se você se recusar ou fracassar, você deve {move:pay-the-price}.",
+        "miss": "você é recusado. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "fulfill-your-vow",
+        "ask-the-oracle",
+        "swear-an-iron-vow",
+        "pay-the-price"
+      ],
+      "sourcePage": 15
+    },
+    {
+      "id": "test-your-bond",
+      "game": "ironsworn",
+      "categoryId": "relationship-moves",
+      "title": "Testar seu Vínculo",
+      "trigger": "**Quando seu vínculo é testado por meio de conflito, traição ou acaso**, role +coração.",
+      "outcomes": {
+        "strongHit": "a provação fortaleceu o seu vínculo. Escolha um.\n- Receber +1 de espírito.\n- Receber +2 de ímpeto.",
+        "weakHit": "seu vínculo foi fragilizado e você precisa provar sua lealdade. Visualize o que seu vínculo pede de você (você pode {move:ask-the-oracle} se estiver em dúvida), e faça o que foi pedido (ou você deve {move:swear-an-iron-vow}). Se você declinar ou falhar, apague o vínculo e você deve {move:pay-the-price}.",
+        "miss": "ou se você não tiver interesse em manter o relacionamento, apague o vínculo e você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "ask-the-oracle",
+        "swear-an-iron-vow",
+        "pay-the-price"
+      ],
+      "sourcePage": 15
+    },
+    {
+      "id": "enter-the-fray",
+      "game": "ironsworn",
+      "categoryId": "combat-moves",
+      "title": "Entrar no Confronto",
+      "trigger": "**Quando você entrar no combate**, primeiro determine a classificação de cada um dos adversários.\n\nEntão, faça um teste para determinar quem está no controle. Se você estiver…",
+      "rollOptions": [
+        "Encarando seu inimigo: **role +coração**.",
+        "Posicionando-se contra um adversário incauto ou atacando sem aviso: **role +sombra**.",
+        "Emboscado: **role +astúcia**."
+      ],
+      "bullets": [
+        "Inimigo complicado: 3 de progresso por ferimento; causa 1 de ferimento.",
+        "Inimigo perigoso: 2 de progresso por ferimento; causa 2 de ferimento.",
+        "Inimigo formidável: 1 de progresso por ferimento; causa 3 de ferimento.",
+        "Inimigo extremo: 2 riscos por ferimento; causa 4 de ferimento.",
+        "Inimigo épico: 1 risco por ferimento; causa 5 de ferimento."
+      ],
+      "outcomes": {
+        "strongHit": "receba +2 de ímpeto. Você tem a iniciativa.",
+        "weakHit": "escolha uma opção.\n- Fortalecer a sua posição: receba +2 de ímpeto.\n- Preparar-se para agir: assuma a iniciativa.",
+        "miss": "o combate começa com você estando em desvantagem. Você deve {move:pay-the-price}. Seu inimigo tem a iniciativa."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 16
+    },
+    {
+      "id": "strike",
+      "game": "ironsworn",
+      "categoryId": "combat-moves",
+      "title": "Golpear",
+      "trigger": "**Quando você tiver iniciativa e atacar de perto**, role +ferro. Quando você tiver a iniciativa e atacar à distância, role +acuidade.",
+      "outcomes": {
+        "strongHit": "cause +1 de ferimento. Você mantém a iniciativa.",
+        "weakHit": "cause seu ferimento e perca a iniciativa.",
+        "miss": "o ataque não atinge o alvo e você deve {move:pay-the-price}. Seu inimigo tem a iniciativa."
+      },
+      "sidebars": [
+        {
+          "title": "Gerenciar a Iniciativa",
+          "body": "Quando você obtiver um sucesso total em qualquer movimento, você assume ou mantém a iniciativa.\n- Quando obtiver um sucesso parcial ou uma falha em qualquer movimento, você perde a iniciativa para seu inimigo.\n\nQuando você estiver com a iniciativa, faça movimentos proativos:\n- {move:strike} para atacar.\n- {move:secure-an-advantage} para ser mais esperto ou mais ágil que seu inimigo, ou para preparar outro movimento.\n- {move:face-danger} para superar um obstáculo ou fugir.\n- {move:aid-your-ally} para fortalecer um aliado.\n- {move:compel} para forçar seu inimigo a aceitar suas exigências.\n- {move:end-the-fight} para encerrar a luta contra este inimigo.\n\nQuando você perder a iniciativa para seu inimigo, faça movimentos reativos:\n- {move:clash} para revidar.\n- {move:face-danger} para se concentrar na defesa, superar um obstáculo ou fugir.\n- {move:compel} para oferecer sua rendição.\n- {move:turn-the-tide} (uma vez por luta) para roubar a iniciativa."
+        }
+      ],
+      "crossRefs": [
+        "pay-the-price",
+        "secure-an-advantage",
+        "face-danger",
+        "aid-your-ally",
+        "compel",
+        "end-the-fight",
+        "clash",
+        "turn-the-tide"
+      ],
+      "sourcePage": 16
+    },
+    {
+      "id": "clash",
+      "game": "ironsworn",
+      "categoryId": "combat-moves",
+      "title": "Enfrentar",
+      "trigger": "**Quando seu oponente tiver a iniciativa e vocês lutarem de perto**, role +ferro. Quando trocar uma saraivada de tiros à distância ou disparar contra um inimigo que avança, role +acuidade.",
+      "outcomes": {
+        "strongHit": "cause seu ferimento e escolha uma opção. Você tem a iniciativa.\n- Fortalecer a sua posição: receba +1 de ímpeto.\n- Encontrar uma abertura: cause +1 de ferimento.",
+        "weakHit": "cause seu ferimento, mas então você deve {move:pay-the-price}. Seu inimigo tem a iniciativa.",
+        "miss": "você leva a pior e deve {move:pay-the-price}. Seu inimigo tem a iniciativa."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 16
+    },
+    {
+      "id": "end-the-fight",
+      "game": "ironsworn",
+      "categoryId": "combat-moves",
+      "title": "Encerrar a Luta",
+      "tag": "Movimento de Progresso",
+      "trigger": "**Quando você fizer um movimento para realizar uma ação decisiva e obtiver um sucesso total**, você pode resolver a consequência da luta. Se o fizer, role os dados de desafio e compare com o seu progresso. O ímpeto é ignorado nessa rolagem.",
+      "outcomes": {
+        "strongHit": "o adversário já não estará na luta. Ele estará morto, ficará fora de ação, fugirá ou se renderá, conforme apropriado à situação e à sua intenção (você pode {move:ask-the-oracle} se estiver em dúvida).",
+        "weakHit": "faça como acima, mas você também deve escolher uma opção.\n- Foi pior do que você imaginava: você deve {move:endure-harm}.\n- Você é superado: você deve {move:endure-stress}.\n- Sua vitória tem vida curta: um novo perigo ou inimigo surge, ou um perigo existente se agrava.\n- Você sofre dano colateral: algo de valor é perdido ou quebrado, ou alguém importante precisa arcar com o custo.\n- Você pagará por isso: um objetivo fica fora do alcance.\n- Outros não esquecerão: você é marcado para vingança.",
+        "miss": "você perdeu a luta. Você deve {move:pay-the-price}."
+      },
+      "sidebars": [
+        {
+          "body": "Para uma versão alternativa de {move:end-the-fight} com a flexibilidade do movimento do Starforged, substitua o gatilho pelo texto a seguir. Com essa mudança, você pode fazer o teste de progresso sem ter obtido um sucesso total num movimento anterior — mas com maior risco de fracasso.\n\n**Quando você realizar uma ação decisiva para resolver a consequência desta luta**, role os dados de desafio e compare com o seu progresso. O ímpeto é ignorado nessa rolagem.\n\nSe você não tiver a iniciativa, considere um sucesso total como um sucesso parcial, e um sucesso parcial como uma falha."
+        }
+      ],
+      "crossRefs": [
+        "ask-the-oracle",
+        "endure-harm",
+        "endure-stress",
+        "pay-the-price"
+      ],
+      "sourcePage": 17
+    },
+    {
+      "id": "turn-the-tide",
+      "game": "ironsworn",
+      "categoryId": "combat-moves",
+      "title": "Virar o Jogo",
+      "trigger": "**Uma vez por luta, quando você arriscar tudo**, você pode roubar a iniciativa do seu inimigo para fazer um movimento (mas não um movimento de progresso). Ao fazer isso, adicione +1 e receba +1 de ímpeto se for bem-sucedido.\n\nSe não conseguir obter um sucesso nesse movimento, sofrerá uma consequência desastrosa. Você deve {move:pay-the-price}.",
+      "outcomes": {},
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 17
+    },
+    {
+      "id": "battle",
+      "game": "ironsworn",
+      "categoryId": "combat-moves",
+      "title": "Batalhar",
+      "trigger": "**Quando você travar uma batalha e ela acontecer muito rápido**, visualize seu objetivo e role. Se você se dedica a…",
+      "rollOptions": [
+        "Lutar à distância, ou usar sua velocidade e o ambiente ao seu favor: **role +acuidade**.",
+        "Lutar dependendo de sua coragem, aliados ou companheiros: **role +coração**.",
+        "Lutar de perto para dominar seus inimigos: **role +ferro**.",
+        "Lutar usando truques para confundir seus inimigos: **role +sombra**.",
+        "Lutar usando táticas cuidadosas para ser mais esperto que seus inimigos: **role +astúcia**."
+      ],
+      "outcomes": {
+        "strongHit": "você atinge seu objetivo incondicionalmente. Receba +2 de ímpeto.",
+        "weakHit": "você atinge seu objetivo, mas não sem um custo. Você deve {move:pay-the-price}.",
+        "miss": "você é derrotado e o objetivo é perdido. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 17
+    },
+    {
+      "id": "endure-harm",
+      "game": "ironsworn",
+      "categoryId": "suffer-moves",
+      "title": "Resistir a Ferimento",
+      "trigger": "**Quando você enfrentar dano físico**, sofra uma quantidade de -vida igual à classificação do seu inimigo, ou conforme apropriado para a situação. Se sua vida for 0, sofra uma quantidade de -ímpeto igual ao valor remanescente de -vida. Em seguida, role +vida ou +ferro, o que for maior.",
+      "outcomes": {
+        "strongHit": "escolha uma opção.\n- Ignorar a dor: se a sua vida for maior que 0, sofra -1 de ímpeto em troca de +1 de vida.\n- Abraçar a dor: receba +1 de ímpeto.",
+        "weakHit": "você segue lutando.",
+        "miss": "também sofra -1 de ímpeto. Se você estiver com 0 de vida, deve marcar machucado ou mutilado (se já não estiverem marcados) ou rolar na tabela a seguir."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Rolagem",
+            "Resultado"
+          ],
+          "rows": [
+            [
+              "1–10",
+              "O ferimento é mortal. Você deve {move:face-death}."
+            ],
+            [
+              "11–20",
+              "Você está morrendo. Você deve {move:heal} dentro de uma ou duas horas, ou {move:face-death}."
+            ],
+            [
+              "21–35",
+              "Você está inconsciente e fora de ação. Se deixado sozinho, você recobra os sentidos em uma ou duas horas. Se estiver vulnerável a um inimigo que não demonstra misericórdia, você deve {move:face-death}."
+            ],
+            [
+              "36–50",
+              "Você está prestes a perder a consciência e lutando para se manter consciente. Se você se envolver em qualquer atividade vigorosa (como correr ou lutar) antes de fazer uma pausa de alguns minutos, role nesta tabela novamente (antes de resolver o outro movimento)."
+            ],
+            [
+              "51–100",
+              "Você está desgastado, mas ainda de pé."
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [
+        "face-death",
+        "heal"
+      ],
+      "sourcePage": 18
+    },
+    {
+      "id": "face-death",
+      "game": "ironsworn",
+      "categoryId": "suffer-moves",
+      "title": "Encarar a Morte",
+      "trigger": "**Quando você for levado à beira da morte e vislumbrar a vida após a morte**, role +coração.",
+      "outcomes": {
+        "strongHit": "a morte o rejeita. Você é lançado de volta ao mundo mortal.",
+        "weakHit": "escolha uma opção.\n- Você morre, mas não antes de fazer um sacrifício nobre. Visualize seus momentos finais.\n- A morte deseja algo em troca da sua vida. Visualize o que ela quer (você pode {move:ask-the-oracle} se estiver em dúvida) e você deve {move:swear-an-iron-vow} (formidável ou extremo) para completar essa missão. Se não conseguir obter um sucesso ao {move:swear-an-iron-vow} ou recusar a missão, você morrerá. Caso contrário, você retorna ao mundo mortal e fica amaldiçoado. Você só poderá apagar a debilidade amaldiçoado completando a missão.",
+        "miss": "você morre."
+      },
+      "crossRefs": [
+        "ask-the-oracle",
+        "swear-an-iron-vow"
+      ],
+      "sourcePage": 18
+    },
+    {
+      "id": "companion-endure-harm",
+      "game": "ironsworn",
+      "categoryId": "suffer-moves",
+      "title": "Resistir a Ferimento de Companheiro",
+      "trigger": "**Quando seu companheiro sofrer dano físico**, ele sofre uma quantidade de -vida igual ao ferimento causado. Se a vida do seu companheiro for 0, troque qualquer quantidade de -vida restante por -ímpeto.\n\nEm seguida, role +coração ou +vida do seu companheiro, o que for maior.",
+      "outcomes": {
+        "strongHit": "seu companheiro consegue se manter de pé. Conceda +1 de vida para ele.",
+        "weakHit": "seu companheiro está desgastado. Se a vida dele for 0, não poderá ajudá-lo até que ele ganhe pelo menos +1 de vida.",
+        "miss": "também sofra -1 de ímpeto. Se a vida do seu companheiro for 0, ele fica gravemente machucado e fora de ação. Sem ajuda, ele morrerá em uma ou duas horas.\n\nSe obtiver uma falha com 1 no seu dado de ação e a vida do seu companheiro estiver em 0, ele morre. Ganhe 1 de experiência para cada habilidade marcada na sua distinção de companheiro e remova essa distinção."
+      },
+      "crossRefs": [],
+      "sourcePage": 18
+    },
+    {
+      "id": "endure-stress",
+      "game": "ironsworn",
+      "categoryId": "suffer-moves",
+      "title": "Resistir ao Estresse",
+      "trigger": "**Quando você enfrentar desespero ou choque mental**, sofra uma quantidade de -espírito igual à classificação do adversário, ou conforme apropriado para a situação. Se seu espírito for 0, sofra uma quantidade de -ímpeto igual ao valor remanescente de -espírito. Em seguida, role +coração ou +espírito, o que for maior.",
+      "outcomes": {
+        "strongHit": "escolha uma opção.\n- Ignorar a dor: se seu espírito for maior que 0, sofra -1 de ímpeto em troca de +1 de espírito.\n- Abraçar a escuridão: receba +1 de ímpeto.",
+        "weakHit": "você segue lutando.",
+        "miss": "também sofra -1 de ímpeto. Se você estiver com 0 de espírito, deve marcar abalado ou corrompido (se já não estiverem marcados) ou rolar na tabela a seguir."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Rolagem",
+            "Resultado"
+          ],
+          "rows": [
+            [
+              "1–10",
+              "O desespero domina você completamente. Você deve {move:face-desolation}."
+            ],
+            [
+              "11–25",
+              "Você desiste de tudo. Você deve {move:forsake-your-vow} (se possível, um juramento relevante para a sua crise atual)."
+            ],
+            [
+              "26–50",
+              "Você cede ao medo ou à compulsão e age contra seus melhores instintos."
+            ],
+            [
+              "51–100",
+              "Você persevera."
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [
+        "face-desolation",
+        "forsake-your-vow"
+      ],
+      "sourcePage": 19
+    },
+    {
+      "id": "face-desolation",
+      "game": "ironsworn",
+      "categoryId": "suffer-moves",
+      "title": "Encarar a Desolação",
+      "trigger": "**Quando você for levado à beira da desolação**, role +coração.",
+      "outcomes": {
+        "strongHit": "você resiste e segue em frente.",
+        "weakHit": "escolha uma opção.\n- Seu espírito ou sua sanidade se quebram, mas não antes de você fazer um sacrifício nobre. Visualize seus momentos finais.\n- Você tem uma visão de um evento temido prestes a acontecer. Visualize esse futuro sombrio (você pode {move:ask-the-oracle} se estiver em dúvida) e você deve {move:swear-an-iron-vow} (formidável ou extremo) dedicado a impedir que isso aconteça. Se você não conseguir obter um sucesso ao {move:swear-an-iron-vow} ou recusar a missão, você estará perdido. Caso contrário, você recobra seus sentidos e fica atormentado. Você só poderá apagar a debilidade atormentado completando a missão.",
+        "miss": "você sucumbe ao desespero ou ao horror e se perde."
+      },
+      "crossRefs": [
+        "ask-the-oracle",
+        "swear-an-iron-vow"
+      ],
+      "sourcePage": 19
+    },
+    {
+      "id": "out-of-supply",
+      "game": "ironsworn",
+      "categoryId": "suffer-moves",
+      "title": "Sem Suprimentos",
+      "trigger": "**Quando seus suprimentos estiverem esgotados (reduzidos a 0)**, marque despreparado. Se você sofrer -suprimentos enquanto estiver despreparado, deve trocar cada -suprimentos adicional por qualquer combinação de -vida, -espírito ou -ímpeto, conforme apropriado às circunstâncias.",
+      "outcomes": {},
+      "crossRefs": [],
+      "sourcePage": 19
+    },
+    {
+      "id": "face-a-setback",
+      "game": "ironsworn",
+      "categoryId": "suffer-moves",
+      "title": "Encarar um Revés",
+      "trigger": "**Quando o seu ímpeto estiver no mínimo (-6) e você sofrer -ímpeto**, escolha uma opção.",
+      "bullets": [
+        "Troque cada -ímpeto adicional por qualquer combinação de -vida, -espírito ou -suprimentos, conforme apropriado às circunstâncias.",
+        "Visualize um evento ou uma descoberta (você pode {move:ask-the-oracle} se estiver em dúvida) que prejudica seu progresso em uma missão, jornada ou luta. Em seguida, para cada -ímpeto adicional, apague 1 unidade de progresso naquela trilha de acordo com a classificação (complicada = apague 3 de progresso; perigosa = apague 2 de progresso; formidável = apague 1 de progresso; extrema = apague 2 riscos; épica = apague 1 risco)."
+      ],
+      "outcomes": {},
+      "crossRefs": [
+        "ask-the-oracle"
+      ],
+      "sourcePage": 19
+    },
+    {
+      "id": "delve-the-depths",
+      "game": "ironsworn",
+      "categoryId": "delve-moves",
+      "title": "Explorar as Profundezas",
+      "trigger": "**Quando você atravessar uma área dentro de um sítio perigoso**, visualize os arredores (você pode {move:ask-the-oracle} se estiver em dúvida). Em seguida, considere sua abordagem. Se você percorrer esta área…",
+      "rollOptions": [
+        "Com pressa: **role +acuidade**.",
+        "Com furtividade ou truques: **role +sombra**.",
+        "Com observação, intuição ou perícia: **role +astúcia**."
+      ],
+      "outcomes": {
+        "strongHit": "você se aprofunda. Marque progresso e faça o movimento {move:find-an-opportunity}.",
+        "weakHit": "role na tabela a seguir de acordo com o seu atributo.",
+        "miss": "faça o movimento {move:reveal-a-danger}."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Acuidade",
+            "Sombra",
+            "Astúcia",
+            "Resultado do Sucesso Parcial"
+          ],
+          "rows": [
+            [
+              "1–45",
+              "1–30",
+              "1–40",
+              "Marque progresso e faça o movimento {move:reveal-a-danger}."
+            ],
+            [
+              "46–65",
+              "31–65",
+              "41–55",
+              "Marque progresso."
+            ],
+            [
+              "66–75",
+              "66–90",
+              "56–80",
+              "Escolha uma opção: marque progresso ou faça o movimento {move:find-an-opportunity}."
+            ],
+            [
+              "76–80",
+              "91–99",
+              "81–99",
+              "Fique com ambas: marque progresso e faça o movimento {move:find-an-opportunity}."
+            ],
+            [
+              "81–100",
+              "100",
+              "100",
+              "Marque progresso duas vezes e faça o movimento {move:reveal-a-danger}."
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [
+        "ask-the-oracle",
+        "find-an-opportunity",
+        "reveal-a-danger"
+      ],
+      "sourcePage": 20
+    },
+    {
+      "id": "discover-a-site",
+      "game": "ironsworn",
+      "categoryId": "delve-moves",
+      "title": "Descobrir um Sítio",
+      "trigger": "**Quando você decidir entrar em um sítio perigoso em busca de um objetivo**, escolha o tema e o domínio que melhor representam a natureza dele e determine sua classificação.\n\nSe estiver retornando a um sítio explorado anteriormente, role ambos os dados de desafio, fique com o menor valor e apague essa quantidade de caixas de progresso.\n\nEm seguida, faça o movimento {move:delve-the-depths} para explorar este lugar.",
+      "bullets": [
+        "Sítio complicado: 3 de progresso por área.",
+        "Sítio perigoso: 2 de progresso por área.",
+        "Sítio formidável: 1 de progresso por área.",
+        "Sítio extremo: 2 riscos por área.",
+        "Sítio épico: 1 risco por área."
+      ],
+      "outcomes": {},
+      "sidebars": [
+        {
+          "title": "Escolher um Tema e um Domínio",
+          "body": "Quando você {move:discover-a-site}, escolha o tema e o domínio que melhor se encaixam no que você sabe sobre o local. Se não tiver certeza, sorteie entre as cartas de sítio impressas ou use as tabelas aleatórias da página 76 deste guia.\n\nAo {move:delve-the-depths}, consulte as tabelas de tema e de domínio para ajudar a visualizar as características e os perigos do sítio. Ou intercale os resultados dessas tabelas com outras fontes de inspiração, como os oráculos básicos das páginas 50–53."
+        }
+      ],
+      "crossRefs": [
+        "delve-the-depths"
+      ],
+      "sourcePage": 20
+    },
+    {
+      "id": "find-an-opportunity",
+      "game": "ironsworn",
+      "categoryId": "delve-moves",
+      "title": "Encontrar uma Oportunidade",
+      "trigger": "**Quando você se deparar com uma situação ou característica útil dentro de um sítio**, role na tabela a seguir.\n\nSe estiver fazendo este movimento como resultado de um sucesso total em {move:delve-the-depths}, você pode escolher ou visualizar uma oportunidade em vez de rolar. Em seguida, escolha uma opção.",
+      "bullets": [
+        "Obter uma percepção ou preparar-se: receba +1 de ímpeto.",
+        "Agir agora: você e quaisquer aliados podem fazer um movimento (mas não um movimento de progresso) que aproveite diretamente a oportunidade. Ao fazer isso, adicione +1 e receba +1 de ímpeto se for bem-sucedido."
+      ],
+      "outcomes": {},
+      "tables": [
+        {
+          "headers": [
+            "Rolagem",
+            "Oportunidade"
+          ],
+          "rows": [
+            [
+              "1–25",
+              "O terreno favorece você, ou você encontra um caminho oculto."
+            ],
+            [
+              "26–45",
+              "Um aspecto da história ou da natureza deste lugar é revelado."
+            ],
+            [
+              "46–57",
+              "Você encontra uma área segura."
+            ],
+            [
+              "58–68",
+              "Uma pista oferece uma percepção ou um rumo."
+            ],
+            [
+              "69–78",
+              "Você pega um habitante desprevenido."
+            ],
+            [
+              "79–86",
+              "Esta área oferece uma oportunidade de procurar recursos, forragear ou caçar."
+            ],
+            [
+              "87–90",
+              "Você encontra um objeto interessante ou útil."
+            ],
+            [
+              "91–94",
+              "Você é alertado sobre uma possível ameaça."
+            ],
+            [
+              "95–98",
+              "Você encontra um habitante que pode apoiá-lo."
+            ],
+            [
+              "99–100",
+              "Você encontra um habitante que precisa de ajuda."
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [
+        "delve-the-depths"
+      ],
+      "sourcePage": 21
+    },
+    {
+      "id": "reveal-a-danger",
+      "game": "ironsworn",
+      "categoryId": "delve-moves",
+      "title": "Revelar um Perigo",
+      "trigger": "**Quando você se deparar com uma situação arriscada dentro de um sítio**, visualize o perigo ou role na tabela a seguir.\n\nUse o resultado padrão de {move:reveal-a-danger} ao explorar um sítio com tema e domínio. Caso contrário, use a rolagem alternativa.",
+      "outcomes": {},
+      "tables": [
+        {
+          "headers": [
+            "Padrão",
+            "Alternativa",
+            "Perigo"
+          ],
+          "rows": [
+            [
+              "1–30",
+              "—",
+              "Consulte a carta de tema."
+            ],
+            [
+              "31–45",
+              "—",
+              "Consulte a carta de domínio."
+            ],
+            [
+              "46–57",
+              "1–22",
+              "Você encontra um habitante hostil."
+            ],
+            [
+              "58–68",
+              "23–42",
+              "Você enfrenta um perigo ambiental ou arquitetônico."
+            ],
+            [
+              "69–76",
+              "43–58",
+              "Uma descoberta prejudica ou complica sua missão."
+            ],
+            [
+              "77–79",
+              "59–64",
+              "Você enfrenta uma situação ou sensação aterradora."
+            ],
+            [
+              "80–82",
+              "65–70",
+              "Você enfrenta as consequências de uma escolha ou abordagem anterior."
+            ],
+            [
+              "83–85",
+              "71–76",
+              "Seu caminho está bloqueado ou tem uma armadilha."
+            ],
+            [
+              "86–88",
+              "77–82",
+              "Um recurso é reduzido, quebrado ou perdido."
+            ],
+            [
+              "89–91",
+              "83–88",
+              "Você enfrenta um mistério desconcertante ou uma escolha difícil."
+            ],
+            [
+              "92–94",
+              "89–94",
+              "Você se perde ou se atrasa."
+            ],
+            [
+              "95–100",
+              "95–100",
+              "Role mais duas vezes nesta tabela. Ambos os resultados acontecem. Se forem o mesmo resultado, piore-o."
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [],
+      "sourcePage": 21
+    },
+    {
+      "id": "locate-your-objective",
+      "game": "ironsworn",
+      "categoryId": "delve-moves",
+      "title": "Localizar seu Objetivo",
+      "tag": "Movimento de Progresso",
+      "trigger": "**Quando a sua exploração de um sítio chegar ao fim**, role os dados de desafio e compare com o seu progresso. O ímpeto é ignorado nessa rolagem.",
+      "outcomes": {
+        "strongHit": "você localiza seu objetivo e a situação é favorável. Escolha uma opção.\n- Faça outro movimento agora (mas não um movimento de progresso) e adicione +1.\n- Receba +1 de ímpeto.",
+        "weakHit": "você localiza seu objetivo, mas se depara com um perigo ou complicação imprevista. Visualize o que você encontrou (você pode {move:ask-the-oracle} se estiver em dúvida).",
+        "miss": "seu objetivo fica fora de alcance, você foi enganado quanto à natureza do seu objetivo ou descobre que este sítio guarda profundezas inesperadas. Se continuar sua exploração, apague todo o progresso preenchido, exceto uma caixa, e aumente a classificação do sítio em um passo (se ainda não for épica)."
+      },
+      "crossRefs": [
+        "ask-the-oracle"
+      ],
+      "sourcePage": 22
+    },
+    {
+      "id": "escape-the-depths",
+      "game": "ironsworn",
+      "categoryId": "delve-moves",
+      "title": "Escapar das Profundezas",
+      "trigger": "**Quando você fugir ou se retirar de um sítio**, considere a situação e a sua abordagem. Se você…",
+      "rollOptions": [
+        "Encontrar a saída mais rápida: **role +acuidade**.",
+        "Armar-se de coragem diante dos horrores deste lugar: **role +coração**.",
+        "Abrir caminho lutando: **role +ferro**.",
+        "Refazer seus passos ou encontrar um caminho alternativo: **role +astúcia**.",
+        "Manter-se fora de vista: **role +sombra**."
+      ],
+      "outcomes": {
+        "strongHit": "você sai do sítio em segurança. Receba +1 de ímpeto.",
+        "weakHit": "você encontra a saída, mas este lugar cobra seu preço. Escolha uma opção.\n- Você fica cansado ou é ferido: você deve {move:endure-harm}.\n- A experiência o deixa abalado: você deve {move:endure-stress}.\n- Você se atrasa, e isso lhe custa caro.\n- Você deixa para trás algo importante.\n- Você enfrenta uma nova complicação ao emergir das profundezas.\n- Um habitante trama vingança.",
+        "miss": "uma ameaça terrível ou um obstáculo imponente bloqueia seu caminho. Faça o movimento {move:reveal-a-danger}. Se sobreviver, você pode escapar."
+      },
+      "crossRefs": [
+        "endure-harm",
+        "endure-stress",
+        "reveal-a-danger"
+      ],
+      "sourcePage": 22
+    },
+    {
+      "id": "mark-your-failure",
+      "game": "ironsworn",
+      "categoryId": "failure-moves",
+      "title": "Marcar seu Fracasso",
+      "trigger": "**Quando você fizer um movimento e obtiver uma falha**, marque um risco na sua trilha de fracassos. Quando obtiver uma falha ao fazer um movimento de progresso, marque dois riscos.",
+      "outcomes": {},
+      "crossRefs": [],
+      "sourcePage": 23
+    },
+    {
+      "id": "learn-from-your-failures",
+      "game": "ironsworn",
+      "categoryId": "failure-moves",
+      "title": "Aprender com seus Fracassos",
+      "tag": "Movimento de Progresso",
+      "trigger": "**Quando você passar um tempo refletindo sobre suas adversidades e seus erros, e sua trilha de fracassos estiver em 6 ou mais**, role seus dados de desafio e compare com o seu progresso. O ímpeto é ignorado nessa rolagem.",
+      "outcomes": {
+        "strongHit": "você se compromete a fazer uma mudança drástica. Ganhe 3 de experiência e apague todo o progresso. Em seguida, escolha uma opção.\n- Ajustar sua abordagem: descarte uma única distinção e ganhe 2 de experiência para cada habilidade marcada nela.\n- Prestar um juramento: você deve {move:swear-an-iron-vow} e pode rerrolar quaisquer dados.\n- Preparar seus próximos passos: receba +3 de ímpeto.",
+        "weakHit": "você aprende com seus erros. Ganhe 2 de experiência e apague todo o progresso.",
+        "miss": "você aprendeu as lições erradas. Ganhe 1 de experiência e apague todo o progresso. Em seguida, visualize como você parte em um caminho funesto."
+      },
+      "sidebars": [
+        {
+          "title": "Começar uma Trilha de Fracassos",
+          "body": "A trilha de fracassos é uma trilha de progresso padrão com dez caixas. Você pode adicionar uma trilha de fracassos a um novo personagem ou introduzir esta opção para um personagem existente.\n\n**Marcar o Fracasso**\nFaça o movimento {move:mark-your-failure} quando obtiver uma falha em qualquer teste de ação ou de progresso.\n\n**Fazer o Movimento de Progresso**\nAssim que marcar seis caixas de progresso completas na sua trilha de fracassos, você pode fazer o movimento {move:learn-from-your-failures} para refletir sobre os perigos que enfrentou e as vezes em que não esteve à altura da tarefa.\n\n**Ajustes no Custo das Distinções**\nSe quiser usar os movimentos de fracasso, mas preferir manter o crescimento do personagem num ritmo mais lento, ajuste o custo das distinções quando você {move:advance} da seguinte forma:\n- Adicionar uma nova distinção: 5 de experiência (em vez de 3).\n- Aprimorar uma distinção: 3 de experiência (em vez de 2)."
+        }
+      ],
+      "crossRefs": [
+        "swear-an-iron-vow",
+        "mark-your-failure",
+        "advance"
+      ],
+      "sourcePage": 23
+    },
+    {
+      "id": "advance-a-threat",
+      "game": "ironsworn",
+      "categoryId": "threat-moves",
+      "title": "Avançar uma Ameaça",
+      "trigger": "**Quando você ceder terreno a uma ameaça por inação, fracasso ou demora**, role na tabela abaixo e visualize como a mudança se manifesta no seu mundo (você pode {move:ask-the-oracle} se estiver em dúvida).\n\nSe você rolar uma duplicata, esse desenvolvimento também expõe um aspecto surpreendente do plano ou da natureza da ameaça.\n\nSe você marcar a última caixa da trilha de iminência da ameaça, a ameaça alcança sua meta, ou a consequência terrível final acontece. Você deve {move:forsake-your-vow}.",
+      "outcomes": {},
+      "tables": [
+        {
+          "headers": [
+            "Rolagem",
+            "Ação da Ameaça"
+          ],
+          "rows": [
+            [
+              "1–30",
+              "A ameaça prepara seu próximo passo, ou um novo perigo se anuncia. Se você estiver em posição de impedir esse desenvolvimento, pode tentar fazê-lo. Se conseguir, faça o movimento {move:reach-a-milestone}. Caso contrário, marque iminência."
+            ],
+            [
+              "31–70",
+              "A ameaça age sutilmente para avançar em direção à sua meta, ou o perigo se intensifica. Marque iminência."
+            ],
+            [
+              "71–100",
+              "A ameaça faz um movimento dramático e imediato, ou um grande evento revela novas complicações. Marque iminência duas vezes."
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [
+        "ask-the-oracle",
+        "forsake-your-vow",
+        "reach-a-milestone"
+      ],
+      "sourcePage": 24
+    },
+    {
+      "id": "take-a-hiatus",
+      "game": "ironsworn",
+      "categoryId": "threat-moves",
+      "title": "Fazer uma Pausa",
+      "trigger": "**Quando você passar um longo período se recuperando em um lugar seguro enquanto uma ameaça estiver ativa**, faça qualquer uma das ações a seguir.\n\nEm seguida, para cada ameaça ativa, faça o movimento {move:advance-a-threat}.",
+      "bullets": [
+        "Apague quaisquer condições marcadas.",
+        "Ajuste sua vida, seu espírito, seus suprimentos e a vida do seu companheiro para os valores máximos.",
+        "Redefina seu ímpeto."
+      ],
+      "outcomes": {},
+      "sidebars": [
+        {
+          "title": "Introduzir uma Ameaça",
+          "body": "Quando você {move:swear-an-iron-vow}, pode associar uma ameaça à missão. A ameaça é um ser, uma facção ou uma situação responsável pelo problema que motiva seu juramento, ou o adversário que se opõe mais diretamente a você.\n\nPara saber mais sobre ameaças, consulte o Capítulo 6 do livro de regras do Delve (página 151).\n\n**Avançar uma Ameaça**\nConforme você enfrentar reveses ou atrasos, faça o movimento {move:advance-a-threat}. Se precisar marcar iminência, preencha a próxima caixa disponível na trilha de iminência (as pequenas caixas embutidas na trilha de progresso do juramento).\n\n**Resolver uma Ameaça**\n\n*Se a ameaça for bem-sucedida…*\nQuando você marcar a décima caixa da trilha de iminência de uma ameaça, a ameaça alcança sua meta. Em relação à missão associada, você deve {move:forsake-your-vow}.\n\n*Se você Cumprir seu Juramento…*\nQuando você {move:fulfill-your-vow}, considere o papel da ameaça e incorpore-o à consequência do movimento.\n- Com um sucesso total, você derrota a ameaça ou é mais esperto que ela.\n- Com um sucesso parcial, você é bem-sucedido, mas não incondicionalmente. Talvez a ameaça revele um novo aspecto do seu plano ou se reerga para representar um novo perigo.\n- Com uma falha, você fracassa contra a ameaça. Se você se comprometer outra vez com a missão, pode manter a ameaça como antagonista do novo juramento. Ao fazer isso, dê a ela uma nova meta e apague a trilha de iminência.\n\n*Se você Abandonar seu Juramento…*\nQuando você {move:forsake-your-vow} antes de marcar a décima caixa da trilha de iminência de uma ameaça, você deixa de se opor a essa ameaça. Ela alcançará sua meta como consequência inevitável do seu fracasso."
+        }
+      ],
+      "crossRefs": [
+        "advance-a-threat",
+        "swear-an-iron-vow",
+        "forsake-your-vow",
+        "fulfill-your-vow"
+      ],
+      "sourcePage": 24
+    },
+    {
+      "id": "gain-a-rarity",
+      "game": "ironsworn",
+      "categoryId": "rarity-moves",
+      "title": "Adquirir uma Raridade",
+      "trigger": "**Quando você tomar posse de um objeto de poder**, pode gastar 3 de experiência para associar o objeto a uma de suas distinções (caminho, talento de combate ou ritual). Se o fizer, essa distinção e quaisquer habilidades marcadas nela são potencializadas.\n\nDê à distinção potencializada uma marca especial e anote o nome e a natureza da raridade.",
+      "outcomes": {},
+      "crossRefs": [],
+      "sourcePage": 25
+    },
+    {
+      "id": "wield-a-rarity",
+      "game": "ironsworn",
+      "categoryId": "rarity-moves",
+      "title": "Empunhar uma Raridade",
+      "trigger": "**Quando você fizer um movimento auxiliado por uma distinção potencializada**, role seu dado de raridade no lugar do seu dado de ação.\n\nCom qualquer resultado em que o dado de raridade mostre 6, o poder da raridade se manifesta de forma dramática e evidente. Você obtém um sucesso total automático e recebe +1 de ímpeto.\n\nCom um sucesso em que o dado de raridade mostre 5, o poder da raridade se manifesta de forma sutil. Receba +1 de ímpeto.\n\nCom uma falha em que o dado de raridade mostre 1, o poder da raridade falha ou atua contra você.",
+      "outcomes": {},
+      "sidebars": [
+        {
+          "title": "Objetos Maravilhosos para sua Campanha de Ironsworn",
+          "body": "As raridades são objetos de poder estranhos e misteriosos. Podem ser passadas de geração em geração, perdidas ou escondidas nas profundezas de sítios perigosos, cobiçadas por forças poderosas, ou esquecidas e descartadas. Quando você obtém uma raridade ao longo da sua história, ela exerce um impacto sutil, mas duradouro, sobre seu personagem e as habilidades dele.\n\nPara saber mais sobre raridades, consulte as páginas 172–200 do livro de regras do Delve.\n\n**Obter uma Raridade**\nObter uma raridade normalmente faz parte de uma missão movida por um juramento, seja como recompensa dada por outro personagem (por completar uma missão a serviço dele) ou como objetivo pessoal. Os obstáculos no seu caminho podem incluir descobrir a localização ou a natureza de uma raridade, explorar sítios perigosos ou derrotar forças que tentam tomar a raridade para si.\n\nQuando você reivindicar a raridade, faça o movimento {move:gain-a-rarity} para associá-la a uma única distinção que você já tenha. Essa distinção agora está potencializada.\n\nSe preferir usar os custos de experiência específicos de cada distinção para as raridades, consulte a tabela de custos na página 175 do livro de regras do Delve, e as páginas 182–200 para exemplos de raridades.\n\n**Usar uma Raridade**\nQuando você fizer um teste de ação usando uma distinção potencializada ou apoiado por ela, role um d6 especial no lugar do seu dado de ação. Este é o seu dado de raridade. Consulte o movimento {move:wield-a-rarity} para ver se a raridade fortalece a consequência."
+        }
+      ],
+      "crossRefs": [
+        "gain-a-rarity"
+      ],
+      "sourcePage": 25
+    }
+  ]
+}

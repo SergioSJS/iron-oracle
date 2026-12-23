@@ -1,0 +1,1563 @@
+{
+  "game": "starforged",
+  "categories": [
+    {
+      "id": "session-moves",
+      "game": "starforged",
+      "name": "Sessão",
+      "color": "#3F8C8A"
+    },
+    {
+      "id": "adventure-moves",
+      "game": "starforged",
+      "name": "Aventura",
+      "color": "#206087"
+    },
+    {
+      "id": "quest-moves",
+      "game": "starforged",
+      "name": "Missão",
+      "color": "#805A90"
+    },
+    {
+      "id": "connection-moves",
+      "game": "starforged",
+      "name": "Conexão",
+      "color": "#4A5791"
+    },
+    {
+      "id": "exploration-moves",
+      "game": "starforged",
+      "name": "Exploração",
+      "color": "#427FAA"
+    },
+    {
+      "id": "combat-moves",
+      "game": "starforged",
+      "name": "Combate",
+      "color": "#818992"
+    },
+    {
+      "id": "suffer-moves",
+      "game": "starforged",
+      "name": "Sofrimento",
+      "color": "#883529"
+    },
+    {
+      "id": "recover-moves",
+      "game": "starforged",
+      "name": "Restauração",
+      "color": "#488B44"
+    },
+    {
+      "id": "threshold-moves",
+      "game": "starforged",
+      "name": "Limite",
+      "color": "#1D1D1B"
+    },
+    {
+      "id": "legacy-moves",
+      "game": "starforged",
+      "name": "Legado",
+      "color": "#4F5A69"
+    },
+    {
+      "id": "fate-moves",
+      "game": "starforged",
+      "name": "Destino",
+      "color": "#8F477B"
+    }
+  ],
+  "moves": [
+    {
+      "id": "begin-a-session",
+      "game": "starforged",
+      "categoryId": "session-moves",
+      "title": "Iniciar uma Sessão",
+      "trigger": "**Quando você iniciar uma sessão ou capítulo significativo do jogo**, faça todas as ações a seguir.\n\nAlém disso, você pode destacar um novo perigo, oportunidade ou ideia. Isso pode incluir uma cena escondida da perspectiva do seu personagem. Se fizer isso, visualize uma breve vinheta (você pode rolar ou escolher na tabela abaixo para inspirar-se). Então, todos os jogadores recebem +1 de ímpeto, conforme vocês voltam a jogar do ponto de vista de seus personagens.",
+      "bullets": [
+        "Identifique ou ajuste o conteúdo sinalizado e faça o movimento {move:set-a-flag}.",
+        "Revise ou recapitule o que aconteceu na última sessão.",
+        "Defina a cena visualizando a situação atual do personagem e sua intenção."
+      ],
+      "outcomes": {},
+      "tables": [
+        {
+          "headers": [
+            "Rolagem",
+            "Resultado"
+          ],
+          "rows": [
+            [
+              "1–10",
+              "Retrospectiva revela um aspecto de sua origem ou natureza"
+            ],
+            [
+              "11–20",
+              "Retrospectiva revela um aspecto de outro personagem, lugar ou facção"
+            ],
+            [
+              "21–30",
+              "Personagem ou facção influente é introduzida ou ganha novos detalhes"
+            ],
+            [
+              "31–40",
+              "Situações aparentemente não relacionadas estão conectadas"
+            ],
+            [
+              "41–50",
+              "Fatores externos criam um perigo, urgência ou importância para uma missão"
+            ],
+            [
+              "51–60",
+              "Personagem importante é colocado em perigo ou sofre uma desventura"
+            ],
+            [
+              "61–70",
+              "Uma localização importante se torna perigosa ou é tomada por um conflito"
+            ],
+            [
+              "71–80",
+              "Retorno inesperado de um inimigo ou ameaça"
+            ],
+            [
+              "81–90",
+              "O perigo está à sua frente ou à espreita"
+            ],
+            [
+              "91–100",
+              "Ajuda inusitada está chegando ou ao seu alcance"
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [
+        "set-a-flag"
+      ],
+      "sourcePage": 9
+    },
+    {
+      "id": "set-a-flag",
+      "game": "starforged",
+      "categoryId": "session-moves",
+      "title": "Aviso de Conteúdo",
+      "trigger": "**Quando você identificar situações ou tópicos que não deseja incluir, não quer visualizar em detalhes ou que precisa ser tratado com cuidado**, esse conteúdo agora está sinalizado.\n\nQuando encontrar conteúdo sinalizado como algo a ser abordado com atenção, faça uma pausa para considerar ou discutir a relevância dele na sua história. Quando encontrar conteúdo sinalizado que você prefere ajustar ou omitir, você pode {move:change-your-fate}.",
+      "outcomes": {},
+      "crossRefs": [
+        "change-your-fate"
+      ],
+      "sourcePage": 9
+    },
+    {
+      "id": "change-your-fate",
+      "game": "starforged",
+      "categoryId": "session-moves",
+      "title": "Mudar seu Destino",
+      "trigger": "**Quando você encontrar um conteúdo sinalizado, rejeitar um oráculo, resistir a uma consequência, ou precisar mudar circunstâncias dentro do jogo para seu conforto ou diversão**, faça uma pausa e identifique o que precisa ser mudado. Escolha quantas opções forem apropriadas.",
+      "bullets": [
+        "Reformular: Isso não aconteceu da maneira que você pensou inicialmente. Visualize o momento a partir de outra perspectiva de uma forma que diminua ou altere o conteúdo.",
+        "Reorientar: Esta não é a coisa mais importante acontecendo agora. Visualize como mudar o foco do jogo para dar atenção a outro assunto.",
+        "Realocar: A cena acontece, mas com um pequeno ajuste. Troque um elemento e visualize como esse novo detalhe muda o cenário.",
+        "Redirecionar: Ajuste a trajetória para envolver alguém o ajudando. Visualize como outra pessoa ou grupo se envolve.",
+        "Refazer: A situação muda completamente. Visualize os acontecimentos novos."
+      ],
+      "outcomes": {},
+      "crossRefs": [],
+      "sourcePage": 9
+    },
+    {
+      "id": "take-a-break",
+      "game": "starforged",
+      "categoryId": "session-moves",
+      "title": "Fazer uma Pausa",
+      "trigger": "**Quando você resolver um movimento de progresso ou completar uma situação intensa**, respire fundo algumas vezes e reserve algum tempo para atender às necessidades de seu corpo. Reflita sobre o que acabou de acontecer e como isso fez você se sentir. Então, escolha um.",
+      "bullets": [
+        "Siga em frente: continue a sessão. Você ou um aliado pode adicionar +1 no próximo movimento (que não seja um movimento de progresso), reforçado pela sua reflexão e experiências passadas.",
+        "Pare por enquanto: faça o movimento {move:end-a-session}."
+      ],
+      "outcomes": {},
+      "crossRefs": [
+        "end-a-session"
+      ],
+      "sourcePage": 9
+    },
+    {
+      "id": "end-a-session",
+      "game": "starforged",
+      "categoryId": "session-moves",
+      "title": "Terminar uma Sessão",
+      "trigger": "**Quando você terminar uma sessão ou capítulo significativo do jogo**, reflita sobre os acontecimentos e identifique quaisquer oportunidades perdidas para marcar progresso.\n\nSe houver uma missão, conexão ou outra situação na qual você gostaria de se concentrar na sua próxima sessão, anote-a e ganhe +1 de ímpeto.",
+      "bullets": [
+        "Se você fortaleceu uma conexão, você pode {move:develop-your-relationship}.",
+        "Se avançou em uma missão, você pode {move:reach-a-milestone}."
+      ],
+      "outcomes": {},
+      "crossRefs": [
+        "develop-your-relationship",
+        "reach-a-milestone"
+      ],
+      "sourcePage": 9
+    },
+    {
+      "id": "face-danger",
+      "game": "starforged",
+      "categoryId": "adventure-moves",
+      "title": "Encarar o Perigo",
+      "trigger": "**Quando você tentar algo arriscado ou reagir a uma ameaça iminente**, visualize sua ação e role. Se você agir…",
+      "rollOptions": [
+        "Com velocidade, mobilidade ou agilidade: **role +acuidade**",
+        "Com determinação, controle ou sociabilidade: **role +coração**",
+        "Com força, resistência ou agressividade: **role +ferro**",
+        "Com enganação, furtividade ou trapaça: **role +sombra**",
+        "Com especialidade, foco ou observação: **role +astúcia**"
+      ],
+      "outcomes": {
+        "strongHit": "você é bem-sucedido. Receba +1 de ímpeto.",
+        "weakHit": "você é bem-sucedido, mas não sem um custo. Faça um movimento de sofrimento (-1).",
+        "miss": "você fracassa, ou um sucesso momentâneo é comprometido por uma reviravolta prejudicial. Você deve {move:pay-the-price}."
+      },
+      "sidebars": [
+        {
+          "body": "Os movimentos de aventura abrangem ações amplamente úteis para superar obstáculos, reforçar sua posição, conduzir investigações, influenciar outros e apoiar seus colegas protagonistas. Quando enfrentar um perigo ou tentar ganhar vantagem e outro movimento não se aplicar, você provavelmente encontrará sua resposta entre estes movimentos."
+        }
+      ],
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 10
+    },
+    {
+      "id": "secure-an-advantage",
+      "game": "starforged",
+      "categoryId": "adventure-moves",
+      "title": "Garantir uma Vantagem",
+      "trigger": "**Quando você avaliar uma situação, fizer preparativos ou tentar ganhar vantagem**, visualize sua ação e role. Se você agir…",
+      "rollOptions": [
+        "Com velocidade, mobilidade ou agilidade: **role +acuidade**",
+        "Com determinação, controle ou sociabilidade: **role +coração**",
+        "Com força, resistência ou agressividade: **role +ferro**",
+        "Com enganação, furtividade ou trapaça: **role +sombra**",
+        "Com especialidade, foco ou observação: **role +astúcia**"
+      ],
+      "outcomes": {
+        "hit": "você é bem-sucedido.\n- Receba +2 de ímpeto\n- Adicione +1 no seu próximo movimento (que não seja um movimento de progresso)",
+        "strongHit": "use ambas as opções.\n- Receba +2 de ímpeto\n- Adicione +1 no seu próximo movimento (que não seja um movimento de progresso)",
+        "weakHit": "escolha uma opção.\n- Receba +2 de ímpeto\n- Adicione +1 no seu próximo movimento (que não seja um movimento de progresso)",
+        "miss": "você fracassa ou as suas suposições não se mostram verdadeiras. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 10
+    },
+    {
+      "id": "gather-information",
+      "game": "starforged",
+      "categoryId": "adventure-moves",
+      "title": "Reunir Informações",
+      "trigger": "**Quando você procurar pistas, conduzir uma investigação, analisar evidências, ou fazer pesquisas**, role +astúcia.",
+      "outcomes": {
+        "strongHit": "você descobre algo útil e específico. O caminho que você deve seguir ou a ação que deve tomar para progredir está claro. Visualize o que você aprende. Então, receba +2 de ímpeto.",
+        "weakHit": "a informação fornece uma nova visão, mas também complica sua missão. Visualize o que você descobre. Então, receba +1 de ímpeto.",
+        "miss": "você descobre uma ameaça terrível ou revela uma verdade indesejável que prejudica a sua missão. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 10
+    },
+    {
+      "id": "compel",
+      "game": "starforged",
+      "categoryId": "adventure-moves",
+      "title": "Compelir",
+      "trigger": "**Quando você tentar persuadir alguém ou fazer uma oferta**, visualize sua abordagem. Se você…",
+      "rollOptions": [
+        "Seduzir, acalmar, encorajar ou negociar: **role +coração**",
+        "Ameaçar ou incitar: **role +ferro**",
+        "Mentir ou trapacear: **role +sombra**"
+      ],
+      "outcomes": {
+        "strongHit": "o alvo fará o que você quiser ou concordará com suas condições. Receba +1 de ímpeto.",
+        "weakHit": "faça como acima, mas o acordo vem com uma demanda ou complicação. Visualize a contraoferta do alvo.",
+        "miss": "o alvo recusa ou faz uma exigência que lhe custaria muito. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 10
+    },
+    {
+      "id": "aid-your-ally",
+      "game": "starforged",
+      "categoryId": "adventure-moves",
+      "title": "Auxiliar Aliado",
+      "trigger": "**Quando você agir para apoiar um aliado diretamente**, visualize como você o ajuda. Em seguida, você deve {move:secure-an-advantage} ou {move:gain-ground} para agir. Se obtiver um sucesso, o aliado (em vez de você) recebe os benefícios do movimento.\n\nSe você {move:gain-ground} e conseguir um sucesso total, ambos estarão no controle. Com um sucesso parcial, seu aliado está no controle, mas você está em uma enrascada.",
+      "outcomes": {},
+      "crossRefs": [
+        "secure-an-advantage",
+        "gain-ground"
+      ],
+      "sourcePage": 11
+    },
+    {
+      "id": "check-your-gear",
+      "game": "starforged",
+      "categoryId": "adventure-moves",
+      "title": "Verificar seu Equipamento",
+      "trigger": "**Quando você verificar se possui um determinado item ou recurso útil**, role +suprimentos.",
+      "outcomes": {
+        "strongHit": "você tem o item e está pronto para agir. Receba +1 de ímpeto.",
+        "weakHit": "você tem o item, mas deve escolher um.\n- Seus suprimentos estão reduzidos: você deve {move:sacrifice-resources} (-1)\n- Algo não está certo e causa complicações ou atraso: você deve {move:lose-momentum} (-2)",
+        "miss": "você não tem o item e a situação fica mais perigosa. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "sacrifice-resources",
+        "lose-momentum",
+        "pay-the-price"
+      ],
+      "sourcePage": 11
+    },
+    {
+      "id": "swear-an-iron-vow",
+      "game": "starforged",
+      "categoryId": "quest-moves",
+      "title": "Fazer um Juramento de Ferro",
+      "trigger": "**Quando você jurar sobre o ferro que cumprirá uma missão**, escreva seu juramento e atribua a ele uma classificação. Então, role +coração. Se fizer esse juramento a uma conexão, adicione +1; se você compartilha um vínculo, adicione +2.",
+      "outcomes": {
+        "strongHit": "você se sente encorajado e sabe exatamente o que precisa fazer a seguir. Receba +2 de ímpeto.",
+        "weakHit": "você está determinado, mas inicia sua missão com mais perguntas do que respostas. Receba +1 de ímpeto e visualize o que você fará para encontrar um caminho a seguir.",
+        "miss": "você enfrentará um obstáculo significativo antes de poder iniciar a sua missão. Visualize o que está impedindo seu caminho."
+      },
+      "crossRefs": [],
+      "sourcePage": 12
+    },
+    {
+      "id": "reach-a-milestone",
+      "game": "starforged",
+      "categoryId": "quest-moves",
+      "title": "Alcançar um Marco",
+      "trigger": "**Quando você avançar em sua missão por ter feito qualquer uma das opções a seguir**…\n\n…você pode marcar progresso de acordo com a classificação do juramento.",
+      "bullets": [
+        "superar um obstáculo crítico",
+        "obter informações valiosas",
+        "completar uma expedição arriscada",
+        "adquirir um item ou recurso crucial",
+        "ganhar apoio vital",
+        "derrotar um inimigo notável"
+      ],
+      "outcomes": {},
+      "crossRefs": [],
+      "sourcePage": 12
+    },
+    {
+      "id": "fulfill-your-vow",
+      "game": "starforged",
+      "categoryId": "quest-moves",
+      "title": "Cumprir seu Juramento",
+      "tag": "Movimento de Progresso",
+      "trigger": "**Quando você chegar ao final da sua missão**, role os dados de desafio e compare com o seu progresso.",
+      "outcomes": {
+        "strongHit": "seu juramento é cumprido. Marque uma recompensa em sua trilha de legado de missões de acordo com a classificação do juramento: complicada = 1 risco; perigosa = 2 riscos; formidável = 1 caixa; extrema = 2 caixas; épica = 3 caixas. Quaisquer aliados que compartilharam este juramento também marcam a recompensa.",
+        "weakHit": "faça como acima, mas há mais a ser feito ou você percebe a verdade sobre a sua missão. Se você optar por {move:swear-an-iron-vow} para corrigir as coisas, receba a recompensa de legado inteira. Caso contrário, torne a recompensa de legado uma classificação abaixo (nada por uma missão complicada).",
+        "miss": "seu juramento é desfeito devido a uma complicação ou descoberta inesperada. Visualize o que acontece e escolha um.\n- Desistir da missão: você deve {move:forsake-your-vow}.\n- Comprometer-se novamente com a missão: role os dois dados de desafio, escolha o menor valor e limpe esse número de caixas de progresso. Então, aumente a classificação do juramento em um (se ainda não for épico)."
+      },
+      "crossRefs": [
+        "swear-an-iron-vow",
+        "forsake-your-vow"
+      ],
+      "sourcePage": 12
+    },
+    {
+      "id": "forsake-your-vow",
+      "game": "starforged",
+      "categoryId": "quest-moves",
+      "title": "Abandonar seu Juramento",
+      "trigger": "**Quando você renunciar à sua missão, trair sua promessa ou perder seu objetivo**, apague o juramento.\n\nEntão, visualize o impacto dessa falha e escolha um ou mais, conforme apropriado à natureza do juramento. Quaisquer aliados que compartilharam esse juramento também podem visualizar um custo.",
+      "bullets": [
+        "Você está desmoralizado ou desanimado: {move:endure-stress}",
+        "Uma conexão perde a fé: {move:test-your-relationship} na sua próxima interação.",
+        "Você deve abandonar um caminho ou recurso: descarte uma distinção.",
+        "Outra pessoa paga o preço: visualize como uma pessoa, ser ou comunidade arca com o custo do fracasso.",
+        "Outra pessoa tira vantagem: visualize como um inimigo ganha poder.",
+        "Sua reputação sofre: visualize como esse fracasso deixa uma marca em você."
+      ],
+      "outcomes": {},
+      "crossRefs": [
+        "endure-stress",
+        "test-your-relationship"
+      ],
+      "sourcePage": 12
+    },
+    {
+      "id": "make-a-connection",
+      "game": "starforged",
+      "categoryId": "connection-moves",
+      "title": "Fazer uma Conexão",
+      "trigger": "**Quando você buscar um novo relacionamento ou der foco a um outro já existente (não um aliado ou companheiro)**, role +coração.",
+      "outcomes": {
+        "strongHit": "você cria uma conexão. Atribua a ela uma função e uma classificação. Sempre que sua conexão o ajudar em um movimento associado à função dela, adicione +1 e, se tiver sucesso, receba +1 de ímpeto.",
+        "weakHit": "faça como acima, mas essa conexão traz uma complicação ou custo. Visualize o que é revelado ou exigido.",
+        "miss": "você não faz a conexão e a situação piora. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 13
+    },
+    {
+      "id": "develop-your-relationship",
+      "game": "starforged",
+      "categoryId": "connection-moves",
+      "title": "Desenvolver seu Relacionamento",
+      "trigger": "**Quando você reforçar seu relacionamento com uma conexão por ter feito qualquer uma das opções a seguir**…\n\n…você pode marcar progresso de acordo com a classificação da conexão.\n\nSe já compartilhar um vínculo com a conexão, não marque progresso. Em vez disso, role + a classificação dela para saber o impacto em seu legado: complicada = +1; perigosa = +2; formidável = +3; extrema = +4; épica = +5. Com um sucesso total, marque 2 riscos na trilha de legado dos seus vínculos. Com um sucesso total com uma duplicata, você também pode visualizar como os eventos recentes reforçaram a posição de sua conexão e aumentaram a classificação dela em um (se ainda não for épica). Com um sucesso parcial, receba +2 de ímpeto. Com uma falha, não obtenha nenhum benefício duradouro.",
+      "bullets": [
+        "jurado empreender em uma missão perigosa a serviço dela",
+        "completado uma missão por benefício dela",
+        "aproveitado a ajuda dela em circunstâncias desesperadoras",
+        "dado algo de valor a ela",
+        "compartilhado um momento profundo",
+        "permanecido ao lado dela apesar das adversidades",
+        "superado um teste em seu relacionamento"
+      ],
+      "outcomes": {},
+      "crossRefs": [],
+      "sourcePage": 13
+    },
+    {
+      "id": "test-your-relationship",
+      "game": "starforged",
+      "categoryId": "connection-moves",
+      "title": "Testar seu Relacionamento",
+      "trigger": "**Quando seu relacionamento com uma conexão é testado por meio de conflito, traição ou acaso**, role +coração. Se compartilhar um vínculo, adicione +1.",
+      "outcomes": {
+        "strongHit": "você pode {move:develop-your-relationship}.",
+        "weakHit": "você pode {move:develop-your-relationship}, mas também visualize uma demanda ou complicação como decorrência desse teste.",
+        "miss": "ou se você não tiver interesse em manter esse relacionamento, escolha um.\n- Perder a conexão: visualize como isso o afeta e você deve {move:pay-the-price}.\n- Provar sua lealdade: visualize o que você oferece ou o que ela exige e você deve {move:swear-an-iron-vow} (formidável ou maior) para garantir que isso seja resolvido. Até completar a missão, não obtenha nenhum benefício pela conexão. Se recusar ou falhar, a conexão será desfeita permanentemente."
+      },
+      "crossRefs": [
+        "develop-your-relationship",
+        "pay-the-price",
+        "swear-an-iron-vow"
+      ],
+      "sourcePage": 13
+    },
+    {
+      "id": "forge-a-bond",
+      "game": "starforged",
+      "categoryId": "connection-moves",
+      "title": "Forjar um Vínculo",
+      "tag": "Movimento de Progresso",
+      "trigger": "**Quando seu relacionamento com uma conexão está pronto para evoluir**, role os dados de desafio e compare com o seu progresso.",
+      "outcomes": {
+        "strongHit": "você passa a compartilhar um vínculo. Marque uma recompensa na sua trilha de legado de vínculos de acordo com a classificação da conexão: complicada = 1 risco; perigosa = 2 riscos; formidável = 1 caixa; extrema = 2 caixas; épica = 3 caixas. Quaisquer aliados que compartilhem essa conexão também marcam a recompensa. Então, escolha um.\n- Reforce a influência dela: quando a conexão o ajudar em um movimento associado à função dela, adicione +2 em vez de +1.\n- Expanda a influência dela: atribua a ela uma segunda função. Quando a conexão o ajudar em um movimento associado a qualquer uma das funções dela, adicione +1 e, se tiver sucesso, receba +1 de ímpeto.",
+        "weakHit": "faça como acima, mas ela pede algo a mais de você primeiro. Para obter o vínculo e a recompensa de legado, visualize a natureza do pedido e faça-o (ou você deve {move:swear-an-iron-vow} para concluir a tarefa).",
+        "miss": "ela revela uma motivação ou antecedente que muda a situação. Se você se comprometer novamente com esse relacionamento, jogue ambos os dados de desafio, pegue o valor mais baixo e limpe esse número de caixas de progresso. Então, aumente a classificação da conexão em um (se ainda não for épica)."
+      },
+      "crossRefs": [
+        "swear-an-iron-vow"
+      ],
+      "sourcePage": 13
+    },
+    {
+      "id": "undertake-an-expedition",
+      "game": "starforged",
+      "categoryId": "exploration-moves",
+      "title": "Empreender em uma Expedição",
+      "trigger": "**Quando você desbravar uma rota através de um espaço arriscado, viajar por terreno acidentado ou sondar um local misterioso**, dê à expedição um nome e uma classificação.\n\nEntão, para cada segmento da expedição, visualize sua abordagem. Se você…",
+      "rollOptions": [
+        "Mover-se rapidamente: **role +acuidade**",
+        "Manter-se fora do radar: **role +sombra**",
+        "Ficar atento: **role +astúcia**"
+      ],
+      "outcomes": {
+        "strongHit": "você chega em uma parada. Visualize a localização e marque progresso de acordo com a classificação da expedição.",
+        "weakHit": "faça como acima, mas esse progresso custa caro. Escolha um.\n- Sofra custos na rota: faça um movimento de sofrimento (-2), ou dois movimentos de sofrimento (-1).\n- Enfrente um perigo na parada: visualize o que você encontra.",
+        "miss": "você é surpreendido por uma crise ou chega a uma parada para enfrentar uma adversidade ou ameaça imediata. Não marque progresso e você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 14
+    },
+    {
+      "id": "explore-a-waypoint",
+      "game": "starforged",
+      "categoryId": "exploration-moves",
+      "title": "Explorar uma Parada",
+      "trigger": "**Quando você desviar de uma expedição para examinar um local notável**, role +astúcia.",
+      "outcomes": {
+        "strongHit": "escolha uma opção. Com um sucesso total com uma duplicata, você pode, em vez disso, {move:make-a-discovery}.\n- Encontre uma oportunidade: visualize uma percepção, situação, recurso ou encontro favorável. Então, receba +2 de ímpeto.\n- Ganhe progresso: marque progresso na sua expedição de acordo com a classificação dela.",
+        "weakHit": "você descobre algo interessante, mas é uma fonte de perigo ou revela um aspecto sinistro deste lugar. Visualize o que você encontra. Então, receba +1 de ímpeto.",
+        "miss": "você encontra uma adversidade ou ameaça imediata e deve {move:pay-the-price}. Com uma falha com uma duplicata, você pode, em vez disso, {move:confront-chaos}."
+      },
+      "crossRefs": [
+        "make-a-discovery",
+        "pay-the-price",
+        "confront-chaos"
+      ],
+      "sourcePage": 14
+    },
+    {
+      "id": "finish-an-expedition",
+      "game": "starforged",
+      "categoryId": "exploration-moves",
+      "title": "Finalizar uma Expedição",
+      "tag": "Movimento de Progresso",
+      "trigger": "**Quando sua expedição chegar ao fim**, role os dados de desafio e compare com o seu progresso.",
+      "outcomes": {
+        "strongHit": "você chega ao seu destino ou completa sua sondagem. Marque uma recompensa na sua trilha de legado de descobertas de acordo com a classificação da expedição: complicada = 1 risco; perigosa = 2 riscos; formidável = 1 caixa; extrema = 2 caixas; épica = 3 caixas. Quaisquer aliados que também estavam na expedição marcam a recompensa.",
+        "weakHit": "faça como acima, mas você enfrenta uma complicação imprevista no final da sua expedição. Faça com que a recompensa de legado fique uma classificação abaixo (nenhuma para uma expedição complicada) e visualize o que você encontra.",
+        "miss": "seu destino está perdido, ou você passa a entender a verdadeira natureza ou custo da expedição. Visualize o que acontece e escolha um.\n- Abandonar a expedição: visualize o custo deste revés e você deve {move:pay-the-price}.\n- Retornar à expedição: role os dois dados de desafio, escolha o menor valor e limpe esse número de caixas de progresso. Então, aumente a classificação da expedição em um (se ainda não for épica)."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 14
+    },
+    {
+      "id": "set-a-course",
+      "game": "starforged",
+      "categoryId": "exploration-moves",
+      "title": "Definir um Rumo",
+      "trigger": "**Quando você seguir uma rota conhecida por um espaço arriscado, terreno acidentado ou para dentro de um local misterioso**, role +suprimentos.",
+      "outcomes": {
+        "strongHit": "você chega ao seu destino e a situação está ao seu favor. Receba +1 de ímpeto.",
+        "weakHit": "você chega, mas enfrenta um custo ou complicação. Escolha um.\n- Sofra custos na rota: faça um movimento de sofrimento (-2), ou dois movimentos de sofrimento (-1).\n- Enfrente uma complicação no local de destino: visualize o que você encontra.",
+        "miss": "você é surpreendido por uma ameaça significativa e deve {move:pay-the-price}. Se superar esse obstáculo, poderá avançar com segurança para seu destino."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 14
+    },
+    {
+      "id": "make-a-discovery",
+      "game": "starforged",
+      "categoryId": "exploration-moves",
+      "title": "Fazer uma Descoberta",
+      "trigger": "**Quando sua exploração de uma parada revelar algo maravilhoso**, role na tabela abaixo ou escolha um. Então, visualize a natureza da descoberta e como ela é revelada. Quando você engajar com a descoberta pela primeira vez, você e seus aliados podem marcar dois riscos em sua trilha de legado de descobertas.",
+      "outcomes": {},
+      "tables": [
+        {
+          "headers": [
+            "Rolagem",
+            "Descoberta"
+          ],
+          "rows": [
+            [
+              "1–4",
+              "Tecnologia avançada esperando para ser aproveitada ou recuperada"
+            ],
+            [
+              "5–9",
+              "Uma mensagem ou arquivo antigo"
+            ],
+            [
+              "10–12",
+              "Uma consciência artificial que evoluiu para um estado superior"
+            ],
+            [
+              "13–17",
+              "Pistas para um recurso crucial ou domínio desconhecido"
+            ],
+            [
+              "18–20",
+              "Emissário de outro tempo ou realidade"
+            ],
+            [
+              "21–24",
+              "Fenômeno natural extraordinário"
+            ],
+            [
+              "25–27",
+              "Primeiro contato com vida inteligente"
+            ],
+            [
+              "28–32",
+              "Portal para outro tempo ou realidade alternativa"
+            ],
+            [
+              "33–36",
+              "Chave para desbloquear um idioma ou método de comunicação"
+            ],
+            [
+              "37–41",
+              "Pessoas perdidas ou escondidas"
+            ],
+            [
+              "42–45",
+              "Formas de vida majestosas ou incomuns"
+            ],
+            [
+              "46–50",
+              "Maravilha da engenharia antiga"
+            ],
+            [
+              "51–53",
+              "Artefato ou espécime milagrosamente preservado"
+            ],
+            [
+              "54–58",
+              "Arquitetura monumental ou arte de uma civilização antiga"
+            ],
+            [
+              "59–63",
+              "Dispositivo misterioso ou artefato de valor potencial"
+            ],
+            [
+              "64–68",
+              "Nova compreensão de um mistério antigo"
+            ],
+            [
+              "69–72",
+              "Caminho ou meio de viagem para um local distante"
+            ],
+            [
+              "73–77",
+              "Pessoa ou forma de vida com habilidades fenomenais"
+            ],
+            [
+              "78–82",
+              "Lugar de uma beleza inspiradora"
+            ],
+            [
+              "83–87",
+              "Recurso raro e valioso"
+            ],
+            [
+              "88–92",
+              "Localização protegida ou idílica"
+            ],
+            [
+              "93–96",
+              "Visões ou profecias do futuro"
+            ],
+            [
+              "97–100",
+              "Role duas vezes"
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [],
+      "sourcePage": 15
+    },
+    {
+      "id": "confront-chaos",
+      "game": "starforged",
+      "categoryId": "exploration-moves",
+      "title": "Confrontar o Caos",
+      "trigger": "**Quando sua exploração de uma parada revelar algo terrível**, decida o número de aspectos: um, dois ou três. Role esse número de vezes ou escolha esse número de aspectos na tabela abaixo. Então, visualize como o encontro começa.\n\nPara cada resultado, quando confrontar esse aspecto pela primeira vez dentro do escopo do encontro, você e seus aliados podem marcar um risco em suas trilhas de legado de descobertas.",
+      "outcomes": {},
+      "tables": [
+        {
+          "headers": [
+            "Rolagem",
+            "Aspecto"
+          ],
+          "rows": [
+            [
+              "1–4",
+              "Arma nefasta de destruição em massa"
+            ],
+            [
+              "5–9",
+              "Efeitos ambientais cataclísmicos"
+            ],
+            [
+              "10–12",
+              "Mortos que voltam à vida"
+            ],
+            [
+              "13–17",
+              "Forma de vida destrutiva de proporções monstruosas"
+            ],
+            [
+              "18–20",
+              "Alucinações ou ilusões terríveis"
+            ],
+            [
+              "21–24",
+              "Arautos de uma invasão iminente"
+            ],
+            [
+              "25–27",
+              "Horda de fome ou fúria insaciável"
+            ],
+            [
+              "28–32",
+              "Formas de vida horríveis de propósito inescrutável"
+            ],
+            [
+              "33–36",
+              "Impostores em forma humana"
+            ],
+            [
+              "37–41",
+              "Máquinas que viram inimigas"
+            ],
+            [
+              "42–45",
+              "Contágio maligno ou parasita"
+            ],
+            [
+              "46–50",
+              "Mensagem ou sinal com um aviso terrível"
+            ],
+            [
+              "51–53",
+              "Passagem para uma realidade alternativa e sombria"
+            ],
+            [
+              "54–58",
+              "Pessoas corrompidas pelo caos"
+            ],
+            [
+              "59–63",
+              "Distorções poderosas de tempo ou espaço"
+            ],
+            [
+              "64–68",
+              "Sinais de uma catástrofe iminente"
+            ],
+            [
+              "69–72",
+              "Local de um desaparecimento desconcertante"
+            ],
+            [
+              "73–77",
+              "Local de um desastre horrível"
+            ],
+            [
+              "78–82",
+              "Local de uma carnificina horrível"
+            ],
+            [
+              "83–87",
+              "Tecnologia anulada ou tornada instável"
+            ],
+            [
+              "88–92",
+              "Tecnologia distorcida para propósitos obscuros"
+            ],
+            [
+              "93–96",
+              "Arca, tecnologia ou poder horrível"
+            ],
+            [
+              "97–100",
+              "Adoradores de poderes malévolos"
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [],
+      "sourcePage": 15
+    },
+    {
+      "id": "enter-the-fray",
+      "game": "starforged",
+      "categoryId": "combat-moves",
+      "title": "Entrar no Confronto",
+      "trigger": "**Quando você iniciar um combate ou for forçado a lutar**, visualize seu objetivo e atribua-lhe uma classificação. Se o combate incluir desafios ou fases discretas, defina um objetivo com uma classificação para cada um.\n\nEm seguida, role para ver se você está no controle. Se você estiver…",
+      "rollOptions": [
+        "Em movimento: **role +acuidade**",
+        "Enfrentando seu inimigo: **role +coração**",
+        "No meio da ação, de perto: **role +ferro**",
+        "Preparando-se para agir contra um inimigo desprevenido: **role +sombra**",
+        "Preso em uma armadilha ou avaliando a situação: **role +astúcia**"
+      ],
+      "outcomes": {
+        "strongHit": "use ambas as opções.\n- Receba +2 de ímpeto\n- Você está no controle",
+        "weakHit": "escolha uma opção.\n- Receba +2 de ímpeto\n- Você está no controle",
+        "miss": "a luta começa com você em uma enrascada."
+      },
+      "sidebars": [
+        {
+          "body": "Em uma luta, seu personagem está em uma de duas posições: no controle ou em uma enrascada. Quando você estiver no controle, pode fazer movimentos proativos como {move:gain-ground} e {move:strike}. Quando você estiver em uma enrascada, deve fazer movimentos reativos como {move:react-under-fire} e {move:clash}. A consequência de um movimento de combate descreve sua posição atual.\n\nQuando você fizer um movimento que não define sua posição (como um movimento de sofrimento), siga estas diretrizes: **Com um sucesso total**, você está no controle. **Com um sucesso parcial ou uma falha**, você está em uma enrascada."
+        }
+      ],
+      "crossRefs": [
+        "gain-ground",
+        "strike",
+        "react-under-fire",
+        "clash"
+      ],
+      "sourcePage": 16
+    },
+    {
+      "id": "gain-ground",
+      "game": "starforged",
+      "categoryId": "combat-moves",
+      "title": "Ganhar Terreno",
+      "trigger": "**Quando você estiver no controle e agir em uma luta para reforçar sua posição ou mover-se em direção a um objetivo**, visualize sua abordagem e role. Se você estiver…",
+      "rollOptions": [
+        "Em perseguição, em fuga ou manobrando: **role +acuidade**",
+        "Lançando-se corajosamente na ação, acudindo os outros, negociando ou comandando: **role +coração**",
+        "Obtendo vantagem pela força, abrindo caminho ou fazendo uma ameaça: **role +ferro**",
+        "Escondendo-se, preparando uma emboscada ou desviando a atenção: **role +sombra**",
+        "Coordenando um plano, analisando uma situação ou obtendo vantagem de forma estratégica: **role +astúcia**"
+      ],
+      "outcomes": {
+        "hit": "você continua no controle.\n- Marque progresso\n- Receba +2 de ímpeto\n- Adicione +1 no seu próximo movimento (que não seja um movimento de progresso)",
+        "strongHit": "escolha duas opções.\n- Marque progresso\n- Receba +2 de ímpeto\n- Adicione +1 no seu próximo movimento (que não seja um movimento de progresso)",
+        "weakHit": "escolha uma opção.\n- Marque progresso\n- Receba +2 de ímpeto\n- Adicione +1 no seu próximo movimento (que não seja um movimento de progresso)",
+        "miss": "seu inimigo ganha a vantagem, a luta se move para um novo local, ou você encontra um novo perigo. Você está em uma enrascada e deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 16
+    },
+    {
+      "id": "react-under-fire",
+      "game": "starforged",
+      "categoryId": "combat-moves",
+      "title": "Reagir Sob Pressão",
+      "trigger": "**Quando você estiver em uma enrascada e agir em uma luta para evitar perigo ou superar um obstáculo**, visualize sua abordagem e role. Se você estiver…",
+      "rollOptions": [
+        "Em perseguição, fugindo, esquivando, voltando à posição ou procurando cobertura: **role +acuidade**",
+        "Resistindo contra o medo ou a tentação: **role +coração**",
+        "Bloqueando, desviando com força ou recebendo um golpe: **role +ferro**",
+        "Escondendo-se ou criando uma distração: **role +sombra**",
+        "Mudando o plano, encontrando uma saída ou contornando um obstáculo: **role +astúcia**"
+      ],
+      "outcomes": {
+        "strongHit": "você é bem-sucedido e está no controle. Receba +1 de ímpeto.",
+        "weakHit": "você evita o pior do perigo ou supera o obstáculo, mas não sem um custo. Faça um movimento de sofrimento (-1). Você continua em uma enrascada.",
+        "miss": "a situação piora. Você continua em uma enrascada e deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 16
+    },
+    {
+      "id": "strike",
+      "game": "starforged",
+      "categoryId": "combat-moves",
+      "title": "Golpear",
+      "trigger": "**Quando você estiver no controle e atacar um inimigo de perto**, role +ferro; quando atacar à distância, role +acuidade.",
+      "outcomes": {
+        "strongHit": "marque progresso duas vezes. Você domina seu inimigo e continua no controle.",
+        "weakHit": "marque progresso duas vezes, mas você se expõe ao perigo. Você está em uma enrascada.",
+        "miss": "a luta se volta contra você. Você está em uma enrascada e deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 16
+    },
+    {
+      "id": "clash",
+      "game": "starforged",
+      "categoryId": "combat-moves",
+      "title": "Enfrentar",
+      "trigger": "**Quando você estiver em uma enrascada e revidar um inimigo de perto**, role +ferro; quando trocar tiros à distância, role +acuidade.",
+      "outcomes": {
+        "strongHit": "marque progresso duas vezes. Você domina seu inimigo e está no controle.",
+        "weakHit": "marque progresso, mas você sofre um contra-ataque ou revés. Você continua em uma enrascada e deve {move:pay-the-price}.",
+        "miss": "seu inimigo domina a troca. Você continua em uma enrascada e deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 16
+    },
+    {
+      "id": "take-decisive-action",
+      "game": "starforged",
+      "categoryId": "combat-moves",
+      "title": "Fazer uma Ação Decisiva",
+      "tag": "Movimento de Progresso",
+      "trigger": "**Quando atingir um objetivo em uma luta**, visualize como fará sua ação decisiva. Em seguida, role os dados de desafio e compare com o seu progresso.\n\nSe você estiver no controle, verifique o resultado normalmente. Se você estiver em uma enrascada, considere um sucesso total sem duplicata como um sucesso parcial, e um sucesso parcial como uma falha.",
+      "outcomes": {
+        "strongHit": "você leva a melhor. Receba +1 de ímpeto. Se restar algum objetivo e a luta continuar, você está no controle.",
+        "weakHit": "você atinge seu objetivo, mas não sem um custo. Role na tabela abaixo ou escolha uma. Se a luta continuar, você está em uma enrascada.",
+        "miss": "você é derrotado ou o objetivo é perdido. Você deve {move:pay-the-price}."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Rolagem",
+            "Custo"
+          ],
+          "rows": [
+            [
+              "1–40",
+              "Foi pior do que você imaginava: faça um movimento de sofrimento (-2)"
+            ],
+            [
+              "41–52",
+              "Sua vitória tem vida curta: um novo perigo ou inimigo aparece"
+            ],
+            [
+              "53–64",
+              "Você sofre dano colateral: algo é perdido, danificado ou quebrado"
+            ],
+            [
+              "65–76",
+              "Outros pagam o preço: outra pessoa precisa pagar o custo"
+            ],
+            [
+              "77–88",
+              "Outros não esquecerão: você é marcado para vingança"
+            ],
+            [
+              "89–100",
+              "Fica mais complicado: a verdadeira natureza de um inimigo ou do objetivo é revelada"
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 17
+    },
+    {
+      "id": "face-defeat",
+      "game": "starforged",
+      "categoryId": "combat-moves",
+      "title": "Lidar com a Derrota",
+      "trigger": "**Quando você abandonar ou for impedido de um objetivo**, visualize a consequência desse fracasso, apague o objetivo e você deve {move:pay-the-price}. Se a luta continuar, você pode criar um objetivo e atribuir a ele uma classificação para representar a situação em mudança. Se algum objetivo permanecer, a luta continua e você está em uma enrascada.",
+      "outcomes": {},
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 17
+    },
+    {
+      "id": "battle",
+      "game": "starforged",
+      "categoryId": "combat-moves",
+      "title": "Batalhar",
+      "trigger": "**Quando você travar uma batalha e ela acontecer muito rápido**, visualize seu objetivo e role. Se você se dedica a…",
+      "rollOptions": [
+        "Lutar à distância, ou usar sua velocidade e o ambiente ao seu favor: **role +acuidade**.",
+        "Lutar dependendo de sua coragem, liderança ou companheiros: **role +coração**.",
+        "Lutar de perto para dominar seu inimigo: **role +ferro**.",
+        "Lutar usando truques para confundir seu inimigo: **role +sombra**.",
+        "Lutar usando táticas cuidadosas para ser mais esperto que seu inimigo: **role +astúcia**."
+      ],
+      "outcomes": {
+        "strongHit": "você atinge seu objetivo incondicionalmente. Você e quaisquer aliados que se juntaram à batalha podem receber +2 de ímpeto.",
+        "weakHit": "você atinge seu objetivo, mas não sem um custo. Você deve {move:pay-the-price}.",
+        "miss": "você é derrotado ou o objetivo é perdido. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 17
+    },
+    {
+      "id": "lose-momentum",
+      "game": "starforged",
+      "categoryId": "suffer-moves",
+      "title": "Perder Ímpeto",
+      "trigger": "**Quando você for atrasado ou posto em desvantagem**, sofra -1 de ímpeto para um revés menor, -2 para um revés sério ou -3 para um revés maior.\n\nQuando seu ímpeto estiver no mínimo (-6) e você precisar sofrer -ímpeto, escolha uma opção.",
+      "bullets": [
+        "Visualize como o preço é pago e aplique o custo a um movimento de sofrimento diferente.",
+        "Visualize como isso prejudica seu progresso em um juramento, expedição, conexão ou combate. Então, apague 1 unidade de progresso naquela trilha de acordo com a classificação: complicada = 3 caixas; perigosa = 2 caixas; formidável = 1 caixa; extrema = 2 riscos; épica = 1 risco."
+      ],
+      "outcomes": {},
+      "sidebars": [
+        {
+          "body": "Quando suportar o peso de uma ação fracassada ou fizer uma concessão, os movimentos de sofrimento ajudam a resolver o custo. Esses movimentos costumam ser feitos quando você deve {move:pay-the-price} e enfrentar uma adversidade que impacta diretamente seu bem-estar e prontidão, ou conforme instruído por um movimento ou distinção.\n\nSe você marcar um impacto como consequência de um movimento de sofrimento, reduza seu ímpeto máximo e sua redefinição de ímpeto.\n\n**Ímpeto Máximo** — Seu ímpeto máximo é reduzido em 1 para cada impacto marcado. Por exemplo, um impacto diminuirá seu ímpeto máximo para +9. Três impactos irão reduzi-lo para +7.\n\n**Redefinição de Ímpeto** — Se tiver um impacto marcado, sua redefinição de ímpeto será +1 (em vez de +2). Se tiver mais de um impacto marcado, sua redefinição de ímpeto será 0 (em vez de +2)."
+        }
+      ],
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 18
+    },
+    {
+      "id": "endure-harm",
+      "game": "starforged",
+      "categoryId": "suffer-moves",
+      "title": "Resistir a Ferimento",
+      "trigger": "**Quando você enfrentar lesões físicas, fadiga ou doença**, sofra -1 de vida para um ferimento menor, -2 para um ferimento sério ou -3 para um ferimento maior. Se sua vida for 0, você deve {move:lose-momentum} igual a qualquer ferimento restante.\n\nEntão, se sua vida for 0 ou você escolher resistir ao ferimento, role +vida ou +ferro, o que for maior.",
+      "outcomes": {
+        "strongHit": "escolha uma opção.\n- Ignorar a dor: se você não estiver machucado, receba +1 de vida\n- Abraçar a dor: receba +1 de ímpeto",
+        "weakHit": "se você não estiver machucado, você pode {move:lose-momentum} (-1) em troca de +1 de vida. Caso contrário, siga em frente.",
+        "miss": "é pior do que você imagina. Sofra -1 de vida adicional ou você deve {move:lose-momentum} (-2). Se sua vida for 0, você também deve marcar machucado ou ferido permanentemente, ou rolar na tabela abaixo."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Rolagem",
+            "Resultado"
+          ],
+          "rows": [
+            [
+              "1–10",
+              "Você sofre um ferimento mortal. Você deve {move:face-death}."
+            ],
+            [
+              "11–20",
+              "Você está morrendo. Dentro de uma ou duas horas, você deve {move:heal} e aumentar sua vida acima de 0, ou {move:face-death}."
+            ],
+            [
+              "21–35",
+              "Você está inconsciente e fora de ação. Se deixado sozinho, você volta aos seus sentidos em uma ou duas horas. Se estiver vulnerável a ferimento contínuo, você deve {move:face-death}."
+            ],
+            [
+              "36–50",
+              "Você está cambaleando. Se você se envolver em qualquer atividade vigorosa antes de descansar, role nesta tabela novamente (antes de resolver o outro movimento)."
+            ],
+            [
+              "51–100",
+              "Você ainda está de pé."
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [
+        "lose-momentum",
+        "face-death",
+        "heal"
+      ],
+      "sourcePage": 18
+    },
+    {
+      "id": "endure-stress",
+      "game": "starforged",
+      "categoryId": "suffer-moves",
+      "title": "Resistir ao Estresse",
+      "trigger": "**Quando você enfrentar tensão mental, choque ou desespero**, sofra -1 de espírito para estresse menor, -2 para estresse sério ou -3 para estresse maior. Se seu espírito for 0, você deve {move:lose-momentum} igual a qualquer estresse restante.\n\nEntão, se seu espírito for 0 ou se você escolher resistir ao estresse, role +espírito ou +coração, o que for maior.",
+      "outcomes": {
+        "strongHit": "escolha uma opção.\n- Ignorar a dor: se não estiver abalado, receba +1 de espírito\n- Abraçar a escuridão: receba +1 de ímpeto",
+        "weakHit": "se não estiver abalado, você pode {move:lose-momentum} (-1) em troca de +1 de espírito. Caso contrário, siga em frente.",
+        "miss": "é pior do que você imagina. Sofra -1 de espírito adicional ou você deve {move:lose-momentum} (-2). Se seu espírito for 0, você também deve marcar abalado ou traumatizado, ou rolar na tabela abaixo."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Rolagem",
+            "Resultado"
+          ],
+          "rows": [
+            [
+              "1–10",
+              "Você está sobrecarregado. Você deve {move:face-desolation}."
+            ],
+            [
+              "11–25",
+              "Você desiste. Você deve {move:forsake-your-vow}."
+            ],
+            [
+              "26–50",
+              "Você cede ao medo ou à compulsão e age contra seus melhores instintos."
+            ],
+            [
+              "51–100",
+              "Você persevera."
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [
+        "lose-momentum",
+        "face-desolation",
+        "forsake-your-vow"
+      ],
+      "sourcePage": 18
+    },
+    {
+      "id": "companion-takes-a-hit",
+      "game": "starforged",
+      "categoryId": "suffer-moves",
+      "title": "Companheiro Leva um Golpe",
+      "trigger": "**Quando seu companheiro enfrentar adversidades físicas**, ele sofre -1 de vida para um ferimento menor, -2 para um ferimento sério ou -3 para um ferimento maior. Se a vida do seu companheiro for 0, você deve {move:lose-momentum} igual a qualquer ferimento restante.\n\nEntão, se a vida dele for 0 ou você escolher testar a resiliência dele, role +vida do seu companheiro.",
+      "outcomes": {
+        "strongHit": "seu companheiro consegue se manter de pé. Conceda +1 de vida para ele.",
+        "weakHit": "se a vida do seu companheiro não for 0, você pode {move:lose-momentum} (-1) e conceder +1 de vida para ele. Caso contrário, continue.",
+        "miss": "é pior do que você imagina. Ele sofre -1 de vida adicional ou você deve {move:lose-momentum} (-2). Se a vida do seu companheiro for 0, ele fica fora de ação até receber ajuda. Se a vida dele for 0 e você rolou uma falha com uma duplicata neste movimento, ele é morto ou destruído; descarte a distinção."
+      },
+      "crossRefs": [
+        "lose-momentum"
+      ],
+      "sourcePage": 18
+    },
+    {
+      "id": "sacrifice-resources",
+      "game": "starforged",
+      "categoryId": "suffer-moves",
+      "title": "Sacrificar Recursos",
+      "trigger": "**Quando você perder ou consumir recursos**, sofra -1 de suprimentos para uma perda menor, -2 para uma perda séria ou -3 para uma perda maior.\n\nSe seus suprimentos estiverem esgotados (reduzidos a 0), marque despreparado. Quando sofrer uma perda de recursos enquanto despreparado, visualize como isso causa adversidades e aplique o custo a um movimento de sofrimento diferente.",
+      "outcomes": {},
+      "crossRefs": [],
+      "sourcePage": 19
+    },
+    {
+      "id": "withstand-damage",
+      "game": "starforged",
+      "categoryId": "suffer-moves",
+      "title": "Suportar Dano",
+      "trigger": "**Quando seu veículo enfrentar uma situação ou ambiente que cause dano**, sofra -1 de integridade para um dano menor, -2 para um dano sério ou -3 para um dano maior. Se sua integridade for 0, você deve {move:lose-momentum} igual a qualquer dano restante.\n\nEntão, se sua integridade for 0 ou você escolher resistir ao dano, role +integridade.",
+      "outcomes": {
+        "strongHit": "escolha uma opção.\n- Desviar: se seu veículo não estiver desgastado, receba +1 de integridade\n- Aguentar firme: receba +1 de ímpeto",
+        "weakHit": "se seu veículo não estiver desgastado, você pode {move:lose-momentum} (-1) em troca de +1 de integridade. Caso contrário, siga em frente.",
+        "miss": "é pior do que você imagina. Sofra -1 de integridade adicional ou você deve {move:lose-momentum} (-2). Se sua integridade for 0, também sofra um custo de acordo com o tipo de veículo.\n- Veículo de Comando: marque o veículo como desgastado ou amaldiçoado, marque um módulo como quebrado, destrua um módulo quebrado descartando-o, ou role na tabela abaixo. Se o veículo de comando for destruído, você deve {move:overcome-destruction}.\n- Veículo de Suporte: marque o veículo como desgastado ou role na tabela abaixo. Se o veículo for destruído, descarte a distinção.\n- Veículo Temporário: role na tabela abaixo."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Rolagem",
+            "Resultado"
+          ],
+          "rows": [
+            [
+              "1–10",
+              "Destruição catastrófica imediata. Todos a bordo devem {move:endure-harm} ou {move:face-death}, conforme apropriado."
+            ],
+            [
+              "11–25",
+              "A destruição é iminente e inevitável. Se não tiver os meios ou a intenção de fugir, use {move:endure-harm} ou {move:face-death}, conforme apropriado."
+            ],
+            [
+              "26–40",
+              "A destruição é iminente, mas pode ser evitada se você {move:repair} seu veículo e aumentar a integridade dele acima de 0. Se você falhar, veja 11–25."
+            ],
+            [
+              "41–55",
+              "Você não pode {move:repair} este veículo até você {move:resupply} e obter uma peça de reposição crucial. Se rolar este resultado novamente antes disso, veja 11–25."
+            ],
+            [
+              "56–70",
+              "O veículo está estragado ou fora de seu controle. Para colocá-lo de volta em ação, você deve {move:repair} e aumentar a integridade dele acima de 0."
+            ],
+            [
+              "71–85",
+              "É uma viagem difícil. Todos a bordo devem fazer o movimento {move:endure-harm}, {move:endure-stress} ou {move:companion-takes-a-hit}, sofrendo um custo sério (-2)."
+            ],
+            [
+              "86–95",
+              "Você perdeu combustível, energia ou carga. Você deve {move:sacrifice-resources} (-2)."
+            ],
+            [
+              "96–100",
+              "Apesar de tudo, o veículo continua bem e de pé."
+            ]
+          ]
+        }
+      ],
+      "crossRefs": [
+        "lose-momentum",
+        "overcome-destruction",
+        "endure-harm",
+        "face-death",
+        "repair",
+        "resupply",
+        "endure-stress",
+        "companion-takes-a-hit",
+        "sacrifice-resources"
+      ],
+      "sourcePage": 19
+    },
+    {
+      "id": "sojourn",
+      "game": "starforged",
+      "categoryId": "recover-moves",
+      "title": "Passar um Tempo",
+      "trigger": "**Quando você passar um tempo se recuperando dentro de uma comunidade**, role +coração.",
+      "outcomes": {
+        "strongHit": "este é um refúgio seguro. Você e cada um de seus aliados podem escolher dois movimentos de restauração: {move:heal}, {move:hearten}, {move:repair} ou {move:resupply}. Em vez de rolar, assuma um sucesso total automático para cada um. Um movimento individual pode ser feito mais de uma vez.",
+        "weakHit": "faça como acima, mas o tempo é curto ou os recursos são limitados. Você e cada um de seus aliados fazem um movimento de restauração em vez de dois, com não mais do que três movimentos no total entre o grupo.",
+        "miss": "escolha um.\n- A comunidade precisa da sua ajuda, ou faz uma demanda custosa em troca de porto seguro. Visualize o que eles pedem de você. Se fizer isso, ou se você decidir {move:swear-an-iron-vow} para concluir a tarefa, resolva esse movimento com um sucesso total.\n- Você não encontra alívio e a situação piora. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "heal",
+        "hearten",
+        "repair",
+        "resupply",
+        "swear-an-iron-vow",
+        "pay-the-price"
+      ],
+      "sourcePage": 20
+    },
+    {
+      "id": "heal",
+      "game": "starforged",
+      "categoryId": "recover-moves",
+      "title": "Curar",
+      "trigger": "**Quando você receber cuidados médicos ou fornecer tratamento**, visualize a situação e role. Se você…",
+      "rollOptions": [
+        "Receber tratamento de alguém (não um aliado): **role +ferro**",
+        "Remediar seus próprios machucados: **role +ferro ou +astúcia**, o que for menor",
+        "Obter tratamento para um companheiro: **role +coração**",
+        "Fornecer cuidados: **role +astúcia**"
+      ],
+      "outcomes": {
+        "strongHit": "o cuidado é útil. Se você (ou o aliado sob seu cuidado) estiver machucado, apague o impacto e receba ou dê +2 de vida. Caso contrário, receba ou dê +3 de vida.",
+        "weakHit": "faça como acima, mas a recuperação custa tempo ou recursos extras. Escolha um: {move:lose-momentum} (-2) ou {move:sacrifice-resources} (-2).",
+        "miss": "a ajuda é ineficaz e a situação piora. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "lose-momentum",
+        "sacrifice-resources",
+        "pay-the-price"
+      ],
+      "sourcePage": 20
+    },
+    {
+      "id": "hearten",
+      "game": "starforged",
+      "categoryId": "recover-moves",
+      "title": "Reconfortar",
+      "trigger": "**Quando você socializar, compartilhar intimidade ou encontrar um momento de paz**, role +coração.",
+      "outcomes": {
+        "strongHit": "você encontra companhia ou conforto e seu espírito é fortalecido. Se você estiver abalado, apague o impacto e receba +1 de espírito. Caso contrário, receba +2 de espírito. Se você fizer esse movimento enquanto estiver em {move:sojourn}, receba +1 adicional.",
+        "weakHit": "faça como acima, mas essa indulgência é passageira. Visualize uma interrupção, complicação ou conflito interno. Então, você deve {move:lose-momentum} (-1).",
+        "miss": "você não consegue descansar bem e a situação piora. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "sojourn",
+        "lose-momentum",
+        "pay-the-price"
+      ],
+      "sourcePage": 20
+    },
+    {
+      "id": "resupply",
+      "game": "starforged",
+      "categoryId": "recover-moves",
+      "title": "Reabastecer",
+      "trigger": "**Quando você tentar reforçar sua prontidão**, visualize a oportunidade e sua abordagem. Se você…",
+      "rollOptions": [
+        "Trocar ou fazer um apelo: **role +coração**",
+        "Ameaçar ou apreender: **role +ferro**",
+        "Roubar ou fraudar: **role +sombra**",
+        "Vasculhar ou criar: **role +astúcia**"
+      ],
+      "outcomes": {
+        "strongHit": "escolha uma opção.\n- Se você estiver despreparado, apague o impacto e receba +1 de suprimentos. Caso contrário, receba +2 de suprimentos.\n- Se precisar de um item ou recurso específico que possa ser razoavelmente obtido, você o adquire. Receba +1 de ímpeto.",
+        "weakHit": "faça como acima, mas você deve primeiro lidar com um custo, complicação ou demanda. Visualize a natureza desse obstáculo.",
+        "miss": "você encontra um perigo inesperado. Você deve {move:pay-the-price}."
+      },
+      "crossRefs": [
+        "pay-the-price"
+      ],
+      "sourcePage": 20
+    },
+    {
+      "id": "repair",
+      "game": "starforged",
+      "categoryId": "recover-moves",
+      "title": "Consertar",
+      "trigger": "**Quando você fizer reparos em seus veículos, módulos, companheiros mecânicos ou outros dispositivos**, visualize a situação e role. Se você…",
+      "rollOptions": [
+        "Fizer seus próprios reparos ou instruir um companheiro a fazer reparos: **role +astúcia**",
+        "Obtiver reparos de alguém (não um aliado): **role +suprimentos**"
+      ],
+      "outcomes": {
+        "hit": "você ganha pontos de reparo conforme apropriado para a situação, de acordo com a tabela abaixo. Além disso, você pode {move:sacrifice-resources} e trocar cada -1 de suprimentos por 1 ponto de reparo extra (até 3 pontos).\n\nGaste pontos de reparo da seguinte forma. Pontos não utilizados são descartados.\n- Apagar o impacto desgastado do veículo: 2 pontos\n- Consertar um módulo quebrado: 2 pontos\n- Receber +1 de integridade em um veículo: 1 ponto\n- Receber +1 de vida para um companheiro mecânico: 1 ponto\n- Consertar outro dispositivo: 3 pontos\n- Consertar outro dispositivo, mas com uma complicação ou problema: 2 pontos",
+        "miss": "os reparos não são feitos e a situação piora. Você deve {move:pay-the-price}."
+      },
+      "tables": [
+        {
+          "headers": [
+            "Situação",
+            "Sucesso Total",
+            "Sucesso Parcial"
+          ],
+          "rows": [
+            [
+              "Em uma instalação",
+              "5 pontos",
+              "3 pontos"
+            ],
+            [
+              "Em campo",
+              "3 pontos",
+              "1 ponto"
+            ],
+            [
+              "Sob pressão",
+              "2 pontos",
+              "0 pontos"
+            ]
+          ]
+        }
+      ],
+      "sidebars": [
+        {
+          "body": "Quando você {move:repair} e obtiver um sucesso, você ganha pontos de reparo. Isso é um recurso limitado usado apenas dentro do escopo do movimento para priorizar e fazer reparos. A quantidade de pontos de reparo que você ganha varia de acordo com a situação e a consequência do movimento, conforme a tabela incluída.\n\n**Em uma instalação** — Você tem acesso a um local bem equipado e adequado para realizar reparos, como um estaleiro de assentamento ou uma oficina de reparos.\n\n**Em campo** — Você está sozinho nas profundezas do espaço, em um planeta remoto ou em uma comunidade que carece de equipamentos e infraestrutura.\n\n**Sob pressão** — Você está no meio de uma crise, como em combate, navegando em um ambiente perigoso, com o tempo extremamente curto, ou lidando com falhas mecânicas de vida ou morte."
+        }
+      ],
+      "crossRefs": [
+        "sacrifice-resources",
+        "pay-the-price"
+      ],
+      "sourcePage": 21
+    },
+    {
+      "id": "face-death",
+      "game": "starforged",
+      "categoryId": "threshold-moves",
+      "title": "Encarar a Morte",
+      "trigger": "**Quando você se deparar com uma situação em que a morte é uma consequência imediata e inevitável**, você está morto. Quando você é levado à beira da morte com uma chance de recuperação ou redenção, role +coração.",
+      "outcomes": {
+        "strongHit": "você é lançado de volta ao mundo mortal.",
+        "weakHit": "escolha uma opção.\n- Você morre, mas não antes de fazer um sacrifício nobre. Visualize seus momentos finais.\n- Há mais a ser feito. Visualize o que é revelado ou pedido a você à beira da morte, e você deve {move:swear-an-iron-vow} para completar uma missão extrema. Você retorna ao mundo mortal e deve marcar condenado. Quando você completar essa missão vinculada à morte, apague o impacto.",
+        "miss": "você morre."
+      },
+      "crossRefs": [
+        "swear-an-iron-vow"
+      ],
+      "sourcePage": 22
+    },
+    {
+      "id": "face-desolation",
+      "game": "starforged",
+      "categoryId": "threshold-moves",
+      "title": "Encarar a Desolação",
+      "trigger": "**Quando você é levado à beira da desolação**, role +coração.",
+      "outcomes": {
+        "strongHit": "você resiste e segue em frente.",
+        "weakHit": "escolha uma opção.\n- Seu espírito se quebra, mas não antes de você fazer um sacrifício nobre. Visualize seus momentos finais.\n- Você tem uma visão de um evento temido prestes a acontecer. Visualize esse futuro sombrio e você deve {move:swear-an-iron-vow} para preveni-lo por meio de uma missão extrema. Você recobra seus sentidos e deve marcar atormentado. Quando você completar essa missão vinculada à alma, apague o impacto.",
+        "miss": "você sucumbe ao desespero ou ao horror e se perde."
+      },
+      "crossRefs": [
+        "swear-an-iron-vow"
+      ],
+      "sourcePage": 22
+    },
+    {
+      "id": "overcome-destruction",
+      "game": "starforged",
+      "categoryId": "threshold-moves",
+      "title": "Superar a Destruição",
+      "tag": "Movimento de Progresso",
+      "trigger": "**Quando seu veículo de comando for destruído ou perdido totalmente**, você deve descartar a distinção, junto com quaisquer módulos e veículos de suporte ancorados.\n\nSe você sobreviver, pode usar suas conexões para substituir parte do que foi perdido. Para saber o custo, role os dados de desafio e compare com o progresso na trilha de legado de vínculos.",
+      "outcomes": {
+        "strongHit": "você pode pedir um favor. Isso vem sem condições.",
+        "weakHit": "você deve algo a alguém. Você deve marcar endividado e {move:swear-an-iron-vow} para completar uma missão extrema a serviço da conexão. Quando você completar a missão vinculada ao dever, apague o impacto.",
+        "miss": "faça como no resultado do sucesso parcial, mas esta missão é contra sua natureza, força você a {move:forsake-your-vow} em outra missão, ou está a serviço de um inimigo.\n\nSe aceitar o custo, receba 1 de experiência para cada habilidade marcada nas distinções descartadas (mínimo de 3 de experiência). Gaste essa experiência apenas em um novo veículo de comando, módulos e veículos de suporte."
+      },
+      "crossRefs": [
+        "swear-an-iron-vow",
+        "forsake-your-vow"
+      ],
+      "sourcePage": 22
+    },
+    {
+      "id": "earn-experience",
+      "game": "starforged",
+      "categoryId": "legacy-moves",
+      "title": "Ganhar Experiência",
+      "trigger": "**Quando você preencher uma caixa (quatro riscos) em qualquer trilha de legado**, ganhe 2 de experiência. Essa experiência pode ser gasta quando você {move:advance}.\n\nDepois que você preencher completamente a décima caixa em qualquer trilha de legado, apague essa trilha. Você pode começar novamente a marcar progresso na trilha apagada, mas ganha experiência a uma taxa reduzida de 1 de experiência (em vez de 2) para cada caixa de progresso preenchida. Se você fizer um teste de progresso contra essa trilha, resolva a consequência como se tivesse 10 de progresso.",
+      "outcomes": {},
+      "crossRefs": [
+        "advance"
+      ],
+      "sourcePage": 23
+    },
+    {
+      "id": "advance",
+      "game": "starforged",
+      "categoryId": "legacy-moves",
+      "title": "Avançar",
+      "trigger": "**Quando você desenvolver suas habilidades, melhorar seus recursos, ganhar uma recompensa ou reforçar sua influência**, você pode gastar 3 de experiência para adicionar uma nova distinção, ou 2 de experiência para aprimorar uma distinção. Escolha entre as seguintes categorias conforme apropriado para seu foco e oportunidades.",
+      "bullets": [
+        "Módulo: aprimore seu veículo de comando",
+        "Veículo de Suporte: adquira ou melhore um veículo secundário",
+        "Caminho: reforce suas capacidades pessoais ou siga uma nova vocação",
+        "Companheiro: ganhe ou melhore um ajudante de confiança",
+        "Feito: aprenda com suas experiências ou construa um legado"
+      ],
+      "outcomes": {},
+      "crossRefs": [],
+      "sourcePage": 23
+    },
+    {
+      "id": "continue-a-legacy",
+      "game": "starforged",
+      "categoryId": "legacy-moves",
+      "title": "Continuar um Legado",
+      "tag": "Movimento de Progresso",
+      "trigger": "**Quando você se aposentar de sua vida como um Juramentado de Ferro, ou sucumbir à morte ou desolação**, você pode criar um novo personagem em seu cenário estabelecido. Se fizer isso, role os dados de desafio e compare com cada uma das trilhas de legado do personagem anterior: missões, vínculos e descobertas (uma rolagem por trilha).\n\nPara cada sucesso total, escolha uma opção a seguir, ou uma entre as opções de sucesso parcial ou falha.\n\nPara cada sucesso parcial, escolha uma opção a seguir ou uma das opções de falha.\n\nPara cada falha, escolha uma opção.",
+      "bullets": [
+        "Seguir o caminho dele: pegue uma distinção de caminho ou de companheiro do personagem anterior (sem custo), incluindo quaisquer habilidades marcadas.",
+        "Compartilhar uma conexão: pegue uma conexão do personagem anterior, incluindo qualquer progresso acumulado ou benefícios de vínculo.",
+        "Aceitar uma herança: pegue o veículo de comando do personagem anterior e um módulo ou veículo de suporte (sem custo), incluindo quaisquer habilidades marcadas.",
+        "Ir até o fim: escolha uma das missões inacabadas do antigo personagem e realize o movimento {move:swear-an-iron-vow} (com um sucesso total automático) para concluir a tarefa. Você pode marcar imediatamente até a metade do progresso obtido (arredondado para baixo) nessa missão.",
+        "Reconstruir uma conexão: nomeie uma das conexões do antigo personagem e visualize como o tempo ou as circunstâncias mudaram de forma dramática. Ao {move:make-a-connection} com essa conexão, use um sucesso total automático e marque dois riscos na sua trilha de legado de vínculos.",
+        "Explorar uma área familiar: nomeie um local que foi significativo para o antigo personagem. Quando você visitar esse lugar pela primeira vez, visualize como ele mudou ou está em perigo. Então, marque dois riscos na sua trilha de legado de descobertas.",
+        "Lidar com as consequências: visualize como um dos inimigos do seu antigo personagem ganhou poder ou influência.",
+        "Virar a casaca: visualize como você começa em oposição às crenças, objetivos ou lealdades do seu antigo personagem.",
+        "Abrir a caixa de Pandora: visualize como um avanço ou descoberta desencadeou consequências terríveis e inesperadas."
+      ],
+      "outcomes": {},
+      "crossRefs": [
+        "swear-an-iron-vow",
+        "make-a-connection"
+      ],
+      "sourcePage": 23
+    },
+    {
+      "id": "ask-the-oracle",
+      "game": "starforged",
+      "categoryId": "fate-moves",
+      "title": "Consultar o Oráculo",
+      "trigger": "**Quando você buscar resolver questões, revelar detalhes, descobrir locais, determinar como outros personagens respondem ou acionar encontros ou eventos**, você pode…\n\nCom uma duplicata, visualize um resultado extremo ou uma reviravolta.",
+      "bullets": [
+        "Tirar uma conclusão: decida a resposta com base no resultado mais interessante e óbvio.",
+        "Ter uma ideia: use uma tabela de oráculo ou outra instrução aleatória.",
+        "Fazer uma pergunta de sim/não: decida as probabilidades de um “sim” e role na tabela a seguir para verificar a resposta.",
+        "Escolher entre duas: visualize duas opções. Classifique uma delas como provável e role na tabela a seguir para verificar se ela é verdadeira. Se não for, então é a outra."
+      ],
+      "outcomes": {},
+      "tables": [
+        {
+          "headers": [
+            "Chances",
+            "A resposta é ‘sim’ se você rolar…"
+          ],
+          "rows": [
+            [
+              "Chance Pequena",
+              "10 ou menos"
+            ],
+            [
+              "Improvável",
+              "25 ou menos"
+            ],
+            [
+              "50/50",
+              "50 ou menos"
+            ],
+            [
+              "Provável",
+              "75 ou menos"
+            ],
+            [
+              "Quase Certo",
+              "90 ou menos"
+            ]
+          ]
+        }
+      ],
+      "sidebars": [
+        {
+          "body": "Em um jogo solo ou cooperativo, você pode {move:ask-the-oracle} quando tiver uma pergunta sobre a consequência de uma ação, um aspecto do seu cenário ou um evento narrativo.\n\nUma duplicata nos dados de oráculo ao rolar na tabela sim/não indica um resultado extremo, uma reviravolta interessante ou uma complicação dramática.\n\nNo jogo guiado, o guia é o oráculo. Quando os jogadores fazem uma pergunta ou uma situação cria incerteza, o guia pode decidir uma resposta, {move:ask-the-oracle} para inspirar-se ou devolver a pergunta aos jogadores."
+        }
+      ],
+      "crossRefs": [],
+      "sourcePage": 24
+    },
+    {
+      "id": "pay-the-price",
+      "game": "starforged",
+      "categoryId": "fate-moves",
+      "title": "Pagar o Preço",
+      "trigger": "**Quando você sofrer a consequência de uma ação**, escolha um.",
+      "bullets": [
+        "Faça a consequência negativa mais óbvia acontecer.",
+        "Você pode {move:ask-the-oracle} como inspiração. Interprete a resposta como uma adversidade ou complicação apropriada à situação.",
+        "Role na tabela abaixo. Se o resultado não se encaixar na situação, role novamente."
+      ],
+      "outcomes": {},
+      "tables": [
+        {
+          "headers": [
+            "Rolagem",
+            "Preço"
+          ],
+          "rows": [
+            [
+              "1–2",
+              "Um indivíduo ou comunidade confiável fica contra você"
+            ],
+            [
+              "3–4",
+              "Uma pessoa ou comunidade que você ama está exposta ao perigo"
+            ],
+            [
+              "5–7",
+              "Você encontra sinais de uma ameaça iminente"
+            ],
+            [
+              "8–10",
+              "Você cria uma oportunidade para um inimigo"
+            ],
+            [
+              "11–14",
+              "Você enfrenta uma escolha difícil"
+            ],
+            [
+              "15–18",
+              "Você enfrenta as consequências de uma escolha anterior"
+            ],
+            [
+              "19–22",
+              "Um acontecimento surpreendente complica sua missão"
+            ],
+            [
+              "23–26",
+              "Você é separado de algo ou alguém"
+            ],
+            [
+              "27–32",
+              "Sua ação causa danos colaterais ou tem um efeito não intencional"
+            ],
+            [
+              "33–38",
+              "Algo de valor é perdido ou destruído"
+            ],
+            [
+              "39–44",
+              "O ambiente ou terreno introduz um novo perigo"
+            ],
+            [
+              "45–50",
+              "Um novo inimigo é revelado"
+            ],
+            [
+              "51–56",
+              "Um amigo, companheiro ou aliado está em perigo (ou você está, se estiver sozinho)"
+            ],
+            [
+              "57–62",
+              "Seu equipamento ou veículo está com defeito"
+            ],
+            [
+              "63–68",
+              "Seu veículo sofre danos"
+            ],
+            [
+              "69–74",
+              "Você está desperdiçando recursos"
+            ],
+            [
+              "75–81",
+              "Você está ferido"
+            ],
+            [
+              "82–88",
+              "Você está estressado"
+            ],
+            [
+              "89–95",
+              "Você está atrasado ou em desvantagem"
+            ],
+            [
+              "96–100",
+              "Role duas vezes"
+            ]
+          ]
+        }
+      ],
+      "sidebars": [
+        {
+          "body": "Faça o movimento {move:pay-the-price} quando for instruído por outro movimento devido a uma consequência negativa, ou quando a situação atual naturalmente levar a um custo por meio de suas escolhas ou ações.\n\nPara determinar o custo quando você {move:pay-the-price}, você pode decidir a consequência você mesmo, {move:ask-the-oracle} para ter ideias ou rolar na tabela incluída. No jogo guiado, peça ao seu guia para tomar uma decisão.\n\nO preço que você paga pode ser uma consequência narrativa que complica as coisas para seu personagem, ou uma combinação de um custo narrativo e mecânico. Mas fique atento ao ritmo: não bata o martelo depois de um único teste ruim. Comece com complicações e consequências menores, apropriadas à situação, e aplique perigos e adversidades crescentes se os fracassos se acumularem."
+        }
+      ],
+      "crossRefs": [
+        "ask-the-oracle"
+      ],
+      "sourcePage": 25
+    }
+  ]
+}

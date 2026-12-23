@@ -2,9 +2,9 @@ import type { Language } from '../engine/types';
 
 const pt = {
   'nav.home': 'Início',
+  'nav.moves': 'Movimentos',
   'nav.oracles': 'Oráculos',
   'nav.results': 'Resultados',
-  'nav.site': 'Sítio',
   'nav.sections': 'Seções',
   'nav.back': 'Voltar',
   'nav.skip': 'Pular para o conteúdo',
@@ -21,8 +21,25 @@ const pt = {
   'search.clear': 'Limpar busca',
   'search.count': '{{n}} encontrados',
 
+  'moves.search': 'Buscar movimento',
+  'moves.all': 'Todos',
+  'moves.categories': 'Categorias',
+  'moves.hit': 'Sucesso',
+  'moves.strongHit': 'Sucesso total',
+  'moves.weakHit': 'Sucesso parcial',
+  'moves.miss': 'Falha',
+  'moves.jump': 'Ir para',
+  'moves.jump.trigger': 'Gatilho',
+  'moves.jump.hit': 'Sucesso',
+  'moves.jump.strongHit': 'Total',
+  'moves.jump.weakHit': 'Parcial',
+  'moves.jump.miss': 'Falha',
+  'moves.about': 'Sobre os movimentos de {{name}}',
+
   'home.sets': 'Rolar um conjunto',
   'home.favorites': 'Favoritos',
+  'favorites.oracles': 'Toque na estrela de uma tabela para guardá-la aqui.',
+  'favorites.moves': 'Toque na estrela de um movimento para guardá-lo aqui.',
   'home.tables': 'Tabelas',
   'home.delve': 'Delve',
 
@@ -75,6 +92,9 @@ const pt = {
   'settings.credits':
     'Ironsworn, Delve e Starforged são de Shawn Tomkin. Dados do Datasworn. Textos em português da edição da TriEditora, sob CC BY-NC-SA 4.0. Delve não tem edição brasileira: a tradução é nossa. Este app não é oficial.',
   'settings.game': 'Jogo',
+  'share.short': 'Compartilhar link',
+  'share.label': 'Compartilhar link: {{name}}',
+  'share.copied': 'Link copiado',
   'close': 'Fechar',
   'loading': 'Carregando',
   'changelog.error': 'Não foi possível abrir as novidades. Verifique a conexão e tente de novo.',
@@ -167,9 +187,9 @@ export type StringKey = keyof typeof pt;
 
 const en: Record<StringKey, string> = {
   'nav.home': 'Home',
+  'nav.moves': 'Moves',
   'nav.oracles': 'Oracles',
   'nav.results': 'Results',
-  'nav.site': 'Site',
   'nav.sections': 'Sections',
   'nav.back': 'Back',
   'nav.skip': 'Skip to content',
@@ -186,8 +206,25 @@ const en: Record<StringKey, string> = {
   'search.clear': 'Clear search',
   'search.count': '{{n}} found',
 
+  'moves.search': 'Search moves',
+  'moves.all': 'All',
+  'moves.categories': 'Categories',
+  'moves.hit': 'Hit',
+  'moves.strongHit': 'Strong hit',
+  'moves.weakHit': 'Weak hit',
+  'moves.miss': 'Miss',
+  'moves.jump': 'Jump to',
+  'moves.jump.trigger': 'Trigger',
+  'moves.jump.hit': 'Hit',
+  'moves.jump.strongHit': 'Strong',
+  'moves.jump.weakHit': 'Weak',
+  'moves.jump.miss': 'Miss',
+  'moves.about': 'About {{name}} moves',
+
   'home.sets': 'Roll a set',
   'home.favorites': 'Favorites',
+  'favorites.oracles': 'Tap the star on a table to keep it here.',
+  'favorites.moves': 'Tap the star on a move to keep it here.',
   'home.tables': 'Tables',
   'home.delve': 'Delve',
 
@@ -240,6 +277,9 @@ const en: Record<StringKey, string> = {
   'settings.credits':
     'Ironsworn, Delve and Starforged are by Shawn Tomkin. Data from Datasworn. Portuguese text from the TriEditora edition, under CC BY-NC-SA 4.0. Delve has no Brazilian edition, so that translation is ours. This app is unofficial.',
   'settings.game': 'Game',
+  'share.short': 'Share link',
+  'share.label': 'Share link: {{name}}',
+  'share.copied': 'Link copied',
   'close': 'Close',
   'loading': 'Loading',
   'changelog.error': "Couldn't open the change list. Check your connection and try again.",

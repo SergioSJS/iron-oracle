@@ -1,12 +1,13 @@
+import { FaChevronRight, FaDungeon } from 'react-icons/fa';
 import { roots, nodes } from '../engine/data';
 import { recipes } from '../engine/recipes';
-import { fullNameOf, nameOf } from '../engine/text';
+import { nameOf } from '../engine/text';
 import type { GameMode } from '../engine/types';
 import { useI18n } from '../i18n/context';
 import { hrefFor } from '../state/useRoute';
 import { AskBar } from './AskBar';
+import { Favorites } from './Favorites';
 import { OracleIcon } from './icons';
-import { TableItem } from './OraclePage';
 import type { OracleActions } from './OraclePage';
 
 export function CollectionLinks({ game, delve, current }: { game: GameMode; delve: boolean; current?: string }) {
@@ -49,8 +50,6 @@ interface Props {
 
 export function Home({ game, delve, actions, question, onQuestion }: Props) {
   const { lang, t } = useI18n();
-  const here = (id: string) => nodes.get(id)?.game === game && (delve || !nodes.get(id)?.delve) && nodes.get(id)?.kind === 'table';
-  const favorites = actions.favorites.filter(here);
   const setList = (isDelve: boolean) => (
     <ul className="sets">
       {recipes.filter((r) => r.game === game && !!r.delve === isDelve).map((r, i) => (
@@ -66,14 +65,10 @@ export function Home({ game, delve, actions, question, onQuestion }: Props) {
     <div className="home">
       <h1 className="sr-only">{t('nav.oracles')}</h1>
       <AskBar game={game} question={question} onQuestion={onQuestion} onRoll={actions.onRoll} />
-      {favorites.length > 0 && (
-        <section>
-          <h2>{t('home.favorites')}</h2>
-          <ul className="table-list">
-            {favorites.map((id) => <TableItem key={id} id={id} title={fullNameOf(id, lang)} actions={actions} />)}
-          </ul>
-        </section>
-      )}
+      <section>
+        <h2>{t('home.favorites')}</h2>
+        <Favorites game={game} delve={delve} actions={actions} />
+      </section>
       <section>
         <h2>{t('home.sets')}</h2>
         {setList(false)}
@@ -82,7 +77,7 @@ export function Home({ game, delve, actions, question, onQuestion }: Props) {
         <section>
           <h2>{t('home.delve')}</h2>
           {setList(true)}
-          <a className="site-link link" href="#/site">{t('delve.title')}</a>
+          <a className="site-link table-group" href="#/site"><span><FaDungeon aria-hidden /> {t('delve.title')}</span> <FaChevronRight aria-hidden /></a>
         </section>
       )}
       <nav className="home-tables" aria-label={t('home.tables')}>

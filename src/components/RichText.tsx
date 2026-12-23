@@ -37,11 +37,11 @@ export function RichText({ text, renderLink }: Props) {
 }
 
 /** Subconjunto de Markdown usado pelos movimentos, regiões e novidades. */
-export function Markdown({ text }: { text: string }) {
+export function Markdown({ text, renderLink }: Props) {
   const blocks: ReactNode[] = [];
   let items: string[] = [];
   const flush = () => {
-    if (items.length) blocks.push(<ul key={blocks.length}>{items.map((s, i) => <li key={i}><RichText text={s} /></li>)}</ul>);
+    if (items.length) blocks.push(<ul key={blocks.length}>{items.map((s, i) => <li key={i}><RichText text={s} renderLink={renderLink} /></li>)}</ul>);
     items = [];
   };
   for (const line of text.split('\n')) {
@@ -52,8 +52,8 @@ export function Markdown({ text }: { text: string }) {
     }
     flush();
     const heading = /^(#{1,6})\s+(.*)/.exec(line);
-    if (heading) blocks.push(heading[1].length <= 2 ? <h3 key={blocks.length}>{heading[2]}</h3> : <h4 key={blocks.length}><RichText text={heading[2]} /></h4>);
-    else if (line.trim() && !/^(-{3,}|\{\{.*\}\})$/.test(line.trim())) blocks.push(<p key={blocks.length}><RichText text={line} /></p>);
+    if (heading) blocks.push(heading[1].length <= 2 ? <h3 key={blocks.length}>{heading[2]}</h3> : <h4 key={blocks.length}><RichText text={heading[2]} renderLink={renderLink} /></h4>);
+    else if (line.trim() && !/^(-{3,}|\{\{.*\}\})$/.test(line.trim())) blocks.push(<p key={blocks.length}><RichText text={line} renderLink={renderLink} /></p>);
   }
   flush();
   return <>{blocks}</>;

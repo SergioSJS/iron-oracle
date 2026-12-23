@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { FaCog, FaDiceD20, FaDungeon, FaListUl, FaSearch, FaTimes } from 'react-icons/fa';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { FaBookOpen, FaCog, FaDiceD20, FaDungeon, FaListUl, FaSearch, FaStar, FaTimes } from 'react-icons/fa';
 import { ASK } from './components/ask';
 import { ChangelogDialog } from './components/ChangelogDialog';
+import { FavoritesPage } from './components/Favorites';
 import { CollectionLinks, Home } from './components/Home';
 import { OraclePage } from './components/OraclePage';
 import type { OracleActions } from './components/OraclePage';
@@ -24,7 +25,14 @@ import { useDelve } from './state/useDelve';
 import { useResults } from './state/useResults';
 import { go, hrefFor, useRoute } from './state/useRoute';
 
+// Movimentos é um módulo à parte: só carrega quando alguém o abre.
+const MovesView = lazy(() => import('./moves/MovesView'));
+const MovesNav = lazy(() => import('./moves/MovesNav'));
+
+type Module = 'moves' | 'oracles';
 const GAMES: Array<{ id: GameMode; label: string }> = [{ id: 'ironsworn', label: 'Ironsworn' }, { id: 'starforged', label: 'Starforged' }];
+/** A primeira tela de cada lado. */
+const startOf = (game: GameMode): Record<Module, string> => ({ moves: hrefFor({ view: 'moves', game }), oracles: hrefFor({ view: 'home' }) });
 const browserLanguage: Language = navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en';
 const parseDark = (v: unknown): Appearance | null => (v === true || v === 'dark' ? 'dark' : v === false || v === 'light' ? 'light' : null);
 
@@ -43,6 +51,11 @@ export default function App() {
   const searchRef = useRef<HTMLInputElement>(null);
 
   const route = useRoute();
+  // O endereço manda no jogo: um link compartilhado abre no jogo certo.
+  const oracle = route.view === 'oracle' ? nodes.get(route.id) : undefined;
+  const linked = route.view === 'moves' ? route.game : route.view === 'site' ? 'ironsworn' : oracle?.game;
+  const changing = linked && linked !== game;
+  if (changing) setGame(linked);
   const { cast, rolling } = useDice(dice, game);
   const results = useResults(game, region, lang, cast);
   const delve = useDelve(lang, cast);
@@ -50,11 +63,18 @@ export default function App() {
   const { t } = i18n;
 
   const showSite = game === 'ironsworn' && delveOn;
-  const oracle = route.view === 'oracle' ? nodes.get(route.id) : undefined;
-  const oracleHere = oracle?.game === game && (delveOn || !oracle.delve) ? oracle : undefined;
+  const oracleHere = oracle?.game === game ? oracle : undefined;
   const view = route.view === 'site' && !showSite ? 'home' : route.view === 'oracle' && !oracleHere ? 'home' : route.view;
+  // Resultados é dos dois lados; o resto pertence a um. Cada lado lembra a última tela aberta.
+  const [module, setModule] = useState<Module>(view === 'moves' ? 'moves' : 'oracles');
+  const [spots, setSpots] = useState(() => startOf(linked ?? game));
+  const inside: Module | null = view === 'results' ? null : view === 'moves' ? 'moves' : 'oracles';
+  if (inside && inside !== module) setModule(inside);
+  if (inside && (changing || spots[inside] !== hrefFor(route))) setSpots({ ...(changing ? startOf(linked) : spots), [inside]: hrefFor(route) });
+  const inMoves = module === 'moves';
+  const movesId = route.view === 'moves' ? route.id : undefined;
   const latest = results.entries[0];
-  const hits = useMemo(() => (query.trim() ? search(query, game, delveOn, lang) : null), [query, game, delveOn, lang]);
+  const hits = useMemo(() => (query.trim() && !inMoves ? search(query, game, delveOn, lang) : null), [query, inMoves, game, delveOn, lang]);
 
   const roll = (id: string) => {
     const asked = ASK[game].some((a) => a.id === id) ? question.trim() : '';
@@ -72,15 +92,40 @@ export default function App() {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', ground);
   }, [lang, game, appearance]);
 
-  // Troca de tela: volta ao topo. Só quando a rota muda de fato.
-  const place = view === 'oracle' ? oracleHere!.id : view;
-  const lastPlace = useRef(place);
+  // Tela aberta por clique começa no topo. Voltar, trocar de lado ou retornar à lista retoma a rolagem.
+  const place = view === 'oracle' ? oracleHere!.id : view === 'moves' ? hrefFor(route) : view;
+  const last = useRef({ place, module });
+  const scrolls = useRef(new Map<string, number>());
+  const clicked = useRef(false);
+  const keep = useRef(false);
   useEffect(() => {
-    if (lastPlace.current === place) return;
-    lastPlace.current = place;
-    window.scrollTo(0, 0);
+    const onScroll = () => scrolls.current.set(last.current.place, window.scrollY);
+    const onClick = (e: MouseEvent) => {
+      const el = e.target as HTMLElement;
+      // Só clique que troca de tela conta: fechar a folha não pode afetar o próximo "voltar".
+      const link = el.closest<HTMLAnchorElement>('a[href^="#/"]');
+      clicked.current = !!el.closest('.game') || (!!link && link.hash !== window.location.hash);
+      keep.current = !!link?.closest('[data-keep-scroll]');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('click', onClick, true);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('click', onClick, true);
+    };
+  }, []);
+  useEffect(() => {
+    const from = last.current;
+    if (from.place === place) return;
+    last.current = { place, module };
+    const resume = !clicked.current || from.module !== module || from.place === 'results' || (route.view === 'moves' && !route.id);
+    // No desktop o movimento abre ao lado da lista, que não sai do lugar.
+    const beside = keep.current && matchMedia('(min-width: 64rem)').matches;
+    clicked.current = false;
+    keep.current = false;
+    if (!beside) window.scrollTo(0, resume ? (scrolls.current.get(place) ?? 0) : 0);
     document.getElementById('page-title')?.focus({ preventScroll: true });
-  }, [place]);
+  }, [place, module, route]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -100,10 +145,12 @@ export default function App() {
   });
 
   const switchGame = (next: GameMode) => {
+    // Primeiro a rota: a tela de antes ainda pediria o jogo anterior.
+    if (inside) go(inside === 'moves' ? { view: 'moves', game: next } : { view: 'home' });
     setGame(next);
     setQuery('');
     setDocked(false);
-    if (view !== 'results') go({ view: 'home' });
+    setSpots(startOf(next));
   };
 
   const actions: OracleActions = {
@@ -116,8 +163,17 @@ export default function App() {
   };
 
   const clearSearch = () => setQuery('');
-  const tab = (to: 'home' | 'results' | 'site', label: string, icon: React.ReactNode, active: boolean) => (
-    <a href={hrefFor({ view: to })} aria-current={active ? 'page' : undefined} onClick={clearSearch}>{icon}<span>{label}</span></a>
+  const tab = (href: string, label: string, icon: React.ReactNode, active: boolean) => (
+    <a href={href} aria-current={active ? 'page' : undefined} onClick={clearSearch}>{icon}<span>{label}</span></a>
+  );
+  // Do outro lado, a aba leva à última tela; no próprio lado, ao começo.
+  const moduleTab = (id: Module, label: string, icon: React.ReactNode) =>
+    tab(inside === id ? startOf(game)[id] : spots[id], label, icon, inside === id);
+  const moduleTabs = (
+    <>
+      {moduleTab('moves', t('nav.moves'), <FaBookOpen aria-hidden />)}
+      {moduleTab('oracles', t('nav.oracles'), <FaDiceD20 aria-hidden />)}
+    </>
   );
 
   return (
@@ -133,6 +189,7 @@ export default function App() {
             </label>
           ))}
         </fieldset>
+        <nav className="modules" aria-label={t('nav.sections')}>{moduleTabs}</nav>
         <div className="search">
           <FaSearch aria-hidden />
           <input
@@ -141,15 +198,15 @@ export default function App() {
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
-              if (view === 'results' && e.target.value) go({ view: 'home' });
+              if (view === 'results' && e.target.value) go(inMoves ? { view: 'moves', game } : { view: 'home' });
             }}
             onKeyDown={(e) => e.key === 'Escape' && (clearSearch(), searchRef.current?.blur())}
-            placeholder={t('search.placeholder')}
-            aria-label={t('search.label')}
+            placeholder={t(inMoves ? 'moves.search' : 'search.placeholder')}
+            aria-label={t(inMoves ? 'moves.search' : 'search.label')}
           />
           {query && <button type="button" className="icon-button" aria-label={t('search.clear')} onClick={clearSearch}><FaTimes aria-hidden /></button>}
         </div>
-        {game === 'starforged' && (
+        {game === 'starforged' && !inMoves && (
           <label className="region">
             <span>{t('region.label')}</span>
             <select aria-label={t('region.label')} value={region} onChange={(e) => setRegion(e.target.value as Region)}>
@@ -161,16 +218,29 @@ export default function App() {
       </header>
 
       <div className={`layout view-${view}`}>
-        <nav className="side" aria-label={t('home.tables')} onClick={(e) => (e.target as HTMLElement).closest('a') && clearSearch()}>
-          <a className="side-home" href="#/" aria-current={view === 'home' ? 'page' : undefined}><FaDiceD20 aria-hidden /> {t('nav.home')}</a>
-          {showSite && <a className="side-home" href="#/site" aria-current={view === 'site' ? 'page' : undefined}><FaDungeon aria-hidden /> {t('delve.title')}</a>}
-          <CollectionLinks game={game} delve={delveOn} current={oracleHere?.id} />
+        <nav className="side" aria-label={t(inMoves ? 'nav.moves' : 'home.tables')} onClick={(e) => (e.target as HTMLElement).closest('a') && clearSearch()}>
+          {inMoves ? (
+            <Suspense fallback={null}><MovesNav game={game} delve={delveOn} id={movesId} /></Suspense>
+          ) : (
+            <>
+              <a className="side-home" href="#/" aria-current={view === 'home' ? 'page' : undefined}><FaDiceD20 aria-hidden /> {t('nav.home')}</a>
+              <a className="side-home" href="#/favorites" aria-current={view === 'favorites' ? 'page' : undefined}><FaStar aria-hidden /> {t('home.favorites')}</a>
+              {showSite && <a className="side-home" href="#/site" aria-current={view === 'site' ? 'page' : undefined}><FaDungeon aria-hidden /> {t('delve.title')}</a>}
+              <CollectionLinks game={game} delve={delveOn} current={oracleHere?.id} />
+            </>
+          )}
         </nav>
         <main id="main" tabIndex={-1}>
-          {hits ? (
+          {view === 'moves' ? (
+            <Suspense fallback={null}>
+              <MovesView game={game} delve={delveOn} id={movesId} query={query} onOpen={clearSearch} />
+            </Suspense>
+          ) : hits ? (
             <SearchResults query={query} hits={hits} onRoll={roll} onOpen={clearSearch} />
           ) : view === 'oracle' ? (
             <OraclePage key={oracleHere!.id} id={oracleHere!.id} actions={actions} />
+          ) : view === 'favorites' ? (
+            <FavoritesPage game={game} delve={delveOn} actions={actions} />
           ) : view === 'site' ? (
             <SiteView delve={delve} onReference={actions.onReference} />
           ) : (
@@ -190,9 +260,8 @@ export default function App() {
           )}
         </div>
         <nav className="tabs" aria-label={t('nav.sections')}>
-          {tab('home', t('nav.oracles'), <FaDiceD20 aria-hidden />, view === 'home' || view === 'oracle')}
-          {tab('results', t('nav.results'), <FaListUl aria-hidden />, view === 'results')}
-          {showSite && tab('site', t('nav.site'), <FaDungeon aria-hidden />, view === 'site')}
+          {moduleTabs}
+          {tab(hrefFor({ view: 'results' }), t('nav.results'), <FaListUl aria-hidden />, view === 'results')}
         </nav>
       </div>
 

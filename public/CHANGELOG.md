@@ -10,6 +10,16 @@ Todas as mudanças notáveis neste projeto serão documentadas aqui.
 - A segunda coluna de algumas tabelas, como a função de cada nave, passou a aparecer.
 - Delve não tem edição brasileira: a tradução é própria e foi alinhada aos termos oficiais.
 
+### Movimentos
+
+- Movimentos e Oráculos no mesmo app, cada um do seu lado. Um toque troca de lado e volta à última tela aberta.
+- Todos os movimentos de Ironsworn, Delve e Starforged, por categoria, com busca nos dois idiomas e links entre eles.
+- Cada categoria com a cor do livro e um ícone. No desktop, o movimento abre em um painel ao lado da lista.
+- Movimentos favoritos: estrela na lista e no movimento. Os que já estavam no Pocket Moves, no mesmo navegador, vêm junto.
+- Favoritos dos oráculos sempre à vista no início e na lateral.
+- Links que dá para compartilhar: cada movimento e cada tabela tem endereço próprio e abre no jogo certo.
+- Os textos e o visual vêm do Pocket Moves. Rolar o movimento ainda não faz parte desta versão.
+
 ### Rolagens
 
 - Todos os links entre tabelas funcionam. Antes, os que levavam a um grupo de tabelas, a movimentos ou a regiões não faziam nada.
