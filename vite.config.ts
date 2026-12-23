@@ -8,7 +8,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'CHANGELOG.md'],
+      includeAssets: ['favicon.svg', 'CHANGELOG.md', 'icons/*.png'],
       manifest: {
         name: 'Iron Oracle - Ironsworn & Starforged',
         short_name: 'Iron Oracle',
@@ -18,26 +18,13 @@ export default defineConfig({
         background_color: '#131a1c',
         display: 'standalone',
         scope: '/iron-oracle/',
+        id: '/iron-oracle/',
         start_url: '/iron-oracle/',
         icons: [
-          {
-            src: '/iron-oracle/favicon.svg',
-            sizes: 'any',
-            type: 'image/svg+xml',
-            purpose: 'any maskable'
-          },
-          {
-            src: '/iron-oracle/favicon.svg',
-            sizes: '192x192',
-            type: 'image/svg+xml',
-            purpose: 'any maskable'
-          },
-          {
-            src: '/iron-oracle/favicon.svg',
-            sizes: '512x512',
-            type: 'image/svg+xml',
-            purpose: 'any maskable'
-          }
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml' }
         ]
       },
       workbox: {
