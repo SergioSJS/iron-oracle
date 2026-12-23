@@ -33,7 +33,7 @@ Todas as mudanças notáveis neste projeto serão documentadas aqui.
 
 ### Dados, perguntas e diário
 
-- Dados 3D com física: o número que cai na mesa é o que vale. Dá para desligar em Ajustes.
+- Dados 3D com física: o número que cai na mesa é o que vale. Vêm desligados; ligue em Ajustes.
 - Consultar o Oráculo aceita a pergunta, que fica guardada com a resposta.
 - Duplicata nas tabelas de sim e não avisa que é resultado extremo ou reviravolta e oferece Ação e Tema.
 - Faísca de cena: personagem, lugar, ação, tema e complicação em uma jogada.

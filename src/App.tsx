@@ -43,7 +43,7 @@ export default function App() {
   const [appearance, setAppearance] = usePersisted<Appearance>('darkMode', parseDark, 'dark');
   const [delveOn, setDelveOn] = usePersisted<boolean>('showDelve', bool, true);
   const [favorites, setFavorites] = usePersisted<string[]>('oracle-favorites', parseIds, []);
-  const [dice, setDice] = usePersisted<boolean>('dice3d', bool, !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [dice, setDice] = usePersisted<boolean>('dice3d', bool, false);
   const [question, setQuestion] = useState('');
   const [query, setQuery] = useState('');
   const [dialog, setDialog] = useState<'settings' | 'changelog' | { reference: string } | null>(null);
