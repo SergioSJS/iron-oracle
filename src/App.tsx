@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { FaBookOpen, FaCog, FaDiceD20, FaDungeon, FaListUl, FaSearch, FaStar, FaTimes } from 'react-icons/fa';
+import { FaBookOpen, FaCog, FaDungeon, FaListUl, FaSearch, FaStar, FaTimes } from 'react-icons/fa';
 import { ASK } from './components/ask';
+import { D10Icon } from './components/D10Icon';
 import { ChangelogDialog } from './components/ChangelogDialog';
 import { FavoritesPage } from './components/Favorites';
 import { CollectionLinks, Home } from './components/Home';
@@ -172,7 +173,7 @@ export default function App() {
   const moduleTabs = (
     <>
       {moduleTab('moves', t('nav.moves'), <FaBookOpen aria-hidden />)}
-      {moduleTab('oracles', t('nav.oracles'), <FaDiceD20 aria-hidden />)}
+      {moduleTab('oracles', t('nav.oracles'), <D10Icon />)}
     </>
   );
 
@@ -223,7 +224,7 @@ export default function App() {
             <Suspense fallback={null}><MovesNav game={game} delve={delveOn} id={movesId} /></Suspense>
           ) : (
             <>
-              <a className="side-home" href="#/" aria-current={view === 'home' ? 'page' : undefined}><FaDiceD20 aria-hidden /> {t('nav.home')}</a>
+              <a className="side-home" href="#/" aria-current={view === 'home' ? 'page' : undefined}><D10Icon /> {t('nav.home')}</a>
               <a className="side-home" href="#/favorites" aria-current={view === 'favorites' ? 'page' : undefined}><FaStar aria-hidden /> {t('home.favorites')}</a>
               {showSite && <a className="side-home" href="#/site" aria-current={view === 'site' ? 'page' : undefined}><FaDungeon aria-hidden /> {t('delve.title')}</a>}
               <CollectionLinks game={game} delve={delveOn} current={oracleHere?.id} />

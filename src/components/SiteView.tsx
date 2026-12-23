@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { FaDiceD20, FaMinus, FaPlus } from 'react-icons/fa';
+import { FaMinus, FaPlus } from 'react-icons/fa';
 import { siteDomains, siteThemes } from '../engine/data';
 import type { SiteCard } from '../engine/data';
 import { RANKS, STATS, TICKS } from '../engine/delve';
@@ -10,6 +10,7 @@ import { useI18n } from '../i18n/context';
 import type { StringKey } from '../i18n/strings';
 import { usePersisted } from '../state/persisted';
 import type { Delve } from '../state/useDelve';
+import { D10Icon } from './D10Icon';
 import { ResultNode } from './ResultNode';
 import { Scene } from './Scene';
 import { Choice } from './SettingsDialog';
@@ -166,7 +167,7 @@ export function SiteView({ delve, onReference }: { delve: Delve; onReference: (i
           <output>+{bonus[stat]}</output>
           <button type="button" className="icon-button" aria-label={t('delve.more')} disabled={bonus[stat] >= 5} onClick={() => setBonus(bonus[stat] + 1)}><FaPlus aria-hidden /></button>
         </div>
-        <button type="button" className="primary" disabled={waiting} onClick={() => delve.delve(stat, bonus[stat])}><FaDiceD20 aria-hidden /> {t('delve.roll')}</button>
+        <button type="button" className="primary" disabled={waiting} onClick={() => delve.delve(stat, bonus[stat])}><D10Icon /> {t('delve.roll')}</button>
       </div>
       <div className="chips">
         <button type="button" className="chip" onClick={delve.feature}>{t('delve.feature')}</button>

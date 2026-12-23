@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaArrowLeft, FaChevronDown, FaChevronRight, FaDiceD20 } from 'react-icons/fa';
+import { FaArrowLeft, FaChevronDown, FaChevronRight } from 'react-icons/fa';
 import { forRegion, getTable, nodes, references, resolveId } from '../engine/data';
 import { numbered } from '../engine/numbering';
 import { recipeForCollection } from '../engine/recipes';
@@ -7,6 +7,7 @@ import { nameOf, plain, rowDetail, rowText } from '../engine/text';
 import type { Language, Region, RollNode, TableNode } from '../engine/types';
 import { useI18n } from '../i18n/context';
 import { hrefFor } from '../state/useRoute';
+import { D10Icon } from './D10Icon';
 import { RichText } from './RichText';
 import { Scene } from './Scene';
 import { ShareButton } from './ShareButton';
@@ -72,7 +73,7 @@ export function TableItem({ id, title, open: initial = false, actions }: { id: s
     <li className="table-item">
       <div className="table-line">
         <button type="button" className="table-roll" aria-label={t('table.rollNamed', { name })} onClick={() => actions.onRoll(id)}>
-          <span className="badge"><FaDiceD20 aria-hidden /></span>
+          <span className="badge"><D10Icon /></span>
           <span>
             <strong>{name}</strong>
             {taste && <small className="taste">{taste}</small>}
@@ -116,7 +117,7 @@ export function OraclePage({ id, actions }: { id: string; actions: OracleActions
         <h1 id="page-title" tabIndex={-1}>{nameOf(id, lang)}</h1>
         {canRollAll && (
           <button type="button" className="roll-all" onClick={() => actions.onRoll(id)}>
-            <FaDiceD20 aria-hidden /> <span>{t('table.rollAll')}</span>
+            <D10Icon /> <span>{t('table.rollAll')}</span>
           </button>
         )}
       </Scene>

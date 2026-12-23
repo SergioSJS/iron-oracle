@@ -1,7 +1,8 @@
-import { FaChevronRight, FaDiceD20 } from 'react-icons/fa';
+import { FaChevronRight } from 'react-icons/fa';
 import type { SearchHit } from '../engine/search';
 import { useI18n } from '../i18n/context';
 import { hrefFor } from '../state/useRoute';
+import { D10Icon } from './D10Icon';
 
 export function SearchResults({ query, hits, onRoll, onOpen }: { query: string; hits: SearchHit[]; onRoll: (id: string) => void; onOpen: () => void }) {
   const { t } = useI18n();
@@ -14,7 +15,7 @@ export function SearchResults({ query, hits, onRoll, onOpen }: { query: string; 
           <li key={h.id} className="table-item">
             <div className="table-line">
               <button type="button" className="table-roll" onClick={() => onRoll(h.id)}>
-                <span className="badge"><FaDiceD20 aria-hidden /></span>
+                <span className="badge"><D10Icon /></span>
                 <span>{h.title}{(h.row ?? (h.id.startsWith('recipe:') && t('home.sets'))) && <small>{h.row ?? t('home.sets')}</small>}</span>
               </button>
               {!h.id.startsWith('recipe:') && (
